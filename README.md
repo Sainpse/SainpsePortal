@@ -53,5 +53,4 @@ The project can be deployed using:
 ## Contributing
 Please read our contributing guidelines before submitting pull requests.
 
-## License
-This project is licensed under the MIT License - see the LICENSE file for details.
+## By Marcus Madumo
