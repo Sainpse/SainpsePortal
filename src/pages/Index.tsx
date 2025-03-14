@@ -171,7 +171,7 @@ const Index = () => {
             variants={logoVariants}
             className="flex items-center"
           >
-            <Aperture className="w-6 h-6 mr-2" />
+            <img src="/latest_logo2_black_NObg.png" alt="Sainpse Logo" className="w-10 h-10 mr-2" />
             <motion.h1 
               className="text-2xl font-bold tracking-tight"
               whileHover="hover"
