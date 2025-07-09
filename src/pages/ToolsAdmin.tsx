@@ -214,7 +214,7 @@ const ToolsAdmin = () => {
               Add Category
             </motion.button>
           </form>
-        </div>
+        </motion.div>
 
         {/* Add Tool Form */}
         <div className="bg-white/5 rounded-xl p-6 border border-white/10">
@@ -283,7 +283,7 @@ const ToolsAdmin = () => {
             </Button>
           </form>
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 };
