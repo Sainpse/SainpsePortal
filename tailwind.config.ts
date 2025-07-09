@@ -19,8 +19,11 @@ export default {
     },
     extend: {
       colors: {
+        // Brand colors
+        accent: "#38ADA9", // Primary accent color
+        darkShade: "#2F3640", // Dark background/card outlines
         midnight: "rgb(8, 8, 12)",
-        jungle: "rgb(0, 255, 128)",
+        jungle: "#38ADA9", // Updated to match accent
         snow: "rgb(255, 255, 255)",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
@@ -35,6 +38,9 @@ export default {
           DEFAULT: "hsl(var(--secondary))",
           foreground: "hsl(var(--secondary-foreground))",
         },
+      },
+      fontFamily: {
+        sans: ['Inter', 'system-ui', 'sans-serif'],
       },
       keyframes: {
         "fade-up": {

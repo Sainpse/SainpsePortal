@@ -85,7 +85,7 @@ const NetworkAnimation = () => {
             
             // Add glow effect
             ctx.shadowBlur = 15;
-            ctx.shadowColor = 'rgba(16,185,129,0.5)';
+            ctx.shadowColor = 'rgba(56, 173, 169, 0.5)';
           } else {
             p.size = p.baseSize;
             ctx.shadowBlur = 0;
@@ -94,7 +94,7 @@ const NetworkAnimation = () => {
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(16,185,129,1)'; // Emerald-500
+        ctx.fillStyle = '#38ADA9'; // Brand accent color
         ctx.fill();
 
         // When mouse is near, add a repulsion force and draw a connecting line
@@ -107,7 +107,7 @@ const NetworkAnimation = () => {
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(mousePos.current.x, mousePos.current.y);
-            ctx.strokeStyle = `rgba(16,185,129,${1 - dist / 150})`;
+            ctx.strokeStyle = `rgba(56, 173, 169, ${1 - dist / 150})`;
             ctx.stroke();
             // Apply a repulsive force
             const force = (150 - dist) / 150 * 0.05;
@@ -123,12 +123,11 @@ const NetworkAnimation = () => {
           const dx = particles[i].x - particles[j].x;
           const dy = particles[i].y - particles[j].y;
           const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 150) {
-            ctx.beginPath();
-            ctx.moveTo(particles[i].x, particles[i].y);
-            ctx.lineTo(particles[j].x, particles[j].y);
-            ctx.strokeStyle = `rgba(16,185,129,${(1 - dist / 150) * pulseRef.current})`;
-            ctx.stroke();
+          if (dist < 150) {          ctx.beginPath();
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.strokeStyle = `rgba(56, 173, 169, ${(1 - dist / 150) * pulseRef.current})`;
+          ctx.stroke();
           }
         }
       }
