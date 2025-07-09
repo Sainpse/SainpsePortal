@@ -37,17 +37,25 @@ interface Category {
 }
 
 const StatsCard = ({ icon, label, value }: { icon: JSX.Element; label: string; value: string }) => (
-  <div className="bg-white/[0.02] rounded-xl p-4 border border-white/10">
-    <div className="flex items-center gap-3">
-      <div className="p-2 bg-emerald-500/10 rounded-lg text-emerald-500">
+  <motion.div
+    className="bg-white/[0.02] rounded-2xl p-6 border border-white/10 hover:border-accent/20
+               backdrop-blur-sm transition-all duration-300 group"
+    whileHover={{ y: -2, scale: 1.02 }}
+    transition={{ duration: 0.2 }}
+  >
+    <div className="flex items-center gap-4">
+      <motion.div
+        className="p-3 bg-accent/10 rounded-xl text-accent group-hover:bg-accent/20 transition-colors duration-300"
+        whileHover={{ scale: 1.1, rotate: 5 }}
+      >
         {icon}
-      </div>
+      </motion.div>
       <div>
-        <p className="text-sm text-snow/70">{label}</p>
-        <p className="text-xl font-semibold text-snow">{value}</p>
+        <p className="text-sm text-snow/70 mb-1">{label}</p>
+        <p className="text-2xl font-bold text-snow">{value}</p>
       </div>
     </div>
-  </div>
+  </motion.div>
 );
 
 const Tools = () => {
@@ -78,8 +86,8 @@ const Tools = () => {
   };
 
   const scrollbarStyles = `
-    scrollbar-thin scrollbar-track-white/5 scrollbar-thumb-emerald-500/50
-    hover:scrollbar-thumb-emerald-500/70
+    scrollbar-thin scrollbar-track-white/5 scrollbar-thumb-accent/50
+    hover:scrollbar-thumb-accent/70
   `;
 
   const renderStats = () => (
@@ -131,14 +139,23 @@ const Tools = () => {
   };
 
   const renderManageToolsButton = () => (
-    <button
+    <motion.button
       onClick={() => setShowAuthModal(true)}
-      className="inline-flex items-center px-4 py-2 rounded-lg bg-emerald-500/10 
-                hover:bg-emerald-500/20 text-emerald-500 transition-colors border border-emerald-500/20"
+      className="inline-flex items-center px-6 py-3 rounded-xl bg-accent/10
+                hover:bg-accent/20 text-accent transition-all duration-300 border border-accent/20
+                hover:border-accent/30 backdrop-blur-sm group"
+      whileHover={{ scale: 1.02, y: -1 }}
+      whileTap={{ scale: 0.98 }}
     >
-      <Plus className="w-4 h-4 mr-2" />
-      Manage Tools
-    </button>
+      <motion.div
+        className="mr-2"
+        whileHover={{ rotate: 90 }}
+        transition={{ duration: 0.2 }}
+      >
+        <Plus className="w-4 h-4" />
+      </motion.div>
+      <span className="font-medium">Manage Tools</span>
+    </motion.button>
   );
 
   const renderAuthModal = () => (
@@ -221,13 +238,26 @@ const Tools = () => {
           className="max-w-6xl mx-auto"
         >
           <div className="flex justify-between items-center mb-8">
-            <Link 
-              to="/"
-              className="inline-flex items-center text-emerald-500 hover:text-emerald-400 transition-colors"
+            <motion.div
+              whileHover={{ scale: 1.02, x: -2 }}
+              whileTap={{ scale: 0.98 }}
             >
-              <ArrowLeft className="w-5 h-5 mr-2" />
-              Back to Home
-            </Link>
+              <Link
+                to="/"
+                className="inline-flex items-center px-4 py-2 rounded-xl bg-white/[0.03] hover:bg-white/[0.06]
+                  border border-white/10 hover:border-accent/20 transition-all duration-300 text-snow/70
+                  hover:text-accent group backdrop-blur-sm"
+              >
+                <motion.div
+                  className="mr-2"
+                  whileHover={{ x: -2 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <ArrowLeft className="w-5 h-5" />
+                </motion.div>
+                <span className="font-medium">Back to Home</span>
+              </Link>
+            </motion.div>
             {renderManageToolsButton()}
           </div>
 
@@ -271,10 +301,10 @@ const Tools = () => {
                 <button
                   key={category.id}
                   onClick={() => setSelectedCategory(category.title)}
-                  className={`px-5 py-2.5 rounded-xl transition-all duration-300 border ${
+                  className={`px-5 py-2.5 rounded-xl transition-all duration-300 border backdrop-blur-sm ${
                     selectedCategory === category.title
-                      ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/50'
-                      : 'bg-white/5 text-snow/70 hover:bg-white/10 border-white/10 hover:border-white/20'
+                      ? 'bg-accent/20 text-accent border-accent/50 shadow-lg shadow-accent/10'
+                      : 'bg-white/5 text-snow/70 hover:bg-white/10 border-white/10 hover:border-accent/20 hover:text-accent'
                   }`}
                 >
                   {category.title}
@@ -313,7 +343,7 @@ const Tools = () => {
                       bg-midnight/30 backdrop-blur-xl rounded-2xl
                       border border-white/10 shadow-lg shadow-black/20
                       transition-all duration-300 ease-in-out
-                      hover:border-emerald-500/20 hover:shadow-emerald-500/5
+                      hover:border-accent/20 hover:shadow-accent/5
                       flex flex-col
                       min-h-[500px] 
                       ${categoryTools.length > 4 ? 'row-span-2' : ''}
@@ -327,10 +357,10 @@ const Tools = () => {
                     >
                       <div className="flex items-center justify-between">
                         <div className="flex items-center">
-                          <motion.div 
-                            className="p-3 bg-emerald-500/10 rounded-xl text-emerald-500 mr-4
-                                     group-hover:bg-emerald-500/20 transition-all duration-300"
-                            whileHover={{ scale: 1.05 }}
+                          <motion.div
+                            className="p-3 bg-accent/10 rounded-xl text-accent mr-4
+                                     group-hover:bg-accent/20 transition-all duration-300"
+                            whileHover={{ scale: 1.05, rotate: 5 }}
                           >
                             <IconRenderer name={category.icon} className="w-6 h-6" />
                           </motion.div>
@@ -345,8 +375,8 @@ const Tools = () => {
 
                     {/* Dynamic Content Area */}
                     <motion.div 
-                      className="flex-grow overflow-y-auto scrollbar-thin scrollbar-track-white/5 
-                               scrollbar-thumb-emerald-500/50 hover:scrollbar-thumb-emerald-500/70"
+                      className="flex-grow overflow-y-auto scrollbar-thin scrollbar-track-white/5
+                               scrollbar-thumb-accent/50 hover:scrollbar-thumb-accent/70"
                       layout
                     >
                       <div className="p-6 pt-4 space-y-4">

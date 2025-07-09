@@ -139,24 +139,46 @@ const Education = () => {
           variants={itemVariants}
           className="flex gap-4 mb-12"
         >
-          <Link 
-            to="/"
-            className="inline-flex items-center px-4 py-2 rounded-xl bg-white/[0.03] hover:bg-white/[0.06] 
-              border border-white/10 hover:border-white/20 transition-all duration-300 text-snow/70 
-              hover:text-snow group"
+          <motion.div
+            whileHover={{ scale: 1.02, x: -2 }}
+            whileTap={{ scale: 0.98 }}
           >
-            <ArrowLeft className="w-5 h-5 mr-2 transition-transform group-hover:-translate-x-1" />
-            Back to Home
-          </Link>
-          <Link 
-            to="/tools"
-            className="inline-flex items-center px-4 py-2 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 
-              border border-emerald-500/20 hover:border-emerald-500/30 transition-all duration-300 
-              text-emerald-400 hover:text-emerald-300 group"
+            <Link
+              to="/"
+              className="inline-flex items-center px-4 py-2 rounded-xl bg-white/[0.03] hover:bg-white/[0.06]
+                border border-white/10 hover:border-accent/20 transition-all duration-300 text-snow/70
+                hover:text-accent group backdrop-blur-sm"
+            >
+              <motion.div
+                className="mr-2"
+                whileHover={{ x: -2 }}
+                transition={{ duration: 0.2 }}
+              >
+                <ArrowLeft className="w-5 h-5" />
+              </motion.div>
+              <span className="font-medium">Back to Home</span>
+            </Link>
+          </motion.div>
+          <motion.div
+            whileHover={{ scale: 1.02, y: -1 }}
+            whileTap={{ scale: 0.98 }}
           >
-            <Wrench className="w-5 h-5 mr-2 transition-transform group-hover:rotate-12" />
-            View Tools
-          </Link>
+            <Link
+              to="/tools"
+              className="inline-flex items-center px-4 py-2 rounded-xl bg-accent/10 hover:bg-accent/20
+                border border-accent/20 hover:border-accent/30 transition-all duration-300
+                text-accent hover:text-accent/80 group backdrop-blur-sm"
+            >
+              <motion.div
+                className="mr-2"
+                whileHover={{ rotate: 12 }}
+                transition={{ duration: 0.2 }}
+              >
+                <Wrench className="w-5 h-5" />
+              </motion.div>
+              <span className="font-medium">View Tools</span>
+            </Link>
+          </motion.div>
         </motion.div>
 
         <motion.div 
@@ -171,11 +193,21 @@ const Education = () => {
             className="relative"
           >
             <div className="flex items-center justify-center gap-3 mb-4">
-              <Sparkles className="w-8 h-8 text-emerald-400" />
-              <h1 className="text-5xl font-bold bg-gradient-to-r from-emerald-400 via-cyan-400 to-blue-500 bg-clip-text text-transparent">
+              <motion.div
+                animate={{ rotate: [0, 360] }}
+                transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
+              >
+                <Sparkles className="w-8 h-8 text-accent" />
+              </motion.div>
+              <h1 className="text-5xl font-bold bg-gradient-to-r from-accent via-accent/80 to-accent bg-clip-text text-transparent">
                 Learn & Grow
               </h1>
-              <Sparkles className="w-8 h-8 text-blue-400" />
+              <motion.div
+                animate={{ rotate: [360, 0] }}
+                transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
+              >
+                <Sparkles className="w-8 h-8 text-accent/80" />
+              </motion.div>
             </div>
             <p className="text-xl text-gray-300 max-w-2xl mx-auto leading-relaxed">
               Embark on your AI journey with our carefully curated learning paths
@@ -211,10 +243,10 @@ const Education = () => {
               <button
                 key={category}
                 onClick={() => setSelectedCategory(category)}
-                className={`px-4 py-1 rounded-full text-sm transition-all ${
+                className={`px-4 py-2 rounded-xl text-sm transition-all duration-300 backdrop-blur-sm ${
                   selectedCategory === category
-                    ? 'bg-emerald-500 text-white'
-                    : 'bg-white/[0.03] hover:bg-white/[0.06] text-gray-300'
+                    ? 'bg-accent text-white shadow-lg shadow-accent/20 border border-accent/30'
+                    : 'bg-white/[0.03] hover:bg-white/[0.06] text-gray-300 border border-white/10 hover:border-accent/20 hover:text-accent'
                 }`}
               >
                 {category}
@@ -234,10 +266,14 @@ const Education = () => {
                   className="relative z-10"
                 >
                   <div className="flex items-center gap-3 mb-8">
-                    <div className="p-2 rounded-xl bg-emerald-500/10 backdrop-blur-sm">
+                    <motion.div
+                      className="p-3 rounded-xl bg-accent/10 backdrop-blur-sm border border-accent/20"
+                      whileHover={{ scale: 1.1, rotate: 5 }}
+                      transition={{ duration: 0.2 }}
+                    >
                       {section.icon}
-                    </div>
-                    <h2 className="text-3xl font-semibold bg-gradient-to-r from-emerald-400 to-emerald-500 bg-clip-text text-transparent">
+                    </motion.div>
+                    <h2 className="text-3xl font-semibold bg-gradient-to-r from-accent to-accent/80 bg-clip-text text-transparent">
                       {section.title}
                     </h2>
                   </div>
@@ -248,25 +284,33 @@ const Education = () => {
                         whileHover={{ scale: 1.02, y: -5 }}
                         whileTap={{ scale: 0.98 }}
                       >
-                        <Card className="bg-white/[0.03] border-white/10 backdrop-blur-sm hover:bg-white/[0.06] transition-all duration-300 h-full">
+                        <Card className="bg-white/[0.03] border-white/10 backdrop-blur-sm hover:bg-white/[0.06]
+                                     hover:border-accent/20 transition-all duration-300 h-full group">
                           <CardHeader>
-                            <CardTitle className="text-emerald-400 text-xl">
+                            <CardTitle className="text-accent text-xl group-hover:text-accent/80 transition-colors">
                               {resource.name}
                             </CardTitle>
-                            <CardDescription className="text-gray-400 text-base">
+                            <CardDescription className="text-gray-400 text-base leading-relaxed">
                               {resource.description}
                             </CardDescription>
                           </CardHeader>
                           <CardContent>
-                            <a
+                            <motion.a
                               href={resource.link}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="inline-flex items-center gap-2 text-sm text-emerald-500 hover:text-emerald-400 transition-colors duration-200 group"
+                              className="inline-flex items-center gap-2 text-sm text-accent hover:text-accent/80
+                                       transition-colors duration-200 group font-medium"
+                              whileHover={{ x: 2 }}
                             >
                               Visit Resource
-                              <span className="transform transition-transform group-hover:translate-x-1">→</span>
-                            </a>
+                              <motion.span
+                                className="transform transition-transform"
+                                whileHover={{ x: 2 }}
+                              >
+                                →
+                              </motion.span>
+                            </motion.a>
                           </CardContent>
                         </Card>
                       </motion.div>
@@ -283,15 +327,19 @@ const Education = () => {
               className="text-center text-gray-400 py-12"
             >
               <p className="text-xl">No resources found matching your search criteria</p>
-              <button
+              <motion.button
                 onClick={() => {
                   setSearchQuery('');
                   setSelectedCategory('all');
                 }}
-                className="mt-4 text-emerald-500 hover:text-emerald-400"
+                className="mt-4 px-4 py-2 rounded-xl bg-accent/10 hover:bg-accent/20
+                         text-accent hover:text-accent/80 transition-all duration-300
+                         border border-accent/20 hover:border-accent/30 backdrop-blur-sm"
+                whileHover={{ scale: 1.02, y: -1 }}
+                whileTap={{ scale: 0.98 }}
               >
                 Clear filters
-              </button>
+              </motion.button>
             </motion.div>
           )}
         </AnimatePresence>

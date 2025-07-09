@@ -79,20 +79,55 @@ const ToolsAdmin = () => {
   };
 
   return (
-    <div className="min-h-screen bg-midnight text-snow p-8">
-      <Button
-        variant="ghost"
-        onClick={() => navigate('/tools')}
+    <div className="min-h-screen bg-gradient-to-b from-midnight to-midnight/95 text-snow p-8">
+      <motion.div
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5 }}
         className="mb-8"
       >
-        <ArrowLeft className="w-4 h-4 mr-2" />
-        Back to Tools
-      </Button>
+        <motion.button
+          onClick={() => navigate('/tools')}
+          className="inline-flex items-center px-4 py-2 rounded-xl bg-white/[0.03] hover:bg-white/[0.06]
+            border border-white/10 hover:border-accent/20 transition-all duration-300 text-snow/70
+            hover:text-accent group backdrop-blur-sm"
+          whileHover={{ scale: 1.02, x: -2 }}
+          whileTap={{ scale: 0.98 }}
+        >
+          <motion.div
+            className="mr-2"
+            whileHover={{ x: -2 }}
+            transition={{ duration: 0.2 }}
+          >
+            <ArrowLeft className="w-4 h-4" />
+          </motion.div>
+          <span className="font-medium">Back to Tools</span>
+        </motion.button>
+      </motion.div>
 
-      <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-8">
+      <motion.div
+        className="max-w-6xl mx-auto grid md:grid-cols-2 gap-8"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6, delay: 0.2 }}
+      >
         {/* Add Category Form */}
-        <div className="bg-white/5 rounded-xl p-6 border border-white/10">
-          <h2 className="text-2xl font-bold mb-6">Add Category</h2>
+        <motion.div
+          className="bg-white/[0.02] rounded-2xl p-6 border border-white/10 backdrop-blur-sm
+                   hover:bg-white/[0.04] hover:border-accent/20 transition-all duration-300"
+          whileHover={{ y: -2, scale: 1.01 }}
+        >
+          <div className="flex items-center gap-3 mb-6">
+            <motion.div
+              className="p-2 bg-accent/10 rounded-xl border border-accent/20"
+              whileHover={{ scale: 1.1, rotate: 5 }}
+            >
+              <Plus className="w-5 h-5 text-accent" />
+            </motion.div>
+            <h2 className="text-2xl font-bold bg-gradient-to-r from-accent to-accent/80 bg-clip-text text-transparent">
+              Add Category
+            </h2>
+          </div>
           <form onSubmit={handleAddCategory} className="space-y-4">
             <div>
               <label className="block text-sm mb-2">Title</label>
@@ -162,10 +197,22 @@ const ToolsAdmin = () => {
                 required
               />
             </div>
-            <Button type="submit" className="w-full">
-              <Plus className="w-4 h-4 mr-2" />
+            <motion.button
+              type="submit"
+              className="w-full bg-accent hover:bg-accent/80 text-white px-6 py-3 rounded-xl
+                       transition-all duration-300 font-medium flex items-center justify-center gap-2
+                       hover:shadow-lg hover:shadow-accent/20"
+              whileHover={{ scale: 1.02, y: -1 }}
+              whileTap={{ scale: 0.98 }}
+            >
+              <motion.div
+                whileHover={{ rotate: 90 }}
+                transition={{ duration: 0.2 }}
+              >
+                <Plus className="w-4 h-4" />
+              </motion.div>
               Add Category
-            </Button>
+            </motion.button>
           </form>
         </div>
 

@@ -109,25 +109,35 @@ const ModernizePricing = () => {
     <div className="min-h-screen bg-midnight text-snow">
       <Link to="/">
         <motion.div
-          className="fixed top-8 left-8 z-50 flex items-center gap-2 px-4 py-2 rounded-lg 
+          className="fixed top-8 left-8 z-50 flex items-center gap-2 px-4 py-2 rounded-xl
                      bg-white/5 hover:bg-white/10 border border-white/20 backdrop-blur-md
-                     text-snow/80 hover:text-emerald-500 transition-colors"
-          whileHover={{ scale: 1.05 }}
+                     text-snow/80 hover:text-accent transition-all duration-300 group"
+          whileHover={{ scale: 1.05, x: -2 }}
           whileTap={{ scale: 0.95 }}
         >
-          <ArrowLeft className="w-4 h-4" />
-          <span>Back to Home</span>
+          <motion.div
+            whileHover={{ x: -2 }}
+            transition={{ duration: 0.2 }}
+          >
+            <ArrowLeft className="w-4 h-4" />
+          </motion.div>
+          <span className="font-medium">Back to Home</span>
         </motion.div>
       </Link>
 
       <div className="py-20 px-4">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
-            <h1 className="text-5xl md:text-6xl font-bold mb-6">
-              <span className="bg-gradient-to-r from-emerald-400 to-emerald-600 text-transparent bg-clip-text">
+            <motion.h1
+              className="text-5xl md:text-6xl font-bold mb-6"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+            >
+              <span className="bg-gradient-to-r from-accent to-accent/80 text-transparent bg-clip-text">
                 Pricing & Plans
               </span>
-            </h1>
+            </motion.h1>
             <p className="text-xl text-snow/80 max-w-3xl mx-auto">
               Build intelligent websites and integrate AI-driven customer support for an enhanced user experience.
             </p>
@@ -137,9 +147,11 @@ const ModernizePricing = () => {
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              className="inline-block bg-emerald-500/10 border border-emerald-500/20 rounded-lg px-6 py-3"
+              transition={{ duration: 0.6, delay: 0.2 }}
+              className="inline-block bg-accent/10 border border-accent/20 rounded-xl px-6 py-3 backdrop-blur-sm"
+              whileHover={{ scale: 1.02, y: -1 }}
             >
-              <span className="text-emerald-500 font-semibold">
+              <span className="text-accent font-semibold">
                 30-Day Money-Back Guarantee • No Credit Card Required
               </span>
             </motion.div>
@@ -161,37 +173,51 @@ const ModernizePricing = () => {
           <div className="text-center mt-12 mb-32">
             <p className="text-snow/60 text-sm">
               Not sure which plan is right for you?{' '}
-              <a href="#" className="text-emerald-500 hover:text-emerald-400 underline">
+              <a href="#" className="text-accent hover:text-accent/80 underline transition-colors">
                 Compare features in detail
               </a>
               {' '}or{' '}
-              <a href="#" className="text-emerald-500 hover:text-emerald-400 underline">
+              <a href="#" className="text-accent hover:text-accent/80 underline transition-colors">
                 schedule a demo
               </a>
             </p>
             <p className="text-snow/60 text-sm mt-4">
               Interested in automation services?{' '}
-              <Link to="/services/automation" className="text-emerald-500 hover:text-emerald-400 underline">
+              <Link to="/services/automation" className="text-accent hover:text-accent/80 underline transition-colors">
                 Learn more about our automation services
               </Link>
             </p>
           </div>
 
           <div className="mt-32">
-            <h2 className="text-3xl font-bold text-center mb-12">
-              <span className="bg-gradient-to-r from-emerald-400 to-emerald-600 text-transparent bg-clip-text">
+            <motion.h2
+              className="text-3xl font-bold text-center mb-12"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+            >
+              <span className="bg-gradient-to-r from-accent to-accent/80 text-transparent bg-clip-text">
                 Frequently Asked Questions
               </span>
-            </h2>
+            </motion.h2>
             <div className="max-w-3xl mx-auto space-y-6">
               {faqs.map((faq, index) => (
-                <div 
-                  key={index} 
-                  className="bg-white/5 backdrop-blur-md border border-white/20 rounded-lg p-6 hover:bg-white/10 transition-colors"
+                <motion.div
+                  key={index}
+                  className="bg-white/5 backdrop-blur-md border border-white/20 rounded-xl p-6
+                           hover:bg-white/10 hover:border-accent/20 transition-all duration-300 group"
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                  whileHover={{ y: -2, scale: 1.01 }}
                 >
-                  <h3 className="text-xl font-semibold mb-3 text-emerald-500">{faq.question}</h3>
-                  <p className="text-snow/80">{faq.answer}</p>
-                </div>
+                  <h3 className="text-xl font-semibold mb-3 text-accent group-hover:text-accent/80 transition-colors">
+                    {faq.question}
+                  </h3>
+                  <p className="text-snow/80 leading-relaxed">{faq.answer}</p>
+                </motion.div>
               ))}
             </div>
           </div>
