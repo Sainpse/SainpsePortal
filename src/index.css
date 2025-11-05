@@ -1,3 +1,7 @@
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -6,11 +10,11 @@
   :root {
     --background: 240 10% 3.9%;
     --foreground: 0 0% 98%;
-    --primary: 142 84% 50%;
+    --primary: 176 69% 45%; /* Updated to accent color */
     --primary-foreground: 144.9 80.4% 10%;
     --border: 240 3.7% 15.9%;
     --input: 240 3.7% 15.9%;
-    --ring: 142 84% 50%;
+    --ring: 176 69% 45%; /* Updated to accent color */
   }
 }
 
@@ -28,13 +32,13 @@ html {
 }
 
 .glow-effect {
-  box-shadow: 0 0 15px theme('colors.jungle');
+  box-shadow: 0 0 15px theme('colors.accent');
 }
 
 .network-node {
   width: 4px;
   height: 4px;
-  background: theme('colors.jungle');
+  background: theme('colors.accent');
   border-radius: 50%;
   position: absolute;
   animation: glow 2s infinite;
@@ -42,7 +46,7 @@ html {
 
 .network-line {
   height: 1px;
-  background: linear-gradient(90deg, transparent, theme('colors.jungle'), transparent);
+  background: linear-gradient(90deg, transparent, theme('colors.accent'), transparent);
   position: absolute;
   transform-origin: left;
 }
