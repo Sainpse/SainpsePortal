@@ -20,10 +20,10 @@ git clone <YOUR_GIT_URL>
 cd Official_Sainpse
 
 # Install dependencies
-npm install
+bun install
 
 # Start development server
-npm run dev
+bun run dev
 ```
 
 ## Development Options
