@@ -1,5 +1,5 @@
-import React, { useState, useRef } from 'react';
-import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
+import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Sparkles, 
   ArrowRight, 
@@ -20,8 +20,7 @@ import {
   Search, 
   Container, 
   GitBranch,
-  BrainCircuit,
-  Dot
+  BrainCircuit
 } from 'lucide-react';
 import { Button } from './ui/button';
 
@@ -160,32 +159,24 @@ const techStack = {
 };
 
 const categoryIcons = {
-  'Frontend': <Code2 className="w-4 h-4" />,
-  'Backend': <Server className="w-4 h-4" />,
-  'AI/ML': <Cpu className="w-4 h-4" />,
-  'Database': <Database className="w-4 h-4" />,
-  'DevOps': <Cloud className="w-4 h-4" />,
+  'Frontend': <Code2 className="w-5 h-5" />,
+  'Backend': <Server className="w-5 h-5" />,
+  'AI/ML': <Cpu className="w-5 h-5" />,
+  'Database': <Database className="w-5 h-5" />,
+  'DevOps': <Cloud className="w-5 h-5" />,
 };
 
 const TechStack = () => {
-  const containerRef = useRef(null);
   const [selectedCategory, setSelectedCategory] = useState('Frontend');
   const [hoveredTech, setHoveredTech] = useState<string | null>(null);
 
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start end", "end start"]
-  });
-  
-  const backgroundY = useTransform(scrollYProgress, [0, 1], ["0%", "20%"]);
-
   const fadeInUp = {
-    hidden: { y: 30, opacity: 0 },
+    hidden: { y: 20, opacity: 0 },
     visible: {
       y: 0,
       opacity: 1,
       transition: {
-        duration: 0.6,
+        duration: 0.8,
         ease: [0.22, 1, 0.36, 1]
       }
     }
@@ -196,7 +187,7 @@ const TechStack = () => {
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.08
+        staggerChildren: 0.1
       }
     }
   };
