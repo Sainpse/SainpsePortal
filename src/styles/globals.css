@@ -71,3 +71,9 @@
   animation: gradient 15s ease infinite;
   background-size: 200% 200%;
 }
+
+/* Flatten Tailwind gradient utilities to solid fills */
+[class*="bg-gradient-to-"] {
+  background-image: none !important;
+  background-color: var(--flat-gradient-color, var(--tw-gradient-from, #0B0E0E)) !important;
+}

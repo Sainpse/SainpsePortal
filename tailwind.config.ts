@@ -22,7 +22,7 @@ export default {
         // Brand colors
         accent: "#38ADA9", // Primary accent color
         darkShade: "#2F3640", // Dark background/card outlines
-        midnight: "rgb(8, 8, 12)",
+        midnight: "#0B0E0E",
         jungle: "#38ADA9", // Updated to match accent
         snow: "rgb(255, 255, 255)",
         border: "hsl(var(--border))",

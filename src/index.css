@@ -8,7 +8,7 @@
 
 @layer base {
   :root {
-    --background: 240 10% 3.9%;
+    --background: 180 12% 4%;
     --foreground: 0 0% 98%;
     --primary: 176 69% 45%; /* Updated to accent color */
     --primary-foreground: 144.9 80.4% 10%;
@@ -46,7 +46,7 @@ html {
 
 .network-line {
   height: 1px;
-  background: linear-gradient(90deg, transparent, theme('colors.accent'), transparent);
+  background: theme('colors.accent');
   position: absolute;
   transform-origin: left;
 }
