@@ -139,7 +139,7 @@ const Services = () => {
     <section 
       ref={containerRef}
       id="services" 
-      className="py-20 md:py-32 bg-gradient-to-b from-midnight via-darkShade to-midnight relative overflow-hidden perspective-1000"
+      className="py-20 md:py-32 bg-midnight relative overflow-hidden perspective-1000"
     >
       {/* Revolutionary 3D Background Elements */}
       <motion.div 
@@ -147,16 +147,9 @@ const Services = () => {
         style={{ y: backgroundY }}
       >
         <motion.div 
-          className="absolute inset-0 opacity-15"
-          animate={{
-            background: [
-              "radial-gradient(circle at 30% 30%, rgba(56, 173, 169, 0.12) 0%, transparent 60%), radial-gradient(circle at 70% 70%, rgba(56, 173, 169, 0.08) 0%, transparent 60%)",
-              "radial-gradient(circle at 70% 30%, rgba(56, 173, 169, 0.12) 0%, transparent 60%), radial-gradient(circle at 30% 70%, rgba(56, 173, 169, 0.08) 0%, transparent 60%)",
-              "radial-gradient(circle at 50% 50%, rgba(56, 173, 169, 0.12) 0%, transparent 60%), radial-gradient(circle at 40% 60%, rgba(56, 173, 169, 0.08) 0%, transparent 60%)",
-              "radial-gradient(circle at 30% 30%, rgba(56, 173, 169, 0.12) 0%, transparent 60%), radial-gradient(circle at 70% 70%, rgba(56, 173, 169, 0.08) 0%, transparent 60%)",
-            ]
-          }}
-          transition={{ duration: 20, repeat: Infinity }}
+          className="absolute inset-0 opacity-15 bg-accent/15"
+          animate={{ opacity: [0.1, 0.2, 0.1] }}
+          transition={{ duration: 12, repeat: Infinity }}
         />
       </motion.div>
 

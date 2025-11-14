@@ -1,20 +1,30 @@
-import React, { Suspense, useRef, useEffect, useState } from 'react';
-import { motion, useReducedMotion, useScroll, useTransform, useSpring, useMotionValue, useVelocity } from 'framer-motion';
+import React, { Suspense, useRef, useEffect, useState, useMemo } from 'react';
+import { motion, useReducedMotion, useScroll, useTransform, useSpring, useMotionValue, Variants } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Brain, Lightbulb, Zap, Wrench, GraduationCap, Sparkles, Users, Atom, Orbit, Eye, Star, Layers } from 'lucide-react';
+import { ArrowRight, Brain, Wrench, GraduationCap, Atom, Orbit, Star } from 'lucide-react';
 import { Button } from './ui/button';
+import { useIsMobile } from '@/hooks/use-mobile';
 
 const NetworkAnimation = React.lazy(() => import('./NetworkAnimation'));
 
 const Hero = () => {
   const shouldReduceMotion = useReducedMotion();
+  const isMobile = useIsMobile();
   const { scrollY } = useScroll();
-  const y = useTransform(scrollY, [0, 500], [0, 100]);
-  const opacity = useTransform(scrollY, [0, 300], [1, 0]);
 
   // Revolutionary state management
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [isHovering, setIsHovering] = useState(false);
+
+  const motionFactor = shouldReduceMotion ? 0 : 1;
+  const parallaxStrengthBase = motionFactor;
+  const parallaxStrength = isMobile ? parallaxStrengthBase * 0.6 : parallaxStrengthBase;
+  const pointerStrength = isMobile ? 0 : motionFactor;
+  const viewportWidth = typeof window !== 'undefined' ? window.innerWidth : 1920;
+  const viewportHeight = typeof window !== 'undefined' ? window.innerHeight : 1080;
+  const networkMode = motionFactor === 0 || isMobile ? 'calm' : 'dynamic';
+
+  const y = useTransform(scrollY, [0, 500], [0, 100 * (parallaxStrength || 0.4)]);
+  const opacity = useTransform(scrollY, [0, 300], [1, parallaxStrength > 0 ? 0 : 0.6]);
   const containerRef = useRef(null);
 
   // Advanced motion values for immersive effects
@@ -23,25 +33,45 @@ const Hero = () => {
   const mouseXSpring = useSpring(mouseX, { stiffness: 500, damping: 100 });
   const mouseYSpring = useSpring(mouseY, { stiffness: 500, damping: 100 });
 
+  const floatingElements = useMemo(
+    () =>
+      Array.from({ length: 20 }, (_, i) => ({
+        id: i,
+        iconType: i % 4,
+        left: Math.random() * 100,
+        top: Math.random() * 100,
+        xFactor: 0.02 + Math.random() * 0.02,
+        yFactor: 0.02 + Math.random() * 0.02,
+        duration: 4 + Math.random() * 3,
+        delay: Math.random() * 2,
+      })),
+    []
+  );
+
   // Parallax transforms for depth
-  const backgroundY = useTransform(scrollY, [0, 1000], [0, -300]);
-  const midgroundY = useTransform(scrollY, [0, 1000], [0, -150]);
-  const foregroundY = useTransform(scrollY, [0, 1000], [0, -50]);
+  const backgroundY = useTransform(scrollY, [0, 1000], [0, -300 * parallaxStrength]);
+  const midgroundY = useTransform(scrollY, [0, 1000], [0, -150 * parallaxStrength]);
+  const foregroundY = useTransform(scrollY, [0, 1000], [0, -50 * parallaxStrength]);
 
   // Mouse tracking for magnetic effects
   useEffect(() => {
+    if (pointerStrength === 0) {
+      mouseX.set(0);
+      mouseY.set(0);
+      return;
+    }
     const handleMouseMove = (e: MouseEvent) => {
       const { clientX, clientY } = e;
-      setMousePosition({ x: clientX, y: clientY });
       mouseX.set(clientX);
       mouseY.set(clientY);
     };
 
     window.addEventListener('mousemove', handleMouseMove);
     return () => window.removeEventListener('mousemove', handleMouseMove);
-  }, [mouseX, mouseY]);
+  }, [mouseX, mouseY, pointerStrength]);
 
-  const containerVariants = {
+
+  const containerVariants: Variants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
@@ -52,14 +82,14 @@ const Hero = () => {
     }
   };
 
-  const itemVariants = {
+  const itemVariants: Variants = {
     hidden: { y: 30, opacity: 0 },
     visible: {
       y: 0,
       opacity: 1,
       transition: {
         duration: 0.6,
-        ease: [0.22, 1, 0.36, 1]
+        ease: [0.22, 1, 0.36, 1] as const
       }
     }
   };
@@ -67,7 +97,7 @@ const Hero = () => {
   return (
     <section
       ref={containerRef}
-      className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-midnight via-midnight to-darkShade perspective-1000"
+      className="relative min-h-screen flex items-center justify-center overflow-hidden bg-midnight perspective-1000"
     >
       {/* Revolutionary 3D Background Layers */}
       <motion.div
@@ -75,7 +105,7 @@ const Hero = () => {
         style={{ y: backgroundY }}
       >
         <Suspense fallback={<div className="w-full h-full bg-midnight" />}>
-          <NetworkAnimation />
+          <NetworkAnimation mode={networkMode} isMobile={isMobile} reducedMotion={shouldReduceMotion} />
         </Suspense>
       </motion.div>
 
@@ -84,15 +114,15 @@ const Hero = () => {
         className="absolute inset-0 pointer-events-none"
         style={{ y: midgroundY }}
       >
-        {[...Array(20)].map((_, i) => (
+        {floatingElements.map((item) => (
           <motion.div
-            key={i}
+            key={item.id}
             className="absolute"
             style={{
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-              x: useTransform(mouseXSpring, (x) => (x - (typeof window !== 'undefined' ? window.innerWidth : 1920) / 2) * (0.02 + Math.random() * 0.02)),
-              y: useTransform(mouseYSpring, (y) => (y - (typeof window !== 'undefined' ? window.innerHeight : 1080) / 2) * (0.02 + Math.random() * 0.02)),
+              left: `${item.left}%`,
+              top: `${item.top}%`,
+              x: useTransform(mouseXSpring, (x) => ((x - viewportWidth / 2) * item.xFactor * pointerStrength)),
+              y: useTransform(mouseYSpring, (y) => ((y - viewportHeight / 2) * item.yFactor * pointerStrength)),
             }}
             animate={{
               y: [0, -30, 0],
@@ -100,23 +130,23 @@ const Hero = () => {
               scale: [1, 1.5, 1],
             }}
             transition={{
-              duration: 4 + Math.random() * 3,
+              duration: item.duration,
               repeat: Infinity,
-              delay: Math.random() * 2,
-              ease: "easeInOut",
+              delay: item.delay,
+              ease: 'easeInOut',
             }}
           >
-            {i % 4 === 0 && <Atom className="w-3 h-3 text-accent/40" />}
-            {i % 4 === 1 && <Orbit className="w-2 h-2 text-accent/30" />}
-            {i % 4 === 2 && <Star className="w-2 h-2 text-accent/50" />}
-            {i % 4 === 3 && <div className="w-1 h-1 bg-accent/40 rounded-full" />}
+            {item.iconType === 0 && <Atom className="w-3 h-3 text-accent/40" />}
+            {item.iconType === 1 && <Orbit className="w-2 h-2 text-accent/30" />}
+            {item.iconType === 2 && <Star className="w-2 h-2 text-accent/50" />}
+            {item.iconType === 3 && <div className="w-1 h-1 bg-accent/40 rounded-full" />}
           </motion.div>
         ))}
       </motion.div>
 
-      {/* Dynamic Gradient Overlay with Depth */}
+      {/* Soft overlay to add depth without gradients */}
       <motion.div
-        className="absolute inset-0 bg-gradient-to-b from-transparent via-midnight/10 to-midnight/40"
+        className="absolute inset-0 bg-midnight/40"
         style={{ y: foregroundY }}
       />
 
@@ -124,8 +154,8 @@ const Hero = () => {
       <motion.div
         className="absolute top-20 right-20 w-32 h-32 pointer-events-none opacity-20"
         style={{
-          x: useTransform(mouseXSpring, (x) => (x - (typeof window !== 'undefined' ? window.innerWidth : 1920) / 2) * 0.05),
-          y: useTransform(mouseYSpring, (y) => (y - (typeof window !== 'undefined' ? window.innerHeight : 1080) / 2) * 0.05),
+          x: useTransform(mouseXSpring, (x) => ((x - viewportWidth / 2) * 0.05 * pointerStrength)),
+          y: useTransform(mouseYSpring, (y) => ((y - viewportHeight / 2) * 0.05 * pointerStrength)),
         }}
         animate={{
           rotate: 360,
@@ -144,8 +174,8 @@ const Hero = () => {
       <motion.div
         className="absolute bottom-32 left-20 w-24 h-24 pointer-events-none opacity-15"
         style={{
-          x: useTransform(mouseXSpring, (x) => (x - (typeof window !== 'undefined' ? window.innerWidth : 1920) / 2) * -0.03),
-          y: useTransform(mouseYSpring, (y) => (y - (typeof window !== 'undefined' ? window.innerHeight : 1080) / 2) * -0.03),
+          x: useTransform(mouseXSpring, (x) => ((x - viewportWidth / 2) * -0.03 * pointerStrength)),
+          y: useTransform(mouseYSpring, (y) => ((y - viewportHeight / 2) * -0.03 * pointerStrength)),
         }}
         animate={{
           rotate: [0, 45, 0],
@@ -157,7 +187,7 @@ const Hero = () => {
           ease: "easeInOut",
         }}
       >
-        <div className="w-full h-full bg-gradient-to-br from-accent/20 to-transparent rounded-lg transform rotate-45" />
+        <div className="w-full h-full bg-accent/20 rounded-lg transform rotate-45" />
       </motion.div>
       
       <motion.div 
@@ -169,7 +199,7 @@ const Hero = () => {
       >
         {/* Revolutionary Impact Badge with Morphing Effects */}
         <motion.div
-          className="inline-flex items-center gap-3 px-4 sm:px-6 py-3 rounded-full bg-gradient-to-r from-accent/20 via-accent/10 to-accent/20 border border-accent/30 mb-8 sm:mb-12 backdrop-blur-md shadow-2xl shadow-accent/10"
+          className="inline-flex items-center gap-3 px-4 sm:px-6 py-3 rounded-full bg-accent/15 border border-accent/30 mb-8 sm:mb-12 backdrop-blur-md shadow-2xl shadow-accent/10"
           variants={itemVariants}
           whileHover={{
             scale: 1.05,
@@ -185,7 +215,7 @@ const Hero = () => {
             transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
           >
             <motion.div
-              className="w-6 h-6 rounded-full bg-gradient-to-r from-accent to-accent/60 flex items-center justify-center"
+              className="w-6 h-6 rounded-full bg-accent flex items-center justify-center"
               animate={{
                 scale: isHovering ? [1, 1.2, 1] : 1,
                 boxShadow: isHovering
@@ -206,7 +236,7 @@ const Hero = () => {
             />
           </motion.div>
           <motion.span
-            className="text-sm sm:text-base font-semibold bg-gradient-to-r from-accent via-snow to-accent bg-clip-text text-transparent"
+            className="text-sm sm:text-base font-semibold text-accent"
             animate={{
               backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"],
             }}
@@ -223,8 +253,8 @@ const Hero = () => {
             className="text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold leading-tight px-2 relative z-10"
             variants={itemVariants}
             style={{
-              x: useTransform(mouseXSpring, (x) => (x - (typeof window !== 'undefined' ? window.innerWidth : 1920) / 2) * 0.01),
-              y: useTransform(mouseYSpring, (y) => (y - (typeof window !== 'undefined' ? window.innerHeight : 1080) / 2) * 0.01),
+              x: useTransform(mouseXSpring, (x) => ((x - viewportWidth / 2) * 0.01 * pointerStrength)),
+              y: useTransform(mouseYSpring, (y) => ((y - viewportHeight / 2) * 0.01 * pointerStrength)),
             }}
           >
             <motion.span
@@ -238,7 +268,7 @@ const Hero = () => {
               The Future is
             </motion.span>
             <motion.span
-              className="block bg-gradient-to-r from-accent via-accent/80 to-accent bg-clip-text text-transparent relative"
+              className="block text-accent relative"
               animate={{
                 backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"],
               }}
@@ -251,7 +281,7 @@ const Hero = () => {
             >
               Collaborative Intelligence
               <motion.div
-                className="absolute inset-0 bg-gradient-to-r from-accent/20 via-transparent to-accent/20 blur-xl"
+                className="absolute inset-0 bg-accent/20 blur-xl"
                 animate={{
                   opacity: [0, 0.5, 0],
                   scale: [0.8, 1.2, 0.8],
@@ -265,8 +295,8 @@ const Hero = () => {
           <motion.h1
             className="absolute top-2 left-2 text-4xl sm:text-5xl md:text-7xl lg:text-8xl font-bold leading-tight px-2 text-accent/10 -z-10"
             style={{
-              x: useTransform(mouseXSpring, (x) => (x - (typeof window !== 'undefined' ? window.innerWidth : 1920) / 2) * -0.005),
-              y: useTransform(mouseYSpring, (y) => (y - (typeof window !== 'undefined' ? window.innerHeight : 1080) / 2) * -0.005),
+              x: useTransform(mouseXSpring, (x) => ((x - viewportWidth / 2) * -0.005 * pointerStrength)),
+              y: useTransform(mouseYSpring, (y) => ((y - viewportHeight / 2) * -0.005 * pointerStrength)),
             }}
           >
             <span className="block mb-2 sm:mb-4">The Future is</span>
@@ -298,16 +328,16 @@ const Hero = () => {
 
         {/* Enhanced CTAs with Urgency */}
         <motion.div 
-          className="flex flex-col sm:flex-row gap-4 justify-center mb-12 sm:mb-16"
+          className="flex flex-col sm:flex-row gap-4 justify-center mb-6 sm:mb-10"
           variants={itemVariants}
         >
           <Link to="/tools" className="w-full sm:w-auto">
             <Button
               size="lg"
-              className="w-full sm:w-auto bg-gradient-to-r from-accent to-accent/80 hover:from-accent/90 hover:to-accent/70 text-white px-8 sm:px-10 py-4 sm:py-5 text-base sm:text-lg font-bold rounded-full shadow-2xl hover:shadow-accent/25 transition-all duration-300 group relative overflow-hidden"
+              className="w-full sm:w-auto bg-accent hover:bg-accent/90 text-white px-8 sm:px-10 py-4 sm:py-5 text-base sm:text-lg font-bold rounded-full shadow-2xl hover:shadow-accent/25 transition-all duration-300 group relative overflow-hidden"
             >
               <motion.div
-                className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent"
+                className="absolute inset-0 bg-white/20"
                 initial={{ x: "-100%" }}
                 whileHover={{ x: "100%" }}
                 transition={{ duration: 0.6 }}

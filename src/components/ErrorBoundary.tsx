@@ -165,7 +165,7 @@ const ErrorFallback: React.FC<ErrorFallbackProps> = ({ error, resetErrorBoundary
       initial={{ opacity: 0, scale: 0.95 }}
       animate={{ opacity: 1, scale: 1 }}
       exit={{ opacity: 0, scale: 0.95 }}
-      className="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-red-50 to-red-100 dark:from-red-950 dark:to-red-900"
+      className="min-h-screen flex items-center justify-center p-4 bg-red-50 dark:bg-red-950"
     >
       <Card className="w-full max-w-2xl shadow-2xl border-red-200 dark:border-red-800">
         <CardHeader className="text-center">

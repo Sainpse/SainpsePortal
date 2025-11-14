@@ -83,7 +83,7 @@ const Mission = () => {
       content: "The Sainpse Institute of augmented intelligence where human ingenuity and artificial intelligence converge to unlock extraordinary possibilities.",
       highlight: "Inspired by the brain's synapses, the essence of connection and emergence",
       additionalText: "we believe intelligent systems are not limited to technology but extend to society and organizations working in harmony.",
-      color: "from-accent/5 via-accent/10 to-accent/5",
+      color: "bg-accent/10",
       badge: "Genesis",
       stats: "2024 - Present",
       year: "2024"
@@ -95,7 +95,7 @@ const Mission = () => {
       content: "Our mission is to empower individuals, business and communities to collaborate in ways that",
       highlight: "amplify intelligence, foster innovation, ease connection,",
       additionalText: "and drive transformative progress. By leveraging cutting-edge Augmented/AI tools and embracing the collective potential of networks, we aim to advance knowledge, spark creativity, and shape a future where intelligence is truly emergent at all levels.",
-      color: "from-accent/5 via-accent/10 to-accent/5",
+      color: "bg-accent/10",
       badge: "Vision",
       stats: "Global Impact",
       year: "Present"
@@ -107,7 +107,7 @@ const Mission = () => {
       content: "Sainpse is more than a philosophy—it's a movement to inspire systems, both human and digital, to achieve more together than they ever could alone.",
       highlight: "A movement to inspire systems",
       additionalText: "",
-      color: "from-accent/5 via-accent/10 to-accent/5",
+      color: "bg-accent/10",
       badge: "Future",
       stats: "Infinite Possibilities",
       year: "Future"
@@ -118,7 +118,7 @@ const Mission = () => {
     <section 
       ref={containerRef}
       id="mission" 
-      className="py-20 md:py-32 bg-gradient-to-b from-midnight via-darkShade to-midnight relative overflow-hidden"
+      className="py-20 md:py-32 bg-midnight relative overflow-hidden"
     >
       {/* Enhanced animated background decoration */}
       <motion.div 
@@ -126,16 +126,9 @@ const Mission = () => {
         style={{ y: backgroundY }}
       >
         <motion.div 
-          className="absolute inset-0 opacity-20"
-          animate={{
-            background: [
-              "radial-gradient(circle at 20% 20%, rgba(56, 173, 169, 0.08) 0%, transparent 50%), radial-gradient(circle at 80% 80%, rgba(56, 173, 169, 0.05) 0%, transparent 50%)",
-              "radial-gradient(circle at 80% 20%, rgba(56, 173, 169, 0.08) 0%, transparent 50%), radial-gradient(circle at 20% 80%, rgba(56, 173, 169, 0.05) 0%, transparent 50%)",
-              "radial-gradient(circle at 50% 50%, rgba(56, 173, 169, 0.08) 0%, transparent 50%), radial-gradient(circle at 30% 70%, rgba(56, 173, 169, 0.05) 0%, transparent 50%)",
-              "radial-gradient(circle at 20% 20%, rgba(56, 173, 169, 0.08) 0%, transparent 50%), radial-gradient(circle at 80% 80%, rgba(56, 173, 169, 0.05) 0%, transparent 50%)",
-            ]
-          }}
-          transition={{ duration: 18, repeat: Infinity }}
+          className="absolute inset-0 opacity-20 bg-accent/10"
+          animate={{ opacity: [0.1, 0.2, 0.1] }}
+          transition={{ duration: 8, repeat: Infinity }}
         />
         
         {/* Minimal floating particles */}
@@ -213,11 +206,11 @@ const Mission = () => {
           <div className="hidden md:block">
             {/* Timeline Track */}
             <div className="relative mb-16">
-              <div className="absolute top-1/2 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-accent/20 to-transparent rounded-full transform -translate-y-1/2"></div>
+              <div className="absolute top-1/2 left-0 right-0 h-1 bg-accent/20 rounded-full transform -translate-y-1/2"></div>
 
               {/* Animated Progress Line */}
               <motion.div
-                className="absolute top-1/2 left-0 h-1 bg-gradient-to-r from-accent via-accent to-accent/60 rounded-full transform -translate-y-1/2 origin-left"
+                className="absolute top-1/2 left-0 h-1 bg-accent rounded-full transform -translate-y-1/2 origin-left"
                 style={{
                   width: `${timelineProgress}%`,
                 }}
@@ -242,7 +235,7 @@ const Mission = () => {
                   >
                     {/* Node Circle */}
                     <motion.div
-                      className={`w-16 h-16 rounded-full bg-gradient-to-br from-accent to-accent/80 border-4 border-midnight shadow-lg flex items-center justify-center z-10 ${
+                      className={`w-16 h-16 rounded-full bg-accent border-4 border-midnight shadow-lg flex items-center justify-center z-10 ${
                         currentStep === index ? 'ring-4 ring-accent/30' : ''
                       }`}
                       whileHover={{
@@ -292,7 +285,7 @@ const Mission = () => {
             >
               <div className="flex items-start gap-6">
                 <motion.div
-                  className="w-20 h-20 rounded-2xl bg-gradient-to-br from-accent/20 to-accent/10 flex items-center justify-center flex-shrink-0"
+                  className="w-20 h-20 rounded-2xl bg-accent/15 flex items-center justify-center flex-shrink-0"
                   whileHover={{ scale: 1.05, rotate: 5 }}
                 >
                   {React.createElement(timelineData[currentStep].icon, { className: "w-10 h-10 text-accent" })}
@@ -396,7 +389,7 @@ const Mission = () => {
         <div className="md:hidden">
           <div className="relative pl-2">
             {/* Mobile Timeline Line */}
-            <div className="absolute left-8 top-0 w-1 h-full bg-gradient-to-b from-accent/20 via-accent/30 to-accent/20 rounded-full"></div>
+            <div className="absolute left-8 top-0 w-1 h-full bg-accent/20 rounded-full"></div>
 
             <div className="space-y-12">
               {timelineData.map((item, index) => (
@@ -410,7 +403,7 @@ const Mission = () => {
                 >
                   {/* Mobile Timeline Node */}
                   <motion.div
-                    className="w-12 h-12 rounded-full bg-gradient-to-br from-accent to-accent/80 border-3 border-midnight flex items-center justify-center z-10 shadow-lg mr-6 flex-shrink-0"
+                    className="w-12 h-12 rounded-full bg-accent border-3 border-midnight flex items-center justify-center z-10 shadow-lg mr-6 flex-shrink-0"
                     variants={nodeVariants}
                     whileHover={{
                       scale: 1.1,
@@ -447,9 +440,9 @@ const Mission = () => {
                     whileHover={{ y: -4, scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
                   >
-                    {/* Background gradient */}
+                    {/* Background accent overlay */}
                     <motion.div
-                      className={`absolute inset-0 bg-gradient-to-br ${item.color} opacity-0 group-hover:opacity-100 transition-opacity duration-500`}
+                      className={`absolute inset-0 ${item.color} opacity-0 group-hover:opacity-100 transition-opacity duration-500`}
                     />
 
                     <div className="relative z-10">
@@ -498,7 +491,7 @@ const Mission = () => {
                 variants={itemVariants}
               >
                 <motion.div
-                  className="w-14 h-14 rounded-full bg-gradient-to-br from-accent to-accent/80 border-3 border-midnight flex items-center justify-center shadow-lg mr-6"
+                  className="w-14 h-14 rounded-full bg-accent border-3 border-midnight flex items-center justify-center shadow-lg mr-6"
                   variants={nodeVariants}
                   whileHover={{
                     scale: 1.1,

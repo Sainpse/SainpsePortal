@@ -624,7 +624,7 @@ const TrendingRepos = () => {
     <section
       ref={containerRef}
       id="trending-repos"
-      className="py-20 md:py-32 bg-gradient-to-b from-midnight via-darkShade to-midnight relative overflow-hidden perspective-1000"
+      className="py-20 md:py-32 bg-midnight relative overflow-hidden perspective-1000"
     >
       {/* Minimal Clean Background */}
       <motion.div
@@ -632,18 +632,12 @@ const TrendingRepos = () => {
         className="absolute inset-0 pointer-events-none"
         style={{ y: backgroundY }}
       >
-        {/* Subtle gradient overlay */}
+        {/* Subtle overlay */}
         <motion.div
-          className="absolute inset-0 opacity-20"
-          animate={{
-            background: [
-              "radial-gradient(circle at 20% 20%, rgba(56, 173, 169, 0.05) 0%, transparent 50%)",
-              "radial-gradient(circle at 80% 80%, rgba(56, 173, 169, 0.05) 0%, transparent 50%)",
-              "radial-gradient(circle at 20% 20%, rgba(56, 173, 169, 0.05) 0%, transparent 50%)"
-            ]
-          }}
+          className="absolute inset-0 opacity-20 bg-accent/10"
+          animate={{ opacity: [0.1, 0.2, 0.1] }}
           transition={{
-            duration: 15,
+            duration: 10,
             repeat: Infinity,
             ease: "easeInOut"
           }}
@@ -723,9 +717,10 @@ const TrendingRepos = () => {
             }}
           >
             <motion.div
-              className="absolute inset-0 bg-gradient-to-r from-transparent via-accent/10 to-transparent"
+              className="absolute inset-0 bg-accent/10"
               animate={{
-                x: ['-100%', '100%']
+                x: ['-20%', '20%'],
+                opacity: [0.2, 0.5, 0.2]
               }}
               transition={{
                 duration: 3,
@@ -958,7 +953,7 @@ const TrendingRepos = () => {
                     >
                 {/* Compact Modern Card Container */}
                 <motion.div
-                  className="relative bg-gradient-to-br from-white/6 via-white/3 to-white/6 backdrop-blur-lg border border-accent/15 rounded-2xl p-6 overflow-hidden transform-gpu"
+                  className="relative bg-white/5 backdrop-blur-lg border border-accent/15 rounded-2xl p-6 overflow-hidden transform-gpu"
                   style={{
                     transformStyle: "preserve-3d"
                   }}
@@ -972,9 +967,10 @@ const TrendingRepos = () => {
                 >
                   {/* Subtle Shimmer Effect */}
                   <motion.div
-                    className="absolute inset-0 bg-gradient-to-r from-transparent via-accent/5 to-transparent opacity-0 group-hover:opacity-100"
+                    className="absolute inset-0 bg-accent/5 opacity-0 group-hover:opacity-100"
                     animate={hoveredCard === repoIndex ? {
-                      x: ['-100%', '100%']
+                      x: ['-20%', '20%'],
+                      opacity: [0.1, 0.4, 0.1]
                     } : {}}
                     transition={{
                       duration: 2,

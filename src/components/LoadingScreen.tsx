@@ -4,7 +4,7 @@ import { PuffLoader } from 'react-spinners';
 
 const LoadingScreen = () => {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-midnight to-midnight/95 text-snow flex items-center justify-center">
+    <div className="min-h-screen bg-midnight text-snow flex items-center justify-center">
       <div className="fixed inset-0 bg-grid-white/[0.02] bg-[size:60px_60px] pointer-events-none" />
       <div className="text-center">
         <motion.div

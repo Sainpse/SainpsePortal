@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { createClient } from '@supabase/supabase-js';
-import { motion, AnimatePresence, useScroll, useTransform, useSpring, useMotionValue, useVelocity } from 'framer-motion';
-import { Aperture, Sparkles, Zap, Brain, Eye, Layers, Orbit, Atom } from 'lucide-react';
+import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
+import { Menu, X } from 'lucide-react';
 import Hero from '../components/Hero';
 import Mission from '../components/Mission';
 import ValuesCarousel from '../components/ValuesCarousel';
@@ -24,17 +24,11 @@ const Index = () => {
   const [authLoading, setAuthLoading] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-  const [isHovering, setIsHovering] = useState(false);
   const navigate = useNavigate();
 
   // Advanced motion values for immersive effects
   const containerRef = useRef(null);
   const { scrollY, scrollYProgress } = useScroll();
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-  const mouseXSpring = useSpring(mouseX, { stiffness: 500, damping: 100 });
-  const mouseYSpring = useSpring(mouseY, { stiffness: 500, damping: 100 });
 
   // Parallax transforms
   const backgroundY = useTransform(scrollY, [0, 1000], [0, -200]);
@@ -81,18 +75,6 @@ const Index = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Enhanced mouse tracking for magnetic effects
-  useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      const { clientX, clientY } = e;
-      setMousePosition({ x: clientX, y: clientY });
-      mouseX.set(clientX);
-      mouseY.set(clientY);
-    };
-
-    window.addEventListener('mousemove', handleMouseMove);
-    return () => window.removeEventListener('mousemove', handleMouseMove);
-  }, [mouseX, mouseY]);
 
   const navLinks = [
     { href: '#mission', label: 'About Us' },
@@ -101,66 +83,6 @@ const Index = () => {
     { href: '/education', label: 'Education' },
     { href: '#footer', label: 'Contact Us' },
   ];
-
-  const headerVariants = {
-    hidden: {
-      y: -100,
-      opacity: 0
-    },
-    visible: {
-      y: 0,
-      opacity: 1,
-      transition: {
-        duration: 0.8,
-        ease: [0.22, 1, 0.36, 1],
-        staggerChildren: 0.1
-      }
-    }
-  };
-
-  const itemVariants = {
-    hidden: { y: -20, opacity: 0 },
-    visible: { 
-      y: 0, 
-      opacity: 1,
-      transition: {
-        duration: 0.5,
-        ease: "easeOut"
-      }
-    }
-  };
-
-  const logoVariants = {
-    hidden: { scale: 0.8, opacity: 0 },
-    visible: { 
-      scale: 1, 
-      opacity: 1,
-      transition: {
-        type: "spring",
-        stiffness: 200,
-        damping: 15
-      }
-    }
-  };
-
-  const letterAnimation = {
-    rest: {
-      y: 0,
-      transition: {
-        duration: 0.1,
-        type: "tween",
-        ease: "easeIn"
-      }
-    },
-    hover: {
-      y: -3,
-      transition: {
-        duration: 0.1,
-        type: "tween",
-        ease: "easeOut"
-      }
-    }
-  };
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
@@ -213,262 +135,112 @@ const Index = () => {
         ))}
       </motion.div>
 
-      {/* Revolutionary Floating Navigation */}
-      <motion.div
-        initial="hidden"
-        animate="visible"
-        variants={headerVariants}
-        className={`fixed top-6 left-1/2 transform -translate-x-1/2 z-50 transition-all duration-500 ${
-          isScrolled
-            ? 'bg-midnight/80 backdrop-blur-xl border border-accent/20 shadow-2xl shadow-accent/10'
-            : 'bg-midnight/60 backdrop-blur-lg border border-accent/10'
-        } rounded-2xl px-6 py-3`}
+      {/* Simplified Navigation */}
+      <motion.header
+        initial={{ y: -30, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+        className="fixed top-4 left-0 right-0 z-50 px-4"
         style={{ opacity: headerOpacity }}
-        whileHover={{ scale: 1.02, y: -2 }}
       >
-        <div className="flex items-center justify-between w-full max-w-6xl mx-auto">
-          {/* Revolutionary Logo with Morphing Effects */}
-          <motion.div
-            variants={logoVariants}
-            className="flex items-center group cursor-pointer"
-            onHoverStart={() => setIsHovering(true)}
-            onHoverEnd={() => setIsHovering(false)}
-            whileHover={{ scale: 1.05 }}
-          >
-            <motion.div className="relative mr-3">
-              <motion.img
-                src="/latest_logo2_black_NObg.png"
-                alt="Sainpse Logo"
-                className="w-8 h-8 relative z-10"
-                animate={{
-                  rotate: isHovering ? 360 : 0,
-                  scale: isHovering ? 1.1 : 1,
-                }}
-                transition={{ duration: 0.8, ease: "easeInOut" }}
-              />
-              <motion.div
-                className="absolute inset-0 bg-accent/20 rounded-full blur-md"
-                animate={{
-                  scale: isHovering ? 1.5 : 0,
-                  opacity: isHovering ? 1 : 0,
-                }}
-                transition={{ duration: 0.3 }}
-              />
-            </motion.div>
-            <motion.h1
-              className="text-xl font-bold tracking-tight bg-gradient-to-r from-snow via-accent/80 to-snow bg-clip-text text-transparent"
-              whileHover="hover"
-              initial="rest"
-            >
-              {/* Enhanced letter animation with stagger */}
-              {"Sainpse".split("").map((letter, index) => (
-                <motion.span
-                  key={index}
-                  variants={letterAnimation}
-                  style={{ display: "inline-block" }}
-                  custom={index}
-                  whileHover={{
-                    y: -3,
-                    color: "#38ADA9",
-                    textShadow: "0 0 8px rgba(56, 173, 169, 0.6)",
-                  }}
-                  transition={{ delay: index * 0.05 }}
-                >
-                  {letter}
-                </motion.span>
-              ))}
-            </motion.h1>
-          </motion.div>
+        <div
+          className={`mx-auto flex max-w-6xl items-center justify-between gap-4 rounded-2xl border px-5 py-3 transition-colors ${
+            isScrolled
+              ? 'border-accent/20 bg-midnight/85 shadow-lg shadow-accent/10'
+              : 'border-white/5 bg-midnight/70'
+          } backdrop-blur-xl`}
+        >
+          <Link to="/" className="flex items-center gap-3">
+            <img src="/latest_logo2_black_NObg.png" alt="Sainpse Logo" className="h-9 w-9" />
+            <span className="text-lg font-semibold tracking-tight text-snow">Sainpse</span>
+          </Link>
 
-          {/* Magnetic Navigation Links */}
-          <nav className="hidden md:flex items-center space-x-1">
-            {navLinks.map((link, index) => (
-              <motion.div
-                key={link.href}
-                className="relative"
-                whileHover={{ scale: 1.05 }}
-                style={{
-                  x: useTransform(mouseXSpring, (x) => {
-                    const rect = typeof window !== 'undefined' ? document.querySelector(`[data-nav="${link.href}"]`)?.getBoundingClientRect() : null;
-                    if (!rect) return 0;
-                    const distance = Math.abs(x - (rect.left + rect.width / 2));
-                    return distance < 100 ? (x - (rect.left + rect.width / 2)) * 0.1 : 0;
-                  }),
-                }}
-              >
-                {link.href.startsWith('#') ? (
-                  <motion.a
-                    data-nav={link.href}
-                    variants={itemVariants}
-                    href={link.href}
-                    onClick={(e) => handleNavClick(e, link.href)}
-                    className="group relative px-4 py-2 text-sm font-medium transition-all duration-300 hover:text-accent rounded-lg hover:bg-accent/10 backdrop-blur-sm border border-transparent hover:border-accent/20"
-                    custom={index}
-                  >
-                    <motion.span
-                      className="inline-block relative z-10"
-                      whileHover={{
-                        y: -1,
-                        textShadow: "0 0 8px rgba(56, 173, 169, 0.6)",
-                      }}
-                      transition={{ duration: 0.2 }}
-                    >
-                      {link.label}
-                    </motion.span>
-                    <motion.div
-                      className="absolute inset-0 bg-gradient-to-r from-accent/0 via-accent/10 to-accent/0 rounded-lg opacity-0 group-hover:opacity-100"
-                      initial={{ scale: 0.8 }}
-                      whileHover={{ scale: 1 }}
-                      transition={{ duration: 0.3 }}
-                    />
-                  </motion.a>
-                ) : (
-                  <motion.div variants={itemVariants} custom={index}>
-                    <Link
-                      data-nav={link.href}
-                      to={link.href}
-                      className="group relative px-4 py-2 text-sm font-medium transition-all duration-300 hover:text-accent rounded-lg hover:bg-accent/10 backdrop-blur-sm border border-transparent hover:border-accent/20"
-                    >
-                      <motion.span
-                        className="inline-block relative z-10"
-                        whileHover={{
-                          y: -1,
-                          textShadow: "0 0 8px rgba(56, 173, 169, 0.6)",
-                        }}
-                        transition={{ duration: 0.2 }}
-                      >
-                        {link.label}
-                      </motion.span>
-                      <motion.div
-                        className="absolute inset-0 bg-gradient-to-r from-accent/0 via-accent/10 to-accent/0 rounded-lg opacity-0 group-hover:opacity-100"
-                        initial={{ scale: 0.8 }}
-                        whileHover={{ scale: 1 }}
-                        transition={{ duration: 0.3 }}
-                      />
-                    </Link>
-                  </motion.div>
-                )}
-              </motion.div>
+          <nav className="hidden items-center gap-6 text-sm font-medium text-snow/80 md:flex">
+            {navLinks.map((link) => (
+              link.href.startsWith('#') ? (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  onClick={(e) => handleNavClick(e, link.href)}
+                  className="transition-colors hover:text-accent"
+                >
+                  {link.label}
+                </a>
+              ) : (
+                <Link
+                  key={link.href}
+                  to={link.href}
+                  className="transition-colors hover:text-accent"
+                >
+                  {link.label}
+                </Link>
+              )
             ))}
           </nav>
 
-          {/* Revolutionary Mobile Menu Button */}
-          <motion.button
-            variants={itemVariants}
-            className="md:hidden relative p-2 text-snow focus:outline-none group"
-            onClick={() => setMenuOpen(!menuOpen)}
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.95 }}
-          >
-            <motion.div
-              className="absolute inset-0 bg-accent/20 rounded-lg opacity-0 group-hover:opacity-100"
-              initial={{ scale: 0.8 }}
-              whileHover={{ scale: 1 }}
-              transition={{ duration: 0.2 }}
-            />
-            <motion.div
-              className="relative z-10"
-              animate={{ rotate: menuOpen ? 180 : 0 }}
-              transition={{ duration: 0.3 }}
+          <div className="flex items-center gap-3">
+            <button
+              className="hidden rounded-full border border-accent/40 px-4 py-2 text-sm font-semibold text-accent transition hover:bg-accent hover:text-white md:inline-flex"
+              onClick={() => setShowAuth(true)}
             >
-              {menuOpen ? (
-                <motion.div
-                  initial={{ scale: 0 }}
-                  animate={{ scale: 1 }}
-                  transition={{ duration: 0.2 }}
-                >
-                  <Zap className="w-5 h-5" />
-                </motion.div>
-              ) : (
-                <motion.div
-                  initial={{ scale: 0 }}
-                  animate={{ scale: 1 }}
-                  transition={{ duration: 0.2 }}
-                >
-                  <Layers className="w-5 h-5" />
-                </motion.div>
-              )}
-            </motion.div>
-          </motion.button>
+              Join Waitlist
+            </button>
+            <button
+              className="inline-flex items-center rounded-full border border-snow/20 p-2 text-snow transition hover:border-accent hover:text-accent md:hidden"
+              onClick={() => setMenuOpen((prev) => !prev)}
+              aria-expanded={menuOpen}
+              aria-label="Toggle navigation menu"
+            >
+              {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
+          </div>
         </div>
 
-        {/* Revolutionary Mobile Menu */}
         <AnimatePresence>
           {menuOpen && (
             <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: -20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95, y: -20 }}
-              transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute top-full left-0 right-0 mt-4 mx-4 md:hidden bg-midnight/90 backdrop-blur-xl border border-accent/20 rounded-2xl shadow-2xl shadow-accent/10 overflow-hidden"
+              initial={{ opacity: 0, y: -12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.25 }}
+              className="mx-auto mt-3 w-full max-w-6xl rounded-2xl border border-accent/10 bg-midnight/90 p-4 text-sm text-snow md:hidden"
             >
-              <motion.div
-                className="absolute inset-0 bg-gradient-to-br from-accent/5 via-transparent to-accent/5"
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.2 }}
-              />
-              <nav className="relative z-10 p-6">
-                <motion.div className="grid gap-2">
-                  {navLinks.map((link, index) => (
-                    <motion.div
+              <div className="space-y-3">
+                {navLinks.map((link) => (
+                  link.href.startsWith('#') ? (
+                    <a
                       key={link.href}
-                      initial={{ x: -30, opacity: 0 }}
-                      animate={{ x: 0, opacity: 1 }}
-                      transition={{
-                        delay: index * 0.1 + 0.2,
-                        duration: 0.5,
-                        ease: [0.22, 1, 0.36, 1]
-                      }}
+                      href={link.href}
+                      onClick={(e) => handleNavClick(e, link.href)}
+                      className="block rounded-xl px-4 py-2 transition hover:bg-accent/10"
                     >
-                      {link.href.startsWith('#') ? (
-                        <motion.a
-                          href={link.href}
-                          onClick={(e) => handleNavClick(e, link.href)}
-                          className="group relative flex items-center px-4 py-3 text-base font-medium transition-all duration-300 hover:text-accent rounded-xl hover:bg-accent/10 backdrop-blur-sm border border-transparent hover:border-accent/20"
-                          whileHover={{ x: 4, scale: 1.02 }}
-                          whileTap={{ scale: 0.98 }}
-                        >
-                          <motion.div
-                            className="w-2 h-2 bg-accent/40 rounded-full mr-3 group-hover:bg-accent"
-                            whileHover={{ scale: 1.5 }}
-                            transition={{ duration: 0.2 }}
-                          />
-                          <span className="relative z-10">{link.label}</span>
-                          <motion.div
-                            className="absolute inset-0 bg-gradient-to-r from-accent/0 via-accent/5 to-accent/0 rounded-xl opacity-0 group-hover:opacity-100"
-                            initial={{ scale: 0.8 }}
-                            whileHover={{ scale: 1 }}
-                            transition={{ duration: 0.3 }}
-                          />
-                        </motion.a>
-                      ) : (
-                        <Link
-                          to={link.href}
-                          className="group relative flex items-center px-4 py-3 text-base font-medium transition-all duration-300 hover:text-accent rounded-xl hover:bg-accent/10 backdrop-blur-sm border border-transparent hover:border-accent/20"
-                        >
-                          <motion.div
-                            className="w-2 h-2 bg-accent/40 rounded-full mr-3 group-hover:bg-accent"
-                            whileHover={{ scale: 1.5 }}
-                            transition={{ duration: 0.2 }}
-                          />
-                          <span className="relative z-10">{link.label}</span>
-                          <motion.div
-                            className="absolute inset-0 bg-gradient-to-r from-accent/0 via-accent/5 to-accent/0 rounded-xl opacity-0 group-hover:opacity-100"
-                            initial={{ scale: 0.8 }}
-                            whileHover={{ scale: 1 }}
-                            transition={{ duration: 0.3 }}
-                          />
-                        </Link>
-                      )}
-                    </motion.div>
-                  ))}
-                </motion.div>
-              </nav>
+                      {link.label}
+                    </a>
+                  ) : (
+                    <Link
+                      key={link.href}
+                      to={link.href}
+                      onClick={() => setMenuOpen(false)}
+                      className="block rounded-xl px-4 py-2 transition hover:bg-accent/10"
+                    >
+                      {link.label}
+                    </Link>
+                  )
+                ))}
+                <button
+                  className="w-full rounded-full border border-accent/40 px-4 py-2 font-semibold text-accent transition hover:bg-accent hover:text-white"
+                  onClick={() => {
+                    setShowAuth(true);
+                    setMenuOpen(false);
+                  }}
+                >
+                  Join Waitlist
+                </button>
+              </div>
             </motion.div>
           )}
         </AnimatePresence>
-      </motion.div>
+      </motion.header>
       {/* Revolutionary Main Content with Floating Elements */}
       <motion.div
         className="relative pt-24"
@@ -502,7 +274,7 @@ const Index = () => {
 
         <motion.div className="fixed top-1/2 left-10 w-16 h-16 pointer-events-none z-10">
           <motion.div
-            className="w-full h-full bg-gradient-to-br from-accent/20 to-transparent rounded-lg"
+            className="w-full h-full bg-accent/20 rounded-lg"
             animate={{
               rotate: [0, 45, 0],
               scale: [1, 1.2, 1],

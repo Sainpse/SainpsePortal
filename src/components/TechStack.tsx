@@ -193,18 +193,12 @@ const TechStack = () => {
   };
 
   return (
-    <section className="py-24 px-4 relative overflow-hidden">
+    <section className="py-24 px-4 relative overflow-hidden bg-midnight">
       {/* Animated background decoration */}
       <motion.div 
-        className="absolute inset-0 opacity-30"
-        animate={{
-          background: [
-            "radial-gradient(circle at 20% 20%, rgba(16, 185, 129, 0.1) 0%, transparent 50%)",
-            "radial-gradient(circle at 80% 80%, rgba(16, 185, 129, 0.1) 0%, transparent 50%)",
-            "radial-gradient(circle at 20% 20%, rgba(16, 185, 129, 0.1) 0%, transparent 50%)",
-          ]
-        }}
-        transition={{ duration: 10, repeat: Infinity }}
+        className="absolute inset-0 opacity-30 bg-emerald-500/10"
+        animate={{ opacity: [0.1, 0.2, 0.1] }}
+        transition={{ duration: 8, repeat: Infinity }}
       />
 
       <div className="max-w-7xl mx-auto relative">
@@ -224,7 +218,7 @@ const TechStack = () => {
           </motion.div>
 
           <motion.h2 
-            className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 sm:mb-6 bg-clip-text text-transparent bg-gradient-to-r from-emerald-400 via-cyan-400 to-emerald-400"
+            className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4 sm:mb-6 text-emerald-200"
             variants={fadeInUp}
           >
             Technology Stack
@@ -301,7 +295,7 @@ const TechStack = () => {
                 </div>
 
                 <motion.div
-                  className="absolute inset-0 rounded-2xl bg-gradient-to-r from-emerald-500/10 to-cyan-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                  className="absolute inset-0 rounded-2xl bg-emerald-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                   initial={false}
                   animate={{
                     scale: hoveredTech === tech.name ? 1.05 : 1,
@@ -345,7 +339,7 @@ const TechStack = () => {
           >
             <Button
               size="lg"
-              className="w-full sm:w-auto bg-gradient-to-r from-emerald-400 to-cyan-400 text-black hover:opacity-90 transition-all duration-300 group"
+              className="w-full sm:w-auto bg-accent text-black hover:bg-accent/80 transition-all duration-300 group"
             >
               Explore Integrations
               <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
