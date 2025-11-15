@@ -14,6 +14,9 @@ concurrency:
 env:
   NODE_VERSION: '20'
   BUN_VERSION: '1.1.38'
+  # Render deploy hooks (configure as GitHub secrets)
+  # RENDER_WATCHLIST_PROD_HOOK, RENDER_WATCHLIST_PREVIEW_HOOK,
+  # RENDER_FRONTEND_PROD_HOOK, RENDER_FRONTEND_PREVIEW_HOOK
 
 jobs:
   # Quality checks with modern tooling
@@ -66,7 +69,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node-version }}
-          cache: 'npm'
 
       - name: 🏗️ Setup Bun
         uses: oven-sh/setup-bun@v2
@@ -164,6 +166,64 @@ jobs:
         run: echo "Deploy to production environment"
         # Add your production deployment logic here
 
+  deploy_watchlist_api:
+    name: 🛰️ Deploy Watchlist API
+    runs-on: ubuntu-latest
+    needs: [build]
+    if: ${{ github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop' || github.event_name == 'pull_request' }}
+    steps:
+      - name: 📡 Trigger Render deploy
+        shell: bash
+        env:
+          PROD_HOOK: ${{ secrets.RENDER_WATCHLIST_PROD_HOOK }}
+          PREVIEW_HOOK: ${{ secrets.RENDER_WATCHLIST_PREVIEW_HOOK }}
+        run: |
+          set -euo pipefail
+          if [[ "${GITHUB_REF}" == "refs/heads/main" ]]; then
+            HOOK="$PROD_HOOK"
+            TARGET="production"
+          else
+            HOOK="$PREVIEW_HOOK"
+            TARGET="preview"
+          fi
+
+          if [[ -z "${HOOK:-}" ]]; then
+            echo "Missing Render deploy hook for ${TARGET} environment"
+            exit 1
+          fi
+
+          echo "Triggering ${TARGET} Watchlist API deploy"
+          curl --fail --retry 5 --retry-all-errors --retry-delay 5 -X POST "$HOOK"
+
+  deploy_frontend:
+    name: 🌐 Deploy Frontend
+    runs-on: ubuntu-latest
+    needs: [build, deploy_watchlist_api]
+    if: ${{ github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop' || github.event_name == 'pull_request' }}
+    steps:
+      - name: 📡 Trigger Render deploy
+        shell: bash
+        env:
+          PROD_HOOK: ${{ secrets.RENDER_FRONTEND_PROD_HOOK }}
+          PREVIEW_HOOK: ${{ secrets.RENDER_FRONTEND_PREVIEW_HOOK }}
+        run: |
+          set -euo pipefail
+          if [[ "${GITHUB_REF}" == "refs/heads/main" ]]; then
+            HOOK="$PROD_HOOK"
+            TARGET="production"
+          else
+            HOOK="$PREVIEW_HOOK"
+            TARGET="preview"
+          fi
+
+          if [[ -z "${HOOK:-}" ]]; then
+            echo "Missing Render deploy hook for ${TARGET} environment"
+            exit 1
+          fi
+
+          echo "Triggering ${TARGET} frontend deploy"
+          curl --fail --retry 5 --retry-all-errors --retry-delay 5 -X POST "$HOOK"
+
   # Dependency updates and security
   security:
     name: 🔒 Security Scan
@@ -193,7 +253,7 @@ jobs:
   notify:
     name: 📢 Notifications
     runs-on: ubuntu-latest
-    needs: [quality, test, performance, build]
+    needs: [quality, test, performance, build, deploy_watchlist_api, deploy_frontend]
     if: always()
     
     steps:
@@ -203,11 +263,13 @@ jobs:
           echo "Tests: ${{ needs.test.result }}"
           echo "Performance: ${{ needs.performance.result }}"
           echo "Build: ${{ needs.build.result }}"
+          echo "Deploy Watchlist API: ${{ needs.deploy_watchlist_api.result }}"
+          echo "Deploy Frontend: ${{ needs.deploy_frontend.result }}"
           
       - name: 🎉 Success notification
-        if: ${{ needs.quality.result == 'success' && needs.test.result == 'success' && needs.build.result == 'success' }}
+        if: ${{ needs.quality.result == 'success' && needs.test.result == 'success' && needs.build.result == 'success' && needs.deploy_watchlist_api.result == 'success' && needs.deploy_frontend.result == 'success' }}
         run: echo "🎉 All checks passed! Ready for deployment."
         
       - name: ❌ Failure notification
-        if: ${{ needs.quality.result == 'failure' || needs.test.result == 'failure' || needs.build.result == 'failure' }}
+        if: ${{ needs.quality.result == 'failure' || needs.test.result == 'failure' || needs.build.result == 'failure' || needs.deploy_watchlist_api.result == 'failure' || needs.deploy_frontend.result == 'failure' }}
         run: echo "❌ Some checks failed. Please review the logs."

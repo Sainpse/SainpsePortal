@@ -2,6 +2,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { useAppStore } from '@/stores/app-store';
+import { safeRandomUUID } from '@/lib/utils';
 import { AnimatePresence, motion } from 'framer-motion';
 import { AlertTriangle, Bug, ChevronDown, ChevronUp, Copy, RefreshCw, Send } from 'lucide-react';
 import React, { Component, type ReactNode, type ErrorInfo } from 'react';
@@ -39,7 +40,7 @@ class ErrorReportingService {
   }
 
   reportError(error: Error, errorInfo: React.ErrorInfo, context: Record<string, any> = {}): string {
-    const errorId = crypto.randomUUID();
+    const errorId = safeRandomUUID();
     const timestamp = Date.now();
 
     // Safely get analytics data with fallbacks

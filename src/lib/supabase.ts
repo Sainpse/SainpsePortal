@@ -11,7 +11,6 @@ if (!supabaseUrl || !supabaseKey) {
 export const supabase = createClient(supabaseUrl, supabaseKey)
 
 type JoinApplicationInput = Omit<JoinApplication, 'id' | 'created_at' | 'status'>
-
 export async function submitJoinApplication(data: JoinApplicationInput): Promise<JoinApplication> {
   const { data: result, error } = await supabase
     .from('join_applications')

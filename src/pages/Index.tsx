@@ -8,8 +8,7 @@ import ValuesCarousel from '../components/ValuesCarousel';
 import Services from '../components/Services';
 import TrendingRepos from '../components/TrendingRepos';
 import Footer from '../components/Footer';
-import { Auth } from '../components/Auth';
-import { Dialog, DialogContent } from '../components/ui/dialog';
+import JoinModal from '../components/JoinModal';
 import { useNavigate, Link } from 'react-router-dom';
 
 const supabase = createClient(
@@ -18,7 +17,7 @@ const supabase = createClient(
 );
 
 const Index = () => {
-  const [showAuth, setShowAuth] = useState(false);
+  const [showJoinModal, setShowJoinModal] = useState(false);
   const [user, setUser] = useState(null);
   const [profile, setProfile] = useState(null);
   const [authLoading, setAuthLoading] = useState(true);
@@ -108,7 +107,7 @@ const Index = () => {
 
   return (
     <div ref={containerRef} className="min-h-screen bg-midnight text-snow overflow-hidden">
-      {/* Floating Ambient Particles */}
+     a {/* Floating Ambient Particles */}
       <motion.div
         className="fixed inset-0 pointer-events-none z-0"
         style={{ y: floatingElementsY }}
@@ -181,7 +180,7 @@ const Index = () => {
           <div className="flex items-center gap-3">
             <button
               className="hidden rounded-full border border-accent/40 px-4 py-2 text-sm font-semibold text-accent transition hover:bg-accent hover:text-white md:inline-flex"
-              onClick={() => setShowAuth(true)}
+              onClick={() => setShowJoinModal(true)}
             >
               Join Waitlist
             </button>
@@ -230,7 +229,7 @@ const Index = () => {
                 <button
                   className="w-full rounded-full border border-accent/40 px-4 py-2 font-semibold text-accent transition hover:bg-accent hover:text-white"
                   onClick={() => {
-                    setShowAuth(true);
+                    setShowJoinModal(true);
                     setMenuOpen(false);
                   }}
                 >
@@ -345,11 +344,7 @@ const Index = () => {
           <Footer />
         </motion.div>
       </motion.div>
-      <Dialog open={showAuth} onOpenChange={setShowAuth}>
-        <DialogContent className="sm:max-w-[425px]">
-          <Auth />
-        </DialogContent>
-      </Dialog>
+      <JoinModal isOpen={showJoinModal} onClose={() => setShowJoinModal(false)} />
     </div>
   );
 };

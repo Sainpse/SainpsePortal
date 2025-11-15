@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import type { StateCreator } from 'zustand';
 import { devtools, persist, subscribeWithSelector } from 'zustand/middleware';
 import { immer } from 'zustand/middleware/immer';
+import { safeRandomUUID } from '@/lib/utils';
 
 // Types for our ultra-modern store
 interface UserPreferences {
@@ -125,7 +126,7 @@ const defaultState: AppState = {
     isOptimizing: false,
   },
   analytics: {
-    sessionId: crypto.randomUUID(),
+    sessionId: safeRandomUUID(),
     events: [], // Always an array
   },
 };
@@ -206,7 +207,7 @@ const createAppStore: StateCreator<
       (state) => {
         state.ui.notifications.push({
           ...notification,
-          id: crypto.randomUUID(),
+          id: safeRandomUUID(),
           timestamp: Date.now(),
         });
       },
@@ -374,7 +375,7 @@ const createAppStore: StateCreator<
       set(
         (state) => {
           state.ui.notifications.push({
-            id: crypto.randomUUID(),
+            id: safeRandomUUID(),
             type: 'info',
             message: 'Pro tip: Use Ctrl+K for quick access to commands!',
             timestamp: Date.now(),
