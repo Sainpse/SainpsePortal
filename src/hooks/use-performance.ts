@@ -1,11 +1,37 @@
 import { useAppStore } from '@/stores/app-store';
 import { useCallback, useEffect, useRef } from 'react';
 
-interface PerformanceEntry {
-  name: string;
-  startTime: number;
-  duration: number;
-  entryType: string;
+interface PerformanceMemory {
+  usedJSHeapSize: number;
+  totalJSHeapSize?: number;
+  jsHeapSizeLimit?: number;
+}
+
+interface PerformanceWithMemory extends Performance {
+  memory?: PerformanceMemory;
+}
+
+interface FirstInputPerformanceEntry extends PerformanceEntry {
+  processingStart?: number;
+}
+
+interface LayoutShiftPerformanceEntry extends PerformanceEntry {
+  value: number;
+  hadRecentInput?: boolean;
+}
+
+interface ResourceTimingWithSize extends PerformanceResourceTiming {
+  transferSize?: number;
+}
+
+interface NetworkInformation {
+  effectiveType?: string;
+  downlink?: number;
+  rtt?: number;
+}
+
+interface NavigatorWithConnection extends Navigator {
+  connection?: NetworkInformation;
 }
 
 interface WebVitalsMetrics {
@@ -97,8 +123,8 @@ export const usePerformanceMonitoring = () => {
 
   // Monitor memory usage
   const monitorMemory = useCallback(() => {
-    if ('memory' in performance) {
-      const memory = (performance as any).memory;
+    const memory = (performance as PerformanceWithMemory).memory;
+    if (memory) {
       const memoryUsage = memory.usedJSHeapSize / 1024 / 1024; // MB
 
       updatePerformanceMetrics({ memoryUsage });
@@ -138,9 +164,10 @@ export const usePerformanceMonitoring = () => {
     // First Input Delay
     const fidObserver = new PerformanceObserver((list) => {
       const entries = list.getEntries();
-      entries.forEach((entry: any) => {
-        if (entry.processingStart && entry.startTime) {
-          const fid = entry.processingStart - entry.startTime;
+      entries.forEach((entry) => {
+        const firstInput = entry as FirstInputPerformanceEntry;
+        if (firstInput.processingStart && firstInput.startTime) {
+          const fid = firstInput.processingStart - firstInput.startTime;
           metricsRef.current.FID = fid;
           trackEvent('web_vital', { metric: 'FID', value: fid });
         }
@@ -152,9 +179,10 @@ export const usePerformanceMonitoring = () => {
     let clsValue = 0;
     const clsObserver = new PerformanceObserver((list) => {
       const entries = list.getEntries();
-      entries.forEach((entry: any) => {
-        if (!entry.hadRecentInput) {
-          clsValue += entry.value;
+      entries.forEach((entry) => {
+        const layoutShift = entry as LayoutShiftPerformanceEntry;
+        if (!layoutShift.hadRecentInput) {
+          clsValue += layoutShift.value;
         }
       });
       metricsRef.current.CLS = clsValue;
@@ -199,9 +227,10 @@ export const usePerformanceMonitoring = () => {
     const resources = performance.getEntriesByType('resource');
     let totalSize = 0;
 
-    resources.forEach((resource: any) => {
-      if (resource.transferSize) {
-        totalSize += resource.transferSize;
+    resources.forEach((resource) => {
+      const timedResource = resource as ResourceTimingWithSize;
+      if (timedResource.transferSize) {
+        totalSize += timedResource.transferSize;
       }
     });
 
@@ -276,6 +305,7 @@ export const usePerformanceMonitoring = () => {
   const exportPerformanceData = useCallback(() => {
     const state = useAppStore.getState();
     const events = state.analytics?.events || [];
+    const connection = (navigator as NavigatorWithConnection).connection;
     const performanceData = {
       metrics: state.performance,
       webVitals: metricsRef.current,
@@ -287,11 +317,11 @@ export const usePerformanceMonitoring = () => {
       ),
       timestamp: Date.now(),
       userAgent: navigator.userAgent,
-      connection: (navigator as any).connection
+      connection: connection
         ? {
-            effectiveType: (navigator as any).connection.effectiveType,
-            downlink: (navigator as any).connection.downlink,
-            rtt: (navigator as any).connection.rtt,
+            effectiveType: connection.effectiveType,
+            downlink: connection.downlink,
+            rtt: connection.rtt,
           }
         : null,
     };

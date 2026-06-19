@@ -27,6 +27,8 @@ interface ErrorFallbackProps {
   errorInfo?: React.ErrorInfo;
 }
 
+type ErrorContext = Record<string, unknown>;
+
 // Advanced error reporting service
 class ErrorReportingService {
   private static instance: ErrorReportingService;
@@ -39,9 +41,11 @@ class ErrorReportingService {
     return ErrorReportingService.instance;
   }
 
-  reportError(error: Error, errorInfo: React.ErrorInfo, context: Record<string, any> = {}): string {
+  reportError(error: Error, errorInfo: React.ErrorInfo, context: ErrorContext = {}): string {
     const errorId = safeRandomUUID();
     const timestamp = Date.now();
+    const errorBoundary =
+      typeof context.errorBoundary === 'string' ? context.errorBoundary : 'Unknown';
 
     // Safely get analytics data with fallbacks
     const appState = useAppStore.getState();
@@ -61,7 +65,7 @@ class ErrorReportingService {
       sessionId: analytics.sessionId || 'unknown',
       userId: analytics.userId,
       componentStack: errorInfo.componentStack || '',
-      errorBoundary: context.errorBoundary || 'Unknown',
+      errorBoundary,
     };
 
     this.errors.push(errorReport);
@@ -151,7 +155,7 @@ const ErrorFallback: React.FC<ErrorFallbackProps> = ({ error, resetErrorBoundary
 
   const reportError = () => {
     const errorService = ErrorReportingService.getInstance();
-    const errorId = errorService.reportError(error, errorInfo as any, {
+    const errorId = errorService.reportError(error, errorInfo ?? { componentStack: '' }, {
       errorBoundary: 'ErrorFallback',
     });
 
@@ -308,7 +312,7 @@ export const useErrorReporting = () => {
   const addNotification = useAppStore((state) => state.addNotification);
 
   const reportError = React.useCallback(
-    (error: Error, context?: Record<string, any>) => {
+    (error: Error, context?: ErrorContext) => {
       const errorService = ErrorReportingService.getInstance();
       const errorId = errorService.reportError(error, {} as React.ErrorInfo, {
         ...context,

@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Star, Share2 } from 'lucide-react';
+import { ArrowUpRight, Share2, Star, TrendingUp } from 'lucide-react';
 import { Tool } from '../types/tools';
 
 interface ToolCardProps {
@@ -8,68 +8,90 @@ interface ToolCardProps {
 }
 
 const ToolCard: React.FC<ToolCardProps> = ({ tool, onRate }) => {
+  const shareTool = async () => {
+    await navigator.share?.({
+      title: tool.name,
+      text: tool.description,
+      url: tool.url,
+    });
+  };
+
   return (
-    <motion.a
+    <motion.article
       layout
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      href={tool.url}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="block p-5 bg-midnight/40 rounded-xl border border-white/5 hover:border-emerald-500/30
-        transition-all duration-300 hover:bg-emerald-500/5 group relative backdrop-blur-sm"
-      whileHover={{ scale: 1.02, y: -2 }}
-      whileTap={{ scale: 0.98 }}
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -12 }}
+      className="flex h-full flex-col border border-white/10 bg-[#070808] p-5 transition hover:border-accent/40 hover:bg-white/[0.03]"
+      whileHover={{ y: -3 }}
+      transition={{ duration: 0.2 }}
     >
-      <div className="flex justify-between items-start mb-2">
-        <h3 className="font-medium text-emerald-500 group-hover:text-emerald-400">
-          {tool.name}
-          {tool.featured && (
-            <span className="ml-2 inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-emerald-500/20 text-emerald-400">
-              Featured
-            </span>
-          )}
-        </h3>
-        <button 
-          onClick={(e) => {
-            e.preventDefault();
-            navigator.share?.({
-              title: tool.name,
-              text: tool.description,
-              url: tool.url
-            });
-          }}
-          className="p-1.5 rounded-lg hover:bg-white/10 text-snow/50 hover:text-snow/80"
+      <div className="flex items-start justify-between gap-4">
+        <div>
+          <div className="flex flex-wrap items-center gap-2">
+            <h3 className="text-lg font-black text-snow">{tool.name}</h3>
+            {tool.featured ? (
+              <span className="rounded-md border border-amber-200/30 bg-amber-200/10 px-2 py-1 text-[10px] font-black uppercase text-amber-100">
+                Featured
+              </span>
+            ) : null}
+          </div>
+          <p className="mt-3 text-sm leading-6 text-snow/60">{tool.description}</p>
+        </div>
+        <button
+          type="button"
+          onClick={shareTool}
+          className="flex h-9 w-9 flex-none items-center justify-center rounded-md border border-white/10 text-snow/50 transition hover:border-accent/40 hover:text-accent"
+          aria-label={`Share ${tool.name}`}
         >
-          <Share2 className="w-4 h-4" />
+          <Share2 className="h-4 w-4" />
         </button>
       </div>
-      <p className="text-sm text-snow/70 mt-2 group-hover:text-snow/80">{tool.description}</p>
-      
-      {tool.rating && (
-        <div className="flex items-center mt-3 text-sm">
-          <div className="flex items-center text-amber-400">
-            <Star className="w-4 h-4 fill-current" />
-            <span className="ml-1">{tool.rating.score}</span>
-          </div>
-          <span className="text-snow/50 ml-2">({tool.rating.votes.toLocaleString()} votes)</span>
-        </div>
-      )}
-      
-      {tool.tags && (
-        <div className="flex flex-wrap gap-2 mt-3">
-          {tool.tags.map((tag) => (
-            <span
-              key={tag}
-              className="inline-flex items-center px-2 py-1 rounded-md text-xs bg-white/5 text-snow/70"
-            >
+
+      {tool.tags?.length ? (
+        <div className="mt-5 flex flex-wrap gap-2">
+          {tool.tags.slice(0, 4).map((tag) => (
+            <span key={tag} className="rounded-md bg-white/[0.04] px-2 py-1 text-xs font-semibold text-snow/60">
               {tag}
             </span>
           ))}
         </div>
-      )}
-    </motion.a>
+      ) : null}
+
+      <div className="mt-auto flex items-center justify-between gap-3 border-t border-white/10 pt-5">
+        <div className="flex items-center gap-3 text-sm text-snow/60">
+          {tool.rating ? (
+            <span className="inline-flex items-center gap-1">
+              <Star className="h-4 w-4 fill-amber-200 text-amber-200" />
+              {tool.rating.score}
+            </span>
+          ) : null}
+          <span className="inline-flex items-center gap-1">
+            <TrendingUp className="h-4 w-4 text-accent" />
+            {(tool.downloads ?? 0).toLocaleString()}
+          </span>
+        </div>
+
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => onRate(5)}
+            className="rounded-md border border-white/10 px-3 py-2 text-xs font-black uppercase text-snow/60 transition hover:border-accent/40 hover:text-accent"
+          >
+            Signal
+          </button>
+          <a
+            href={tool.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-md bg-accent px-3 py-2 text-xs font-black uppercase text-[#03110f] transition hover:bg-[#6be7d4]"
+          >
+            Open
+            <ArrowUpRight className="h-4 w-4" />
+          </a>
+        </div>
+      </div>
+    </motion.article>
   );
 };
 

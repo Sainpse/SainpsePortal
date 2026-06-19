@@ -34,7 +34,7 @@ const JoinModal = ({ isOpen, onClose }: JoinModalProps) => {
   const [formData, setFormData] = React.useState(createInitialFormState);
   const [summary, setSummary] = React.useState<WatchlistSubmissionSummary | null>(null);
 
-  const fieldClass = 'w-full rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-snow placeholder:text-snow/40 focus:border-accent focus:ring-2 focus:ring-accent/30 outline-none transition';
+  const fieldClass = 'w-full rounded-md border border-white/10 bg-white/5 px-4 py-3 text-snow placeholder:text-snow/40 focus:border-accent focus:ring-2 focus:ring-accent/30 outline-none transition';
   const requiredFields: Record<number, Array<keyof typeof formData>> = {
     1: ['fullName', 'email'],
     2: ['jobTitle', 'company', 'experience'],
@@ -134,8 +134,8 @@ const JoinModal = ({ isOpen, onClose }: JoinModalProps) => {
         return (
           <div className="space-y-5">
             <div>
-              <h3 className="text-xl font-semibold">Personal & Contact Information</h3>
-              <p className="text-sm text-snow/60">Tell us how we can reach out once your spot opens up.</p>
+              <h3 className="text-xl font-semibold">Operator Signal</h3>
+              <p className="text-sm text-snow/60">Start the dossier with the person and business behind the application.</p>
             </div>
             <div>
               <label className="block text-sm font-medium mb-2 text-snow/80">Full Name</label>
@@ -170,7 +170,7 @@ const JoinModal = ({ isOpen, onClose }: JoinModalProps) => {
               />
             </div>
             <div>
-              <label className="block text-sm font-medium mb-2 text-snow/80">LinkedIn or Personal Website</label>
+              <label className="block text-sm font-medium mb-2 text-snow/80">Business Website or LinkedIn</label>
               <input
                 type="url"
                 name="website"
@@ -185,11 +185,11 @@ const JoinModal = ({ isOpen, onClose }: JoinModalProps) => {
         return (
           <div className="space-y-5">
             <div>
-              <h3 className="text-xl font-semibold">Professional Background</h3>
-              <p className="text-sm text-snow/60">Give us a quick snapshot of where you are today.</p>
+              <h3 className="text-xl font-semibold">Business Legitimacy</h3>
+              <p className="text-sm text-snow/60">Sainpse membership is for operating businesses with something real to exchange.</p>
             </div>
             <div>
-              <label className="block text-sm font-medium mb-2 text-snow/80">Current Job Title</label>
+              <label className="block text-sm font-medium mb-2 text-snow/80">Your Role in the Business</label>
               <input
                 type="text"
                 name="jobTitle"
@@ -199,7 +199,7 @@ const JoinModal = ({ isOpen, onClose }: JoinModalProps) => {
               />
             </div>
             <div>
-              <label className="block text-sm font-medium mb-2 text-snow/80">Company</label>
+              <label className="block text-sm font-medium mb-2 text-snow/80">Registered Company or Venture</label>
               <input
                 type="text"
                 name="company"
@@ -209,7 +209,7 @@ const JoinModal = ({ isOpen, onClose }: JoinModalProps) => {
               />
             </div>
             <div>
-              <label className="block text-sm font-medium mb-2 text-snow/80">Years of Experience</label>
+              <label className="block text-sm font-medium mb-2 text-snow/80">Operating History or Proof of Work</label>
               <input
                 type="text"
                 name="experience"
@@ -224,37 +224,37 @@ const JoinModal = ({ isOpen, onClose }: JoinModalProps) => {
         return (
           <div className="space-y-5">
             <div>
-              <h3 className="text-xl font-semibold">Area of Interest</h3>
-              <p className="text-sm text-snow/60">Help us tailor updates to the initiatives you care about.</p>
+              <h3 className="text-xl font-semibold">Membership Path</h3>
+              <p className="text-sm text-snow/60">Choose the level of contribution and value-flow channel that fits your business.</p>
             </div>
             <div>
-              <label className="block text-sm font-medium mb-2 text-snow/80">Service Interest</label>
+              <label className="block text-sm font-medium mb-2 text-snow/80">Target Membership Tier</label>
               <select
                 name="serviceInterest"
                 value={formData.serviceInterest}
                 onChange={updateFormData}
                 className={`${fieldClass} appearance-none`}
               >
-                <option value="">Select a service</option>
-                <option value="modernization">Modernization</option>
-                <option value="automation">Automation</option>
-                <option value="ai-development">AI Development</option>
-                <option value="data-science">Data Science</option>
+                <option value="">Select a tier</option>
+                <option value="associate-member">Associate Member</option>
+                <option value="partner-member">Partner Member</option>
+                <option value="steward-member">Steward Member</option>
+                <option value="founding-council">Founding Council Candidate</option>
               </select>
             </div>
             <div>
-              <label className="block text-sm font-medium mb-2 text-snow/80">Engagement Type</label>
+              <label className="block text-sm font-medium mb-2 text-snow/80">Primary Value Exchange</label>
               <select
                 name="engagementType"
                 value={formData.engagementType}
                 onChange={updateFormData}
                 className={`${fieldClass} appearance-none`}
               >
-                <option value="">Select type</option>
-                <option value="full-time">Full-time</option>
-                <option value="part-time">Part-time</option>
-                <option value="freelance">Freelance</option>
-                <option value="collaboration">Collaboration</option>
+                <option value="">Select exchange</option>
+                <option value="discounted-services">Discounted member services</option>
+                <option value="co-project-leadership">Co-project leadership</option>
+                <option value="research-data">Research, data, or tooling contribution</option>
+                <option value="capital-ip">Capital, IP, or venture formation</option>
               </select>
             </div>
           </div>
@@ -263,11 +263,11 @@ const JoinModal = ({ isOpen, onClose }: JoinModalProps) => {
         return (
           <div className="space-y-5">
             <div>
-              <h3 className="text-xl font-semibold">Motivation & Technical Experience</h3>
-              <p className="text-sm text-snow/60">Share what excites you and where you are in your AI journey.</p>
+              <h3 className="text-xl font-semibold">Crucible Signal</h3>
+              <p className="text-sm text-snow/60">Show us the ambition, ethics, and co-development appetite behind the application.</p>
             </div>
             <div>
-              <label className="block text-sm font-medium mb-2 text-snow/80">Why are you interested in joining?</label>
+              <label className="block text-sm font-medium mb-2 text-snow/80">Why should Sainpse trust your ambition?</label>
               <textarea
                 name="motivation"
                 value={formData.motivation}
@@ -276,7 +276,7 @@ const JoinModal = ({ isOpen, onClose }: JoinModalProps) => {
               />
             </div>
             <div>
-              <label className="block text-sm font-medium mb-2 text-snow/80">AI/LLM Experience</label>
+              <label className="block text-sm font-medium mb-2 text-snow/80">AI, Data, or Augmentation Experience</label>
               <textarea
                 name="aiExperience"
                 value={formData.aiExperience}
@@ -285,7 +285,7 @@ const JoinModal = ({ isOpen, onClose }: JoinModalProps) => {
               />
             </div>
             <div>
-              <label className="block text-sm font-medium mb-2 text-snow/80">Focus areas for the next 12 weeks</label>
+              <label className="block text-sm font-medium mb-2 text-snow/80">Co-project you could start in the next 12 weeks</label>
               <textarea
                 name="goals"
                 value={formData.goals}
@@ -294,7 +294,7 @@ const JoinModal = ({ isOpen, onClose }: JoinModalProps) => {
               />
             </div>
             <div>
-              <label className="block text-sm font-medium mb-2 text-snow/80">Flagship project or use case</label>
+              <label className="block text-sm font-medium mb-2 text-snow/80">Core service, data, capital, or IP you can contribute</label>
               <textarea
                 name="projects"
                 value={formData.projects}
@@ -313,18 +313,18 @@ const JoinModal = ({ isOpen, onClose }: JoinModalProps) => {
     if (submitSuccess) {
       return (
         <div className="flex flex-col items-center justify-center py-12 text-center">
-          <div className="bg-emerald-500/20 p-4 rounded-full mb-4">
-            <Check className="w-8 h-8 text-emerald-500" />
+          <div className="bg-accent/20 p-4 rounded-full mb-4">
+            <Check className="w-8 h-8 text-accent" />
           </div>
           <h3 className="text-xl font-semibold mb-2">
-            {summary?.headline ?? "You're on the watchlist!"}
+            {summary?.headline ?? "Your dossier is in the queue."}
           </h3>
           <p className="text-snow/70 max-w-sm">
-            {summary?.nextSteps ?? "Thanks for sharing your details. We'll reach out with curated drops and collaboration windows as soon as they open."}
+            {summary?.nextSteps ?? "Thanks for sharing the signal. We'll review fit, contribution quality, and the best route into the Sainpse ecosystem."}
           </p>
           {summary ? (
-            <div className="mt-6 w-full max-w-sm rounded-2xl border border-white/10 bg-white/5 p-4 text-left">
-              <p className="text-xs uppercase tracking-[0.3em] text-accent/70 mb-2">Service track</p>
+            <div className="mt-6 w-full max-w-sm rounded-md border border-white/10 bg-white/5 p-4 text-left">
+              <p className="text-xs uppercase tracking-[0.3em] text-accent/70 mb-2">Membership track</p>
               <p className="text-base font-semibold text-snow mb-3">{summary.serviceLabel}</p>
               <div className="flex items-center justify-between text-sm text-snow/70">
                 <span>Submission ID</span>
@@ -341,18 +341,18 @@ const JoinModal = ({ isOpen, onClose }: JoinModalProps) => {
         <div className="mb-8">
           <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.3em] text-accent/70 mb-3">
             <span className="h-2 w-2 rounded-full bg-accent" />
-            Priority access
+            Membership dossier
           </div>
-          <h2 className="text-2xl font-bold mb-2">Join the Sainpse Watchlist</h2>
+          <h2 className="text-2xl font-bold mb-2">Apply to the Sainpse Network</h2>
           <p className="text-sm text-snow/70 mb-4">
-            Share a few signals about your work so we can tailor early access, pilot invites, and curated partnerships.
+            Share enough signal for curation: business legitimacy, reciprocal value, co-project appetite, and ethical fit.
           </p>
           <div className="flex gap-2">
             {[1, 2, 3, 4].map((i) => (
               <div
                 key={i}
                 className={`h-1 flex-1 rounded-full ${
-                  i <= step ? 'bg-emerald-500' : 'bg-white/10'
+                  i <= step ? 'bg-accent' : 'bg-white/10'
                 }`}
               />
             ))}
@@ -383,7 +383,7 @@ const JoinModal = ({ isOpen, onClose }: JoinModalProps) => {
                   setFormError(null);
                   setStep(s => s - 1);
                 }}
-                className="px-6 py-2 rounded-lg border border-white/10 hover:bg-white/5 transition-colors disabled:opacity-50"
+                className="px-6 py-2 rounded-md border border-white/10 hover:bg-white/5 transition-colors disabled:opacity-50"
               >
                 Previous
               </button>
@@ -398,23 +398,23 @@ const JoinModal = ({ isOpen, onClose }: JoinModalProps) => {
                     setStep(s => s + 1);
                   }
                 }}
-                className="px-6 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-600 transition-colors ml-auto disabled:opacity-50"
+                className="px-6 py-2 rounded-md bg-accent text-[#03110f] font-bold hover:bg-[#6be7d4] transition-colors ml-auto disabled:opacity-50"
               >
-                Next
+                Continue
               </button>
             ) : (
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="px-6 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-600 transition-colors ml-auto disabled:opacity-50 flex items-center gap-2"
+                className="px-6 py-2 rounded-md bg-accent text-[#03110f] font-bold hover:bg-[#6be7d4] transition-colors ml-auto disabled:opacity-50 flex items-center gap-2"
               >
                 {isSubmitting ? (
                   <>
                     <Loader2 className="w-4 h-4 animate-spin" />
-                    Submitting...
+                    Sending dossier...
                   </>
                 ) : (
-                  'Submit'
+                  'Send dossier'
                 )}
               </button>
             )}
@@ -438,7 +438,7 @@ const JoinModal = ({ isOpen, onClose }: JoinModalProps) => {
             initial={{ scale: 0.95, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.95, opacity: 0 }}
-            className="relative w-full max-w-2xl rounded-3xl border border-white/10 bg-gradient-to-b from-midnight via-midnight/95 to-black/80 p-8 shadow-2xl shadow-accent/10"
+            className="relative w-full max-w-2xl rounded-lg border border-white/10 bg-gradient-to-b from-midnight via-midnight/95 to-black/80 p-8 shadow-2xl shadow-accent/10"
             onClick={(e) => e.stopPropagation()}
           >
             <button
