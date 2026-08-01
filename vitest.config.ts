@@ -1,11 +1,10 @@
 import path from 'node:path';
-import { vanillaExtractPlugin } from '@vanilla-extract/vite-plugin';
 import react from '@vitejs/plugin-react-swc';
 /// <reference types="vitest" />
 import { defineConfig } from 'vite';
 
 export default defineConfig({
-  plugins: [react(), vanillaExtractPlugin()],
+  plugins: [react()],
 
   resolve: {
     alias: {
@@ -76,10 +75,9 @@ export default defineConfig({
     watch: false,
 
     // Reporter configuration
-    reporter: ['verbose', 'json', 'html'],
+    reporter: ['verbose', 'json'],
     outputFile: {
       json: './test-results/results.json',
-      html: './test-results/results.html',
     },
 
     // Mock configuration

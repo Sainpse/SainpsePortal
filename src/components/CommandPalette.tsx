@@ -1,6 +1,6 @@
 import { Badge } from '@/components/ui/badge';
-import { Dialog, DialogContent } from '@/components/ui/dialog';
-import { useAppActions, useAppStore } from '@/stores/app-store';
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
+import { useAppStore } from '@/stores/app-store';
 import { Command } from 'cmdk';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
@@ -50,7 +50,9 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onOpenChan
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const navigate = useNavigate();
   const preferences = useAppStore((state) => state.preferences);
-  const { updatePreferences, addNotification, trackEvent } = useAppActions();
+  const updatePreferences = useAppStore((state) => state.updatePreferences);
+  const addNotification = useAppStore((state) => state.addNotification);
+  const trackEvent = useAppStore((state) => state.trackEvent);
 
   // Subscribe to analytics events to properly track changes
   const analyticsEvents = useAppStore((state) => state.analytics.events);
@@ -369,6 +371,8 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ open, onOpenChan
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="p-0 max-w-2xl">
+        <DialogTitle className="sr-only">Command palette</DialogTitle>
+        <DialogDescription className="sr-only">Search navigation, actions, settings, and help commands.</DialogDescription>
         <Command className="rounded-lg border shadow-md">
           <div className="flex items-center border-b px-3">
             <Search className="mr-2 h-4 w-4 shrink-0 opacity-50" />

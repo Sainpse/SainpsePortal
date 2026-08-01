@@ -1,261 +1,41 @@
+import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowRight, BookOpenCheck, BrainCircuit, FlaskConical, Gavel, GraduationCap, Network, Search, Sparkles, Wrench, X } from 'lucide-react';
 import { useMemo, useState } from 'react';
-import { motion } from 'framer-motion';
-import {
-  ArrowLeft,
-  ArrowRight,
-  BookOpenCheck,
-  BrainCircuit,
-  FlaskConical,
-  Gavel,
-  GraduationCap,
-  Network,
-  Search,
-  Sparkles,
-  Wrench,
-  X,
-} from 'lucide-react';
-import { Link } from 'react-router-dom';
+import JoinModal from '../components/JoinModal';
+import { DepthLayer, NetworkField, PublicFooter, PublicShell, RevealText, Scene } from '../components/PublicExperience';
+import { contentMeta } from '../types/content';
 
-const tracks = [
-  {
-    category: 'all',
-    label: 'All tracks',
-  },
-  {
-    category: 'tooling',
-    label: 'Tooling',
-  },
-  {
-    category: 'research',
-    label: 'Research',
-  },
-  {
-    category: 'governance',
-    label: 'Governance',
-  },
-  {
-    category: 'ecosystem',
-    label: 'Ecosystem',
-  },
+const tracks=[{category:'all',label:'All fields',code:'00'},{category:'tooling',label:'Tooling',code:'01'},{category:'research',label:'Research',code:'02'},{category:'governance',label:'Governance',code:'03'},{category:'ecosystem',label:'Ecosystem',code:'04'}];
+const programs=[
+  {title:'Augmentation Operator Primer',category:'tooling',duration:'4 weeks',format:'Tool labs + field deployment',icon:Wrench,description:'Deploy AI agents, workflow automation, and shared infrastructure without losing operational control.',outcomes:['Map one workflow for augmentation','Ship a member-facing prototype','Document reusable deployment patterns']},
+  {title:'Collective Intelligence Research Sprint',category:'research',duration:'6 weeks',format:'Open research cell',icon:FlaskConical,description:'Pool domain insight, data, and hypotheses into research that can feed APIs or commercialization.',outcomes:['Define a research question','Produce a shared evidence brief','Identify IP and data boundaries']},
+  {title:'Adaptive Ethics & AI Oversight',category:'governance',duration:'3 weeks',format:'Scenario studio',icon:Gavel,description:'Build ethical systems that mutate with AI capability while preserving real accountability.',outcomes:['Run grey-zone simulations','Draft escalation protocols','Codify reviewable principles']},
+  {title:'Network Strategy Council Lab',category:'ecosystem',duration:'5 weeks',format:'Member council rehearsal',icon:Network,description:'Prioritize tools, resolve tension, and convert conflict into network evolution.',outcomes:['Design a co-project charter','Practice radical candor routines','Score ecosystem leverage']},
+  {title:'Founder Crucible Preparation',category:'governance',duration:'1 day',format:'Provocation gauntlet',icon:Sparkles,description:'A compressed rehearsal for nomination, provocation, simulation, and covenant.',outcomes:['Clarify ambition and risk','Pressure-test moral fluidity','Practice high-trust dissent']},
+  {title:'Member Service Exchange Design',category:'ecosystem',duration:'2 weeks',format:'Reciprocity design clinic',icon:BookOpenCheck,description:'Translate a core offering into network value, delivery promises, and reputation signals.',outcomes:['Define discount mechanics','Set service expectations','Prepare a portal listing']},
 ];
 
-const programs = [
-  {
-    title: 'Augmentation Operator Primer',
-    category: 'tooling',
-    duration: '4 weeks',
-    format: 'Tool labs + field deployment',
-    icon: Wrench,
-    description: 'A practical pathway for members learning to deploy AI agents, workflow automations, and shared infrastructure without losing operational control.',
-    outcomes: ['Map one workflow for augmentation', 'Ship a member-facing prototype', 'Document reusable deployment patterns'],
-  },
-  {
-    title: 'Collective Intelligence Research Sprint',
-    category: 'research',
-    duration: '6 weeks',
-    format: 'Open research cell',
-    icon: FlaskConical,
-    description: 'Members pool domain insight, data, and hypotheses into a lab sprint that can feed public research, APIs, or commercialization packages.',
-    outcomes: ['Define a research question', 'Produce a shared evidence brief', 'Identify IP and data-sharing boundaries'],
-  },
-  {
-    title: 'Adaptive Ethics & AI Oversight',
-    category: 'governance',
-    duration: '3 weeks',
-    format: 'Scenario studio',
-    icon: Gavel,
-    description: 'A governance track for leaders who need ethical systems that mutate with AI capability while preserving accountability.',
-    outcomes: ['Run grey-zone simulations', 'Draft escalation protocols', 'Codify reviewable oversight principles'],
-  },
-  {
-    title: 'Network Strategy Council Lab',
-    category: 'ecosystem',
-    duration: '5 weeks',
-    format: 'Member council rehearsal',
-    icon: Network,
-    description: 'A working group for Partner and Steward members learning to prioritize tools, resolve tensions, and convert conflict into network evolution.',
-    outcomes: ['Design a co-project charter', 'Practice radical candor routines', 'Score ecosystem leverage opportunities'],
-  },
-  {
-    title: 'Founder Crucible Preparation',
-    category: 'governance',
-    duration: '1 day intensive',
-    format: 'Provocation gauntlet',
-    icon: Sparkles,
-    description: 'A compressed rehearsal for candidates facing the founding council path: nomination, provocation, simulation, and covenant.',
-    outcomes: ['Clarify ambition and risk posture', 'Pressure-test moral fluidity', 'Practice high-trust dissent'],
-  },
-  {
-    title: 'Member Service Exchange Design',
-    category: 'ecosystem',
-    duration: '2 weeks',
-    format: 'Reciprocity design clinic',
-    icon: BookOpenCheck,
-    description: 'Members translate their core offering into discounted network value, delivery promises, and measurable reputation signals.',
-    outcomes: ['Define discount mechanics', 'Set service-level expectations', 'Prepare a portal listing brief'],
-  },
-];
+function FieldLab({onApply}:{onApply:()=>void}){
+  const[searchQuery,setSearchQuery]=useState('');const[selectedCategory,setSelectedCategory]=useState('all');
+  const filteredPrograms=useMemo(()=>programs.filter((program)=>{const term=searchQuery.toLowerCase();return(program.title.toLowerCase().includes(term)||program.description.toLowerCase().includes(term)||program.outcomes.some((outcome)=>outcome.toLowerCase().includes(term)))&&(selectedCategory==='all'||program.category===selectedCategory);}),[searchQuery,selectedCategory]);
+  const selectedTrack=tracks.find((track)=>track.category===selectedCategory)??tracks[0];
+  return <><main id="main-content" className={`field-lab field-${selectedCategory}`}>
+    <Scene config={{name:'field-laboratory'}} className="field-hero">
+      <DepthLayer depth={0}><div className="field-void"/><span className="ghost-type field-ghost">FIELD / LAB</span></DepthLayer><DepthLayer depth={1}><div className="field-aura"/></DepthLayer><DepthLayer depth={2}><NetworkField dense/></DepthLayer>
+      <DepthLayer depth={3}><div className="field-specimen"><div className="specimen-ring"><BrainCircuit/></div>{tracks.slice(1).map((track,index)=><span key={track.category} style={{transform:`rotate(${index*90}deg) translateY(-9rem) rotate(${-index*90}deg)`}}>{track.code}</span>)}</div></DepthLayer>
+      <div className="scene-content field-hero__content"><div><RevealText className="eyebrow" immediate>Field laboratory / active learning</RevealText><RevealText as="h1" className="section-title" delay={.08} immediate>Learn in public.<br/><em>Deploy in reality.</em></RevealText><RevealText className="lede" delay={.16} immediate>Education at Sainpse is a field system for tool literacy, collaborative research, adaptive ethics, and member-led creation.</RevealText><a href="#program-index" className="signal-button">Open program index <ArrowRight/></a></div><aside><GraduationCap/><span>Unit mandate</span><strong>Turn member capability into shared protocols, reusable tools, and operating momentum.</strong><i>Learning is measured in deployed capacity.</i></aside></div>
+    </Scene>
 
-const Education = () => {
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState('all');
+    <section className="learning-path"><div className="scene-content"><p className="eyebrow">Learning path</p><div className="learning-path__track"><i/>{tracks.slice(1).map((track,index)=><button className={selectedCategory===track.category?'is-active':''} key={track.category} onClick={()=>setSelectedCategory(track.category)}><span>{track.code}</span><b>{track.label}</b><small>{programs.filter((program)=>program.category===track.category).length} active programs</small><em>{index===0?'Deploy':index===1?'Investigate':index===2?'Govern':'Compound'}</em></button>)}</div></div></section>
 
-  const filteredPrograms = useMemo(() => {
-    const term = searchQuery.toLowerCase();
-    return programs.filter((program) => {
-      const matchesSearch =
-        program.title.toLowerCase().includes(term) ||
-        program.description.toLowerCase().includes(term) ||
-        program.outcomes.some((outcome) => outcome.toLowerCase().includes(term));
-      const matchesCategory = selectedCategory === 'all' || program.category === selectedCategory;
-      return matchesSearch && matchesCategory;
-    });
-  }, [searchQuery, selectedCategory]);
+    <section id="program-index" className="program-index"><div className="program-toolbar"><div className="scene-content"><label><Search/><span className="sr-only">Search programs</span><input value={searchQuery} onChange={(event)=>setSearchQuery(event.target.value)} placeholder="Query programs, outcomes, protocols"/>{searchQuery?<button aria-label="Clear search" onClick={()=>setSearchQuery('')}><X/></button>:null}</label><div>{tracks.map((track)=><button className={selectedCategory===track.category?'is-active':''} key={track.category} onClick={()=>setSelectedCategory(track.category)}><span>{track.code}</span>{track.label}</button>)}</div></div></div>
+      <div className="scene-content program-content"><header><div><p className="eyebrow">Program dossiers</p><h2>{selectedTrack.label}<br/><em>capacity.</em></h2><p className="program-disclosure">These are structured learning dossiers and proposed field formats. Delivery status is intentionally visible rather than implied.</p></div><span>{String(filteredPrograms.length).padStart(2,'0')} proposed dossiers</span></header>
+        <motion.div layout className="program-grid"><AnimatePresence mode="popLayout">{filteredPrograms.map((program,index)=><motion.article layout key={program.title} initial={{opacity:0,y:35,clipPath:'inset(12% 0 0 0)'}} animate={{opacity:1,y:0,clipPath:'inset(0% 0 0 0)'}} exit={{opacity:0,y:-24}} transition={{delay:index*.035}}><div className="program-card__top"><span>0{programs.indexOf(program)+1}</span><program.icon/><b>{program.duration}</b></div><small>{program.format}</small><span className="program-status">{contentMeta.proposed.status} / dossier</span><h3>{program.title}</h3><p>{program.description}</p><div><strong>Field outputs</strong>{program.outcomes.map((outcome,outcomeIndex)=><span key={outcome}><i>{outcomeIndex+1}</i>{outcome}</span>)}</div></motion.article>)}</AnimatePresence></motion.div>
+        {!filteredPrograms.length?<div className="resource-empty"><Search/><p>No program matched this signal.</p><button onClick={()=>{setSearchQuery('');setSelectedCategory('all');}}>Reset laboratory</button></div>:null}
+      </div>
+    </section>
+    <section className="field-cta"><NetworkField/><div><p>Ready to learn through contribution?</p><h2>Bring a real problem.<br/><em>Leave with capacity.</em></h2><button className="signal-button" onClick={onApply}>Apply to the network <ArrowRight/></button></div></section>
+  </main><PublicFooter onApply={onApply}/></>;
+}
 
-  return (
-    <div className="min-h-screen bg-[#070808] text-snow">
-      <div className="fixed inset-0 sainpse-grid opacity-45" aria-hidden="true" />
-      <div className="fixed inset-0 bg-[linear-gradient(180deg,rgba(7,8,8,0.22),rgba(7,8,8,0.94)_58%)]" aria-hidden="true" />
-
-      <main className="relative z-10 mx-auto max-w-7xl px-4 pb-20 pt-8 sm:px-6 lg:px-8">
-        <nav className="flex flex-wrap items-center justify-between gap-3">
-          <Link
-            to="/"
-            className="inline-flex items-center gap-2 rounded-md border border-white/10 bg-white/[0.03] px-4 py-2 text-sm font-semibold text-snow/75 transition hover:border-accent/40 hover:text-snow"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            Home
-          </Link>
-          <Link
-            to="/tools"
-            className="inline-flex items-center gap-2 rounded-md border border-accent/30 bg-accent/10 px-4 py-2 text-sm font-black text-accent transition hover:bg-accent hover:text-[#03110f]"
-          >
-            Shared portal
-            <ArrowRight className="h-4 w-4" />
-          </Link>
-        </nav>
-
-        <section className="grid gap-10 py-16 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
-          <div>
-            <div className="inline-flex items-center gap-2 rounded-md border border-accent/30 bg-accent/10 px-3 py-2 text-xs font-black uppercase text-accent">
-              <GraduationCap className="h-4 w-4" />
-              Augmentation Tools & Education Unit
-            </div>
-            <h1 className="mt-6 max-w-4xl text-4xl font-black leading-tight text-snow sm:text-6xl">
-              Capacity-building for humans, businesses, and machines learning to co-create.
-            </h1>
-            <p className="mt-5 max-w-3xl text-lg leading-8 text-snow/60">
-              Education at Sainpse is not passive content. It is a deployment engine for tool literacy, research collaboration, adaptive ethics, and member-led co-development.
-            </p>
-          </div>
-
-          <div className="border border-white/10 bg-[#101312] p-6">
-            <BrainCircuit className="h-8 w-8 text-accent" />
-            <p className="mt-5 text-xs font-black uppercase text-snow/40">Unit mandate</p>
-            <p className="mt-3 text-2xl font-black leading-tight text-snow">
-              Turn member capability into shared protocols, reusable toolkits, and co-design momentum.
-            </p>
-          </div>
-        </section>
-
-        <section className="sticky top-0 z-20 -mx-4 border-y border-white/10 bg-[#070808]/92 px-4 py-5 backdrop-blur-xl sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
-          <div className="mx-auto grid max-w-7xl gap-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
-            <label className="relative block">
-              <Search className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-snow/40" />
-              <input
-                type="text"
-                placeholder="Search programs, outcomes, or protocols"
-                value={searchQuery}
-                onChange={(event) => setSearchQuery(event.target.value)}
-                className="h-12 w-full rounded-md border border-white/10 bg-white/[0.04] pl-12 pr-12 text-snow outline-none transition placeholder:text-snow/40 focus:border-accent focus:ring-2 focus:ring-accent/30"
-              />
-              {searchQuery ? (
-                <button
-                  type="button"
-                  onClick={() => setSearchQuery('')}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-snow/50 hover:text-snow"
-                  aria-label="Clear search"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              ) : null}
-            </label>
-
-            <div className="flex flex-wrap gap-2">
-              {tracks.map((track) => (
-                <button
-                  key={track.category}
-                  type="button"
-                  onClick={() => setSelectedCategory(track.category)}
-                  className={`rounded-md border px-4 py-2 text-sm font-bold transition ${
-                    selectedCategory === track.category
-                      ? 'border-accent bg-accent text-[#03110f]'
-                      : 'border-white/10 bg-white/[0.03] text-snow/70 hover:border-white/30 hover:text-snow'
-                  }`}
-                >
-                  {track.label}
-                </button>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <section className="mt-10 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {filteredPrograms.map((program, index) => (
-            <motion.article
-              key={program.title}
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35, delay: index * 0.03 }}
-              className="flex min-h-[28rem] flex-col border border-white/10 bg-[#101312] p-6"
-            >
-              <div className="flex items-start justify-between gap-5">
-                <div className="flex h-12 w-12 items-center justify-center rounded-md border border-white/10 bg-white/5">
-                  <program.icon className="h-6 w-6 text-accent" />
-                </div>
-                <span className="rounded-md border border-white/10 px-3 py-2 text-[11px] font-black uppercase text-snow/40">
-                  {program.duration}
-                </span>
-              </div>
-
-              <h2 className="mt-6 text-2xl font-black text-snow">{program.title}</h2>
-              <p className="mt-2 text-xs font-black uppercase text-amber-200">{program.format}</p>
-              <p className="mt-5 text-sm leading-6 text-snow/60">{program.description}</p>
-
-              <div className="mt-auto border-t border-white/10 pt-5">
-                <p className="text-xs font-black uppercase text-snow/40">Expected outputs</p>
-                <ul className="mt-4 space-y-3">
-                  {program.outcomes.map((outcome) => (
-                    <li key={outcome} className="flex gap-3 text-sm leading-6 text-snow/70">
-                      <span className="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-accent" />
-                      {outcome}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </motion.article>
-          ))}
-        </section>
-
-        {filteredPrograms.length === 0 ? (
-          <div className="mt-10 border border-white/10 bg-[#101312] p-10 text-center">
-            <p className="text-xl font-black text-snow">No programs matched this filter.</p>
-            <button
-              type="button"
-              onClick={() => {
-                setSearchQuery('');
-                setSelectedCategory('all');
-              }}
-              className="mt-5 inline-flex items-center gap-2 rounded-md border border-accent/30 px-4 py-2 text-sm font-black text-accent hover:bg-accent hover:text-[#03110f]"
-            >
-              Reset education filters
-              <ArrowRight className="h-4 w-4" />
-            </button>
-          </div>
-        ) : null}
-      </main>
-    </div>
-  );
-};
-
-export default Education;
+export default function Education(){const[showJoinModal,setShowJoinModal]=useState(false);const open=()=>setShowJoinModal(true);return <PublicShell onApply={open}><FieldLab onApply={open}/><JoinModal isOpen={showJoinModal} onClose={()=>setShowJoinModal(false)}/></PublicShell>;}

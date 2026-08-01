@@ -24,6 +24,7 @@ Object.defineProperty(global, 'crypto', {
 
 // Mock navigator.clipboard
 Object.defineProperty(navigator, 'clipboard', {
+  configurable: true,
   value: {
     writeText: async (text: string) => Promise.resolve(),
     readText: async () => Promise.resolve(''),
