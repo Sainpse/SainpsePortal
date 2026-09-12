@@ -10,7 +10,7 @@ const values = [
     description: 'We believe in the power of collective effort, where individuals, businesses, and communities work together in harmony to achieve extraordinary outcomes and unlock emergent intelligence.',
     color: 'from-accent/20 to-accent/5',
     borderColor: 'border-accent/30',
-    highlight: 'Collective Intelligence'
+    highlight: 'Augmented Intelligence'
   },
   { 
     icon: Lightbulb, 

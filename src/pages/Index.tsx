@@ -135,7 +135,7 @@ function HomeExperience({ onApply }: { onApply: () => void }) {
           </DepthLayer>
           <DepthLayer depth={4} decorative={false} className="hero-copy-layer">
             <div className="scene-content hero-copy">
-              <p className="eyebrow">Collective intelligence institute</p>
+              <p className="eyebrow">Institute of Augmented Intelligence</p>
               <h1 className="display-title"><span>Intelligence</span><span>needs a</span><em>network.</em></h1>
               <p className="hero-declaration">Operating businesses become a living system for tools, capital, research, and shared advantage.</p>
               <div className="hero-actions">

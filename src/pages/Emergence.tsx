@@ -151,7 +151,7 @@ export default function Emergence() {
           </DepthLayer>
           <DepthLayer depth={4} decorative={false} className="emergence-hero__copy-layer">
             <div className="emergence-shell emergence-hero__copy">
-              <p className="emergence-eyebrow"><span /> Sainpse Emergence · Applied collective intelligence</p>
+              <p className="emergence-eyebrow"><span /> Sainpse Emergence · Applied augmented intelligence</p>
               <h1><span>Accelerate</span><em>your advantage.</em></h1>
               <p className="emergence-hero__lede">We help South African businesses turn technology, data, and difficult change into systems that move the business forward.</p>
               <div className="emergence-hero__actions">
@@ -256,7 +256,7 @@ export default function Emergence() {
 
       <footer className="emergence-footer">
         <div className="emergence-shell emergence-footer__inner">
-          <div className="emergence-footer__brand"><img src="/sainpse_logo_white.png" alt="" /><span><strong>Sainpse Emergence</strong><small>Applied collective intelligence</small></span></div>
+          <div className="emergence-footer__brand"><img src="/sainpse_logo_white.png" alt="" /><span><strong>Sainpse Emergence</strong><small>Applied augmented intelligence</small></span></div>
           <p>Build what moves the business.</p>
           <nav aria-label="Emergence footer"><a href="#services">Services</a><a href="#work">Work</a><a href="#quote">Quote</a><Link to="/">Sainpse Institute</Link></nav>
           <small>South Africa · Accelerate your advantage.</small>

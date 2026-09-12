@@ -80,7 +80,7 @@ const Mission = () => {
       icon: Brain,
       title: "Our Foundation",
       subtitle: "Where Intelligence Converges",
-      content: "The Sainpse Institute of augmented intelligence where human ingenuity and artificial intelligence converge to unlock extraordinary possibilities.",
+      content: "The Sainpse Institute of Augmented Intelligence where human ingenuity and artificial intelligence converge to unlock extraordinary possibilities.",
       highlight: "Inspired by the brain's synapses, the essence of connection and emergence",
       additionalText: "we believe intelligent systems are not limited to technology but extend to society and organizations working in harmony.",
       color: "bg-accent/10",

@@ -135,7 +135,7 @@ function PublicHeader({ onApply }: { onApply: () => void }) {
       <div className="public-header__inner">
         <Link to="/" className="brand-lockup" aria-label="Sainpse Institute home">
           <img src="/sainpse_logo_white.png" alt="" className="brand-lockup__mark" />
-          <span><strong>Sainpse</strong><small>Collective intelligence institute</small></span>
+          <span><strong>Sainpse</strong><small>Institute of Augmented Intelligence</small></span>
         </Link>
         <nav className="public-nav" aria-label="Primary navigation">
           {publicNav.map((item) => (
@@ -265,7 +265,7 @@ export function PublicFooter({ onApply }: { onApply?: () => void }) {
     <footer className="public-footer">
       <div>
         <img src="/sainpse_logo_white.png" alt="" />
-        <p><strong>Sainpse Institute</strong><span>Augmented intelligence collective</span></p>
+        <p><strong>Sainpse Institute</strong><span>Institute of Augmented Intelligence</span></p>
       </div>
       <p className="public-footer__statement">Autonomy stays local.<br />Intelligence becomes shared.</p>
       <div className="public-footer__route-note"><span>Public routes</span><Link to="/tools">Exchange capability</Link><Link to="/education">Study in the field</Link></div>

@@ -37,7 +37,7 @@ describe('Living Intelligence public experience', () => {
 
     expect(screen.getByRole('heading', { level: 1, name: /learn in public/i })).toBeInTheDocument();
     await user.click(screen.getAllByRole('button', { name: /research/i }).at(-1)!);
-    expect(screen.getByRole('heading', { name: /collective intelligence research sprint/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: /augmented intelligence research sprint/i })).toBeInTheDocument();
     await waitFor(() => expect(screen.queryByRole('heading', { name: /augmentation operator primer/i })).not.toBeInTheDocument());
     await user.click(screen.getByRole('button', { name: /all fields/i }));
     expect(screen.getByRole('heading', { name: /augmentation operator primer/i })).toBeInTheDocument();
