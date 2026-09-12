@@ -6,6 +6,7 @@ import { BrowserRouter as Router, Navigate, Routes, Route } from "react-router-d
 import Index from "./pages/Index";
 import Tools from "./pages/Tools";
 import Education from "./pages/Education";
+import Emergence from "./pages/Emergence";
 import ToolsAdmin from './pages/ToolsAdmin';
 import AdminLayout from './layouts/AdminLayout';
 import ApplicationsAdmin from './pages/admin/applications';
@@ -25,6 +26,7 @@ const App = () => (
             <Route path="admin" element={<ToolsAdmin />} />
           </Route>
           <Route path="/education" element={<Education />} />
+          <Route path="/emergence" element={<Emergence />} />
           <Route path="/services/modernize" element={<Navigate to="/tools" replace />} />
           <Route path="/services/automation" element={<Navigate to="/tools" replace />} />
           <Route path="/services/ai-development" element={<Navigate to="/tools" replace />} />

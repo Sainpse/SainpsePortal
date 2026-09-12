@@ -26,6 +26,7 @@ describe('Living Intelligence public experience', () => {
     await user.click(screen.getByRole('button', { name: /toggle navigation/i }));
     const mobileNav = screen.getByRole('navigation', { name: /mobile navigation/i });
     expect(within(mobileNav).getByRole('link', { name: /institute/i })).toHaveAttribute('href', '/');
+    expect(within(mobileNav).getByRole('link', { name: /emergence/i })).toHaveAttribute('href', '/emergence');
     expect(within(mobileNav).getByRole('link', { name: /exchange/i })).toHaveAttribute('href', '/tools');
     expect(within(mobileNav).getByRole('link', { name: /field lab/i })).toHaveAttribute('href', '/education');
   });

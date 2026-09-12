@@ -14,6 +14,7 @@ export interface SceneConfig {
 
 const publicNav = [
   { to: '/', label: 'Institute', icon: null },
+  { to: '/emergence', label: 'Emergence', icon: null },
   { to: '/tools', label: 'Exchange', icon: PanelsTopLeft },
   { to: '/education', label: 'Field Lab', icon: BookOpen },
 ];
