@@ -89,7 +89,11 @@ export const usePerformanceMonitoring = () => {
                   optimizationCountRef.current = 0; // Reset counter after 30 seconds
                 }
                 optimizationCountRef.current++;
-                requestAnimationFrame(() => optimizePerformance());
+                requestAnimationFrame(() => {
+                  if (!useAppStore.getState().ui.isOptimizing) {
+                    optimizePerformance();
+                  }
+                });
               }
             }
           }

@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { ArrowUpRight, Share2, Star, TrendingUp } from 'lucide-react';
 import { Tool } from '../types/tools';
+import { contentMeta } from '../types/content';
 
 interface ToolCardProps {
   tool: Tool;
@@ -22,44 +23,46 @@ const ToolCard: React.FC<ToolCardProps> = ({ tool, onRate }) => {
       initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -12 }}
-      className="flex h-full flex-col border border-white/10 bg-[#070808] p-5 transition hover:border-accent/40 hover:bg-white/[0.03]"
-      whileHover={{ y: -3 }}
+      className="tool-dossier"
+      whileHover={{ y: -6 }}
       transition={{ duration: 0.2 }}
     >
-      <div className="flex items-start justify-between gap-4">
-        <div>
-          <div className="flex flex-wrap items-center gap-2">
-            <h3 className="text-lg font-black text-snow">{tool.name}</h3>
+      <div className="tool-dossier__top">
+        <div className="tool-dossier__copy">
+          <div className="tool-dossier__title">
+            <h3>{tool.name}</h3>
             {tool.featured ? (
-              <span className="rounded-md border border-amber-200/30 bg-amber-200/10 px-2 py-1 text-[10px] font-black uppercase text-amber-100">
+              <span className="tool-dossier__featured">
                 Featured
               </span>
             ) : null}
           </div>
-          <p className="mt-3 text-sm leading-6 text-snow/60">{tool.description}</p>
+          <p>{tool.description}</p>
         </div>
         <button
           type="button"
           onClick={shareTool}
-          className="flex h-9 w-9 flex-none items-center justify-center rounded-md border border-white/10 text-snow/50 transition hover:border-accent/40 hover:text-accent"
+          className="tool-dossier__share"
           aria-label={`Share ${tool.name}`}
         >
           <Share2 className="h-4 w-4" />
         </button>
       </div>
 
+      <span className="tool-dossier__status">{tool.url === '#' ? `${contentMeta.prototype.status} / seed dossier` : `${contentMeta.verified.status} / member record`}</span>
+
       {tool.tags?.length ? (
-        <div className="mt-5 flex flex-wrap gap-2">
+        <div className="tool-dossier__tags">
           {tool.tags.slice(0, 4).map((tag) => (
-            <span key={tag} className="rounded-md bg-white/[0.04] px-2 py-1 text-xs font-semibold text-snow/60">
+            <span key={tag}>
               {tag}
             </span>
           ))}
         </div>
       ) : null}
 
-      <div className="mt-auto flex items-center justify-between gap-3 border-t border-white/10 pt-5">
-        <div className="flex items-center gap-3 text-sm text-snow/60">
+      <div className="tool-dossier__footer">
+        <div className="tool-dossier__metrics">
           {tool.rating ? (
             <span className="inline-flex items-center gap-1">
               <Star className="h-4 w-4 fill-amber-200 text-amber-200" />
@@ -76,7 +79,7 @@ const ToolCard: React.FC<ToolCardProps> = ({ tool, onRate }) => {
           <button
             type="button"
             onClick={() => onRate(5)}
-            className="rounded-md border border-white/10 px-3 py-2 text-xs font-black uppercase text-snow/60 transition hover:border-accent/40 hover:text-accent"
+            className="tool-dossier__signal"
           >
             Signal
           </button>
@@ -84,7 +87,7 @@ const ToolCard: React.FC<ToolCardProps> = ({ tool, onRate }) => {
             href={tool.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-md bg-accent px-3 py-2 text-xs font-black uppercase text-[#03110f] transition hover:bg-[#6be7d4]"
+            className="tool-dossier__open"
           >
             Open
             <ArrowUpRight className="h-4 w-4" />

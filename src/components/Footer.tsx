@@ -41,11 +41,11 @@ const Footer = () => {
               <img src="/sainpse_logo_white.png" alt="Sainpse Logo" className="h-10 w-10 mr-4 object-contain" />
               <div>
                 <h3 className="text-xl font-black text-snow uppercase tracking-tighter">Sainpse Institute</h3>
-                <p className="text-[10px] font-bold text-accent uppercase tracking-[0.2em]">Augmented Intelligence Collective</p>
+                <p className="text-[10px] font-bold text-accent uppercase tracking-[0.2em]">Institute of Augmented Intelligence</p>
               </div>
             </div>
             <p className="text-snow/50 mb-8 max-w-sm leading-relaxed text-sm">
-              A hybrid institute where operating businesses become a neural network for tools, capital, research, and collective advantage.
+              A hybrid institute where operating businesses become a neural network for tools, capital, research, and augmented advantage.
             </p>
             <div className="flex gap-4">
               {socialLinks.map((social) => (

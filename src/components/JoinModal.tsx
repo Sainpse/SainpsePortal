@@ -33,6 +33,8 @@ const JoinModal = ({ isOpen, onClose }: JoinModalProps) => {
   const [formError, setFormError] = React.useState<string | null>(null);
   const [formData, setFormData] = React.useState(createInitialFormState);
   const [summary, setSummary] = React.useState<WatchlistSubmissionSummary | null>(null);
+  const dialogRef = React.useRef<HTMLDivElement>(null);
+  const triggerRef = React.useRef<HTMLElement | null>(null);
 
   const fieldClass = 'w-full rounded-md border border-white/10 bg-white/5 px-4 py-3 text-snow placeholder:text-snow/40 focus:border-accent focus:ring-2 focus:ring-accent/30 outline-none transition';
   const requiredFields: Record<number, Array<keyof typeof formData>> = {
@@ -54,6 +56,35 @@ const JoinModal = ({ isOpen, onClose }: JoinModalProps) => {
     setFormError(null);
     return true;
   };
+
+  React.useEffect(() => {
+    if (isOpen) {
+      triggerRef.current = document.activeElement as HTMLElement;
+      document.body.style.overflow = 'hidden';
+      const frame = requestAnimationFrame(() => dialogRef.current?.querySelector<HTMLElement>('input, select, textarea, button')?.focus());
+      return () => {
+        cancelAnimationFrame(frame);
+        document.body.style.overflow = '';
+        triggerRef.current?.focus();
+      };
+    }
+  }, [isOpen]);
+
+  React.useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape' && !isSubmitting) onClose();
+      if (event.key !== 'Tab' || !dialogRef.current) return;
+      const focusable = Array.from(dialogRef.current.querySelectorAll<HTMLElement>('button:not([disabled]), input, select, textarea, a[href]'));
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, isSubmitting, onClose]);
 
   React.useEffect(() => {
     if (!isOpen) {
@@ -338,20 +369,20 @@ const JoinModal = ({ isOpen, onClose }: JoinModalProps) => {
 
     return (
       <>
-        <div className="mb-8">
-          <div className="flex items-center gap-2 text-[11px] uppercase tracking-[0.3em] text-accent/70 mb-3">
+        <div className="application-modal__heading">
+          <div className="application-modal__eyebrow">
             <span className="h-2 w-2 rounded-full bg-accent" />
             Membership dossier
           </div>
-          <h2 className="text-2xl font-bold mb-2">Apply to the Sainpse Network</h2>
-          <p className="text-sm text-snow/70 mb-4">
+          <h2 id="application-title">Apply to the Sainpse Network</h2>
+          <p>
             Share enough signal for curation: business legitimacy, reciprocal value, co-project appetite, and ethical fit.
           </p>
-          <div className="flex gap-2">
+          <div className="application-progress" aria-label={`Application step ${step} of 4`}>
             {[1, 2, 3, 4].map((i) => (
               <div
                 key={i}
-                className={`h-1 flex-1 rounded-full ${
+                className={`${
                   i <= step ? 'bg-accent' : 'bg-white/10'
                 }`}
               />
@@ -431,20 +462,25 @@ const JoinModal = ({ isOpen, onClose }: JoinModalProps) => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+          className="application-backdrop"
           onClick={() => !isSubmitting && onClose()}
         >
           <motion.div
+            ref={dialogRef}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="application-title"
             initial={{ scale: 0.95, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0.95, opacity: 0 }}
-            className="relative w-full max-w-2xl rounded-lg border border-white/10 bg-gradient-to-b from-midnight via-midnight/95 to-black/80 p-8 shadow-2xl shadow-accent/10"
+            className="application-modal"
             onClick={(e) => e.stopPropagation()}
           >
             <button
               onClick={onClose}
               disabled={isSubmitting}
-              className="absolute right-4 top-4 text-snow/50 hover:text-snow transition-colors disabled:opacity-50"
+              className="application-modal__close"
+              aria-label="Close application"
             >
               <X className="w-6 h-6" />
             </button>
