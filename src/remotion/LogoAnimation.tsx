@@ -72,7 +72,7 @@ export const LogoAnimation = () => {
         }}
       >
         <img
-          src="/sainpse_logo_white.png"
+          src="/sainpse-logo.svg"
           style={{
             height: 480,
             width: 480,

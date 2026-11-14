@@ -9,6 +9,9 @@ import {
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import JoinModal from '../components/JoinModal';
+import CyberneticCore3D from '../components/CyberneticCore3D';
+import EngineFlowSimulator from '../components/EngineFlowSimulator';
+import CrucibleDiagnostic from '../components/CrucibleDiagnostic';
 import {
   DepthLayer, NetworkField, PublicFooter, PublicShell, RevealText, Scene,
 } from '../components/PublicExperience';
@@ -80,6 +83,7 @@ const credibilitySignals = [
   { label: 'Operating model', value: 'Member-led exchange', note: 'A shared system for tools, services, research, and capital.' },
   { label: 'Contribution rule', value: 'One co-project minimum', note: 'Participation is measured by useful work, not passive access.' },
   { label: 'Governance stance', value: 'Adaptive ethics', note: 'Principles stay reviewable as capability and context change.' },
+  { label: 'Capital velocity', value: 'Reciprocal upside engine', note: 'Downstream IP and equity upside pool compounds back into operating member assets.' },
 ];
 
 const faq = [
@@ -126,8 +130,9 @@ function HomeExperience({ onApply }: { onApply: () => void }) {
           <DepthLayer depth={2}><NetworkField dense /><div className="orbit-ring orbit-one" /><div className="orbit-ring orbit-two" /></DepthLayer>
           <DepthLayer depth={3} decorative={false} className="hero-object-layer">
             <div className="hero-emblem-wrap">
+              <CyberneticCore3D />
               <div className="hero-emblem-pulse" aria-hidden="true" />
-              <img className="hero-emblem" src="/sainpse_logo_white.png" alt="Sainpse tree network emblem" />
+              <img className="hero-emblem" src="/sainpse-logo.svg" alt="Sainpse tree network emblem" />
               <span className="orbit-label orbit-label-a">Institute / Trust</span>
               <span className="orbit-label orbit-label-b">Emergence / Value</span>
               <span className="orbit-label orbit-label-c">Members / Agency</span>
@@ -178,6 +183,7 @@ function HomeExperience({ onApply }: { onApply: () => void }) {
                 <div key={flow.from}><span>0{index + 1}</span><flow.icon /><strong>{flow.from}</strong><i /><b>{flow.to}</b></div>
               ))}
             </div>
+            <EngineFlowSimulator />
           </div>
         </Scene>
 
@@ -226,6 +232,7 @@ function HomeExperience({ onApply }: { onApply: () => void }) {
                 </motion.article>
               </AnimatePresence>
             </div>
+            <CrucibleDiagnostic onApply={onApply} />
           </div>
         </Scene>
 
@@ -268,7 +275,7 @@ function HomeExperience({ onApply }: { onApply: () => void }) {
           <NetworkField dense />
           <div className="final-cta__iris" aria-hidden="true" />
           <div className="final-cta__content">
-            <img src="/sainpse_logo_white.png" alt="" />
+            <img src="/sainpse-logo.svg" alt="" />
             <p>For operating businesses ready to exchange capability</p>
             <h2>Enter the<br /><em>network.</em></h2>
             <button type="button" className="signal-button" onClick={onApply}>Begin the dossier <ArrowRight /></button>

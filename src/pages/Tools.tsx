@@ -55,7 +55,7 @@ function ExchangeTerminal({ onApply }: { onApply: () => void }) {
     <main id="main-content" className="terminal-page">
       <Scene config={{name:'exchange-terminal'}} className="terminal-hero">
         <DepthLayer depth={0}><div className="terminal-grid"/></DepthLayer><DepthLayer depth={1}><div className="terminal-aura"/></DepthLayer><DepthLayer depth={2}><NetworkField dense/></DepthLayer>
-        <DepthLayer depth={3}><div className="terminal-core"><img src="/sainpse_logo_white.png" alt=""/><i/><i/></div></DepthLayer>
+        <DepthLayer depth={3}><div className="terminal-core"><img src="/sainpse-logo.svg" alt=""/><i/><i/></div></DepthLayer>
         <div className="scene-content terminal-hero__content">
           <div><RevealText className="eyebrow" immediate>Exchange terminal / live infrastructure</RevealText><RevealText as="h1" className="section-title" delay={.08} immediate>Capability,<br/><em>in circulation.</em></RevealText><RevealText className="lede" delay={.15} immediate>A curated exchange surface where member tools, trusted services, and reputation signals become collective advantage.</RevealText>
             <div className="terminal-actions"><a href="#resource-index" className="signal-button">Enter resource index <ArrowRight/></a><button onClick={()=>setShowAuthModal(true)}><Plus/> Steward access</button></div>

@@ -1,5 +1,5 @@
 import { ObjectId, type Sort } from 'mongodb'
-import { getWatchlistCollection } from '../mongoClient'
+import { getWatchlistCollection } from '../mongoClient.js'
 import {
   AggregateArgsSchema,
   CountArgsSchema,
@@ -8,7 +8,7 @@ import {
   UpdateArgsSchema,
   WatchlistInsertSchema,
   WatchlistInsertInput,
-} from '../schemas/watchlist'
+} from '../schemas/watchlist.js'
 
 const normalizeDocument = (doc: Record<string, unknown>) => {
   if (!doc) return doc

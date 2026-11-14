@@ -1,0 +1,43 @@
+services:
+  # Fastify API for Watchlist submissions & MongoDB
+  - type: web
+    name: sainpse-api
+    runtime: node
+    plan: free
+    rootDir: servers/mongodb-mcp
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm run start:http
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: 8787
+      - key: HOST
+        value: 0.0.0.0
+      - key: MONGODB_URI
+        sync: false
+      - key: MONGODB_DB
+        value: SainpsePortal
+      - key: WATCHLIST_COLLECTION
+        value: watchlist
+      - key: CORS_ORIGIN
+        sync: false
+
+  # React + Vite Frontend SPA
+  - type: web
+    name: sainpse-portal
+    runtime: static
+    buildCommand: npm install --include=dev && npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_SUPABASE_URL
+        sync: false
+      - key: VITE_SUPABASE_ANON_KEY
+        sync: false
+      - key: VITE_WATCHLIST_API_URL
+        value: https://sainpse-api.onrender.com/watchlist
+      - key: VITE_WHATSAPP_NUMBER
+        value: "27749442626"

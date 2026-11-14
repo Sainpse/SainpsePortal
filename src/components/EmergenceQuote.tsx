@@ -24,7 +24,11 @@ export function EmergenceQuote() {
   const [error, setError] = useState('');
   const headingRef = useRef<HTMLHeadingElement>(null);
   const reduceMotion = useReducedMotion();
-  const whatsappNumber = import.meta.env.VITE_WHATSAPP_NUMBER ?? '';
+  const rawEnvNumber = import.meta.env.VITE_WHATSAPP_NUMBER;
+  const whatsappNumber =
+    rawEnvNumber !== undefined && String(rawEnvNumber).trim() !== ''
+      ? String(rawEnvNumber)
+      : '27749442626';
   const whatsappReady = isValidWhatsAppNumber(whatsappNumber);
   const selectedService = useMemo(() => getService(draft.service), [draft.service]);
   const whatsappUrl = useMemo(() => buildWhatsAppUrl(whatsappNumber, draft), [draft, whatsappNumber]);

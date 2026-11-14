@@ -1,7 +1,7 @@
 import Fastify from 'fastify'
 import cors from '@fastify/cors'
-import { WatchlistInsertSchema } from './schemas/watchlist'
-import { insertWatchlistEntry } from './services/watchlistService'
+import { WatchlistInsertSchema } from './schemas/watchlist.js'
+import { insertWatchlistEntry } from './services/watchlistService.js'
 
 const PORT = Number(process.env.PORT ?? process.env.WATCHLIST_API_PORT ?? 8787)
 const HOST = process.env.HOST ?? '0.0.0.0'

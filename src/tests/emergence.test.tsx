@@ -1,11 +1,16 @@
-import { render, screen, within } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { MemoryRouter } from 'react-router-dom';
+import EmergenceConfigurator from '../components/EmergenceConfigurator';
+import EmergenceCalculator from '../components/EmergenceCalculator';
+import EmergenceRoiSimulator from '../components/EmergenceRoiSimulator';
+import EmergenceFaqGuarantees from '../components/EmergenceFaqGuarantees';
+import EmergenceTimeline from '../components/EmergenceTimeline';
 import { EmergenceQuote } from '../components/EmergenceQuote';
 import Emergence from '../pages/Emergence';
 import {
-  buildWhatsAppMessage, buildWhatsAppUrl, isValidWhatsAppNumber, type QuoteDraft,
+  buildWhatsAppMessage, buildWhatsAppUrl, EMERGENCE_MEMBER_STORAGE_KEY, isValidWhatsAppNumber, type QuoteDraft,
 } from '../types/emergence';
 
 const completeDraft: QuoteDraft = {
@@ -118,6 +123,10 @@ describe('Sainpse Emergence quote journey', () => {
 });
 
 describe('Sainpse Emergence commercial route', () => {
+  beforeEach(() => {
+    localStorage.removeItem(EMERGENCE_MEMBER_STORAGE_KEY);
+  });
+
   it('renders the complete commercial story with layered scenes and verified proof', () => {
     const { container } = render(<MemoryRouter><Emergence /></MemoryRouter>);
     expect(screen.getByRole('heading', { level: 1, name: /accelerate your advantage/i })).toBeInTheDocument();
@@ -126,9 +135,336 @@ describe('Sainpse Emergence commercial route', () => {
     expect(screen.getByRole('heading', { name: 'Data Science' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Pazogen' })).toBeInTheDocument();
     expect(screen.getByTitle(/live preview of the pazogen website/i)).toHaveAttribute('loading', 'lazy');
-    expect(screen.getAllByRole('link', { name: /institute/i }).some((link) => link.getAttribute('href') === '/')).toBe(true);
+    expect(screen.queryAllByRole('link', { name: /institute/i }).some((link) => link.getAttribute('href') === '/')).toBe(false);
+    expect(screen.getByTestId('emergence-member-gate-trigger')).toBeInTheDocument();
+    expect(screen.getByTestId('emergence-footer-member-trigger')).toBeInTheDocument();
+    
+    // Verify Milestone 3 interactive tooling suite scenes are mounted
+    expect(container.querySelector('#configurator')).toBeInTheDocument();
+    expect(container.querySelector('#calculator')).toBeInTheDocument();
+    expect(container.querySelector('#timeline')).toBeInTheDocument();
+
+    // Verify navigation links include the new sections
+    expect(screen.getAllByRole('link', { name: /configurator/i }).length).toBeGreaterThan(0);
+    expect(screen.getAllByRole('link', { name: /calculator/i }).length).toBeGreaterThan(0);
+    expect(screen.getAllByRole('link', { name: /roadmap/i }).length).toBeGreaterThan(0);
+
+    // CRITICAL: Ensure every emergence-scene contains at least 3 DepthLayers
     container.querySelectorAll('.emergence-scene').forEach((scene) => {
       expect(scene.querySelectorAll('[data-depth]').length).toBeGreaterThanOrEqual(3);
     });
+  });
+
+  it('hides the Institute link until a valid Member ID is entered and persists unlock state', async () => {
+    const user = userEvent.setup();
+    render(<MemoryRouter><Emergence /></MemoryRouter>);
+
+    expect(screen.queryAllByRole('link', { name: /institute/i })).toHaveLength(0);
+
+    await user.click(screen.getByTestId('emergence-member-gate-trigger'));
+    const dialog = screen.getByTestId('emergence-member-modal');
+    expect(dialog).toBeInTheDocument();
+
+    const input = within(dialog).getByLabelText(/member id/i);
+    expect(input).toHaveAttribute('placeholder', 'Enter your Member ID');
+    await user.type(input, 'INVALID-ID');
+    await user.click(within(dialog).getByRole('button', { name: /unlock institute/i }));
+
+    expect(within(dialog).getByRole('alert')).toHaveTextContent(/invalid member id/i);
+    expect(screen.queryAllByRole('link', { name: /institute/i })).toHaveLength(0);
+
+    await user.clear(input);
+    await user.type(input, 'snp-fd-0001');
+    await user.click(within(dialog).getByRole('button', { name: /unlock institute/i }));
+
+    await waitFor(() => {
+      expect(screen.queryByTestId('emergence-member-modal')).not.toBeInTheDocument();
+    });
+    const instituteLinks = screen.getAllByRole('link', { name: /institute/i });
+    expect(instituteLinks.filter((link) => link.getAttribute('href') === '/')).toHaveLength(2);
+    expect(localStorage.getItem(EMERGENCE_MEMBER_STORAGE_KEY)).toBe('SNP-FD-0001');
+  });
+});
+
+describe('EmergenceConfigurator Component', () => {
+  beforeEach(() => {
+    vi.stubEnv('VITE_WHATSAPP_NUMBER', '27749442626');
+  });
+
+  it('renders all 5 commercialization modules and defaults to rapid-prototyping', () => {
+    render(<EmergenceConfigurator />);
+    expect(screen.getByRole('tab', { name: /new product & app launch/i })).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: /custom ai & smart automation/i })).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: /system modernization & scale/i })).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: /security & popia compliance/i })).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: /online sales & customer portal/i })).toBeInTheDocument();
+
+    // Default active module details
+    expect(screen.getByText(/turn your business idea or operational need into a working web or mobile application/i)).toBeInTheDocument();
+    expect(screen.getByText('Working Web or Mobile Application')).toBeInTheDocument();
+    expect(screen.getByText('1 Project Tech Lead, 1 Full-Stack Developer, 1 Product Designer')).toBeInTheDocument();
+  });
+
+  it('switches active module and updates deliverables and squad breakdown', async () => {
+    const user = userEvent.setup();
+    render(<EmergenceConfigurator />);
+
+    await user.click(screen.getByRole('tab', { name: /custom ai & smart automation/i }));
+    expect(screen.getByText(/automate repetitive admin work/i)).toBeInTheDocument();
+    expect(screen.getByText('Custom AI Workflow or Assistant')).toBeInTheDocument();
+    expect(screen.getByText('1 Lead AI Specialist, 1 Senior Software Architect')).toBeInTheDocument();
+  });
+
+  it('toggles deliverable inclusion in the capability checklist', async () => {
+    const user = userEvent.setup();
+    render(<EmergenceConfigurator />);
+
+    const deliverableBtn = screen.getByRole('button', { name: /working web or mobile application/i });
+    expect(deliverableBtn).toHaveTextContent(/\[included\]/i);
+    await user.click(deliverableBtn);
+    expect(deliverableBtn).toHaveTextContent(/\[optional\]/i);
+  });
+
+  it('opens WhatsApp with URI-encoded module configuration and custom notes', async () => {
+    const user = userEvent.setup();
+    const open = vi.spyOn(window, 'open').mockImplementation(() => null);
+    render(<EmergenceConfigurator />);
+
+    const notesInput = screen.getByLabelText(/custom scoping notes/i);
+    await user.type(notesInput, 'POPIA compliance required');
+
+    const whatsappBtn = screen.getByTestId('whatsapp-configurator-cta');
+    await user.click(whatsappBtn);
+
+    expect(open).toHaveBeenCalledOnce();
+    const [url, target, features] = open.mock.calls[0];
+    expect(url).toContain('https://wa.me/27749442626?text=');
+    const decoded = decodeURIComponent(String(url));
+    expect(decoded).toContain('Selected Module: New Product & App Launch');
+    expect(decoded).toContain('POPIA compliance required');
+    expect(decoded).toContain('Source: sainpse.co.za/emergence#configurator');
+    expect(target).toBe('_blank');
+    expect(features).toBe('noopener,noreferrer');
+  });
+});
+
+describe('EmergenceCalculator Component', () => {
+  beforeEach(() => {
+    vi.stubEnv('VITE_WHATSAPP_NUMBER', '27749442626');
+  });
+
+  it('renders default calibration with 8 weeks, 4 specialists, advanced complexity, and baseline budget', () => {
+    render(<EmergenceCalculator />);
+    // 8 weeks, 4 specialists, 1.35x, ci-cd + security
+    // min: R 1,659,000, max: R 2,009,000 (appears in headline readout and breakdown band)
+    expect(screen.getAllByText(/R 1,659,000 – R 2,009,000/i).length).toBeGreaterThan(0);
+    expect(screen.getByText(/42.6% efficiency savings/i)).toBeInTheDocument();
+  });
+
+  it('updates budget when changing timeline to 4 weeks', async () => {
+    const user = userEvent.setup();
+    render(<EmergenceCalculator />);
+
+    // Click 4 weeks pill (exact match to avoid matching 24 weeks)
+    await user.click(screen.getByRole('button', { name: /^4 weeks/i }));
+    // 4 weeks, 4 specialists, 1.35x, addons: ci-cd (45k) + security (60k)
+    // core cost = 4 * 4 * 38000 * 1.35 = 820,800 + 105,000 = 925,800
+    // min = 925,800 * 0.95 = 879,510 -> 880,000
+    // max = 925,800 * 1.15 = 1,064,670 -> 1,065,000
+    expect(screen.getAllByText(/R 880,000 – R 1,065,000/i).length).toBeGreaterThan(0);
+  });
+
+  it('applies presets with 1-click update to all parameters', async () => {
+    const user = userEvent.setup();
+    render(<EmergenceCalculator />);
+
+    // Apply Focused Prototype / MVP
+    await user.click(screen.getByRole('button', { name: /focused prototype \/ mvp/i }));
+    // 4 weeks, 2 specialists, 1.0x, no addons
+    // core cost = 2 * 4 * 38000 * 1.0 = 304,000
+    // min = 289,000, max = 350,000
+    expect(screen.getAllByText(/R 289,000 – R 350,000/i).length).toBeGreaterThan(0);
+    expect(screen.getByText(/2.8x velocity/i)).toBeInTheDocument();
+  });
+
+  it('generates valid WhatsApp deep link with calculated budget and acceleration factor', async () => {
+    const user = userEvent.setup();
+    const open = vi.spyOn(window, 'open').mockImplementation(() => null);
+    render(<EmergenceCalculator />);
+
+    const cta = screen.getByTestId('whatsapp-calculator-cta');
+    await user.click(cta);
+
+    expect(open).toHaveBeenCalledOnce();
+    const [url] = open.mock.calls[0];
+    expect(url).toContain('https://wa.me/27749442626?text=');
+    const decoded = decodeURIComponent(String(url));
+    expect(decoded).toContain('Hello Sainpse Emergence — I have calibrated a project configuration:');
+    expect(decoded).toContain('Timeline: 8 Weeks');
+    expect(decoded).toContain('Squad Size: 4 Specialists');
+    expect(decoded).toContain('R 1,659,000 – R 2,009,000 ZAR');
+    expect(decoded).toContain('Source: sainpse.co.za/emergence#calculator');
+  });
+});
+
+describe('EmergenceTimeline Component', () => {
+  beforeEach(() => {
+    vi.stubEnv('VITE_WHATSAPP_NUMBER', '27749442626');
+  });
+
+  it('renders 5 roadmap milestones and defaults to Phase 01', () => {
+    render(<EmergenceTimeline />);
+    expect(screen.getByRole('tab', { name: /understand your business & goals/i })).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: /design the blueprint & fixed plan/i })).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: /build in weekly visible steps/i })).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: /test, secure & prepare for launch/i })).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: /smooth launch, handover & support/i })).toBeInTheDocument();
+
+    expect(screen.getByText(/understand how your business works today/i)).toBeInTheDocument();
+    expect(screen.getByText(/alignment sign-off: we agree on the exact problem/i)).toBeInTheDocument();
+  });
+
+  it('supports button navigation and arrow key keyboard navigation', async () => {
+    const user = userEvent.setup();
+    render(<EmergenceTimeline />);
+
+    const timelineContainer = screen.getByTestId('emergence-timeline');
+    timelineContainer.focus();
+
+    // ArrowRight moves to Phase 02
+    await user.keyboard('{ArrowRight}');
+    expect(screen.getByText(/interactive screen designs, a clear technical plan/i)).toBeInTheDocument();
+    expect(screen.getByText(/blueprint sign-off/i)).toBeInTheDocument();
+
+    // Next button moves to Phase 03
+    await user.click(screen.getByTestId('timeline-next-btn'));
+    expect(screen.getByText(/builds your software in clear weekly steps/i)).toBeInTheDocument();
+    expect(screen.getByText(/quality sign-off/i)).toBeInTheDocument();
+
+    // Home jumps to Phase 01
+    await user.keyboard('{Home}');
+    expect(screen.getByText(/alignment sign-off/i)).toBeInTheDocument();
+
+    // End jumps to Phase 05
+    await user.keyboard('{End}');
+    expect(screen.getByText(/owns 100% of the asset/i)).toBeInTheDocument();
+  });
+
+  it('generates valid WhatsApp deep link for the active roadmap phase', async () => {
+    const user = userEvent.setup();
+    const open = vi.spyOn(window, 'open').mockImplementation(() => null);
+    render(<EmergenceTimeline initialPhaseIndex={2} />);
+
+    const cta = screen.getByTestId('whatsapp-timeline-cta');
+    await user.click(cta);
+
+    expect(open).toHaveBeenCalledOnce();
+    const [url] = open.mock.calls[0];
+    expect(url).toContain('https://wa.me/27749442626?text=');
+    const decoded = decodeURIComponent(String(url));
+    expect(decoded).toContain('Phase 03: Build in Weekly Visible Steps (Weeks 5–8)');
+    expect(decoded).toContain('Quality Sign-Off: Your team tests the working software and confirms it fits your daily workflow.');
+    expect(decoded).toContain('Source: sainpse.co.za/emergence#timeline');
+  });
+});
+
+describe('EmergenceRoiSimulator component', () => {
+  beforeEach(() => {
+    vi.restoreAllMocks();
+    vi.stubEnv('VITE_WHATSAPP_NUMBER', '27749442626');
+  });
+
+  it('renders default ROI impact metrics and delivery comparison table', () => {
+    render(<EmergenceRoiSimulator />);
+    expect(screen.getByTestId('emergence-roi-simulator')).toBeInTheDocument();
+    expect(screen.getByTestId('roi-annual-hours')).toHaveTextContent('9,600 hrs / yr');
+    expect(screen.getByTestId('roi-annual-value')).toHaveTextContent('R 5,568,000');
+    expect(screen.getByTestId('roi-payback-window')).toHaveTextContent('Months');
+
+    expect(screen.getByText('Sainpse Emergence')).toBeInTheDocument();
+    expect(screen.getByText('Traditional Agency')).toBeInTheDocument();
+    expect(screen.getByText('In-House Hiring')).toBeInTheDocument();
+  });
+
+  it('updates ROI metrics when changing team size and reclaimed hours and routes CTA to 27749442626', async () => {
+    const user = userEvent.setup();
+    const open = vi.spyOn(window, 'open').mockImplementation(() => null);
+    render(<EmergenceRoiSimulator />);
+
+    await user.click(screen.getByRole('button', { name: /85 team members/i }));
+    await user.click(screen.getByRole('button', { name: /8 hrs \/ week saved/i }));
+
+    expect(screen.getByTestId('roi-annual-hours')).toHaveTextContent('32,640 hrs / yr');
+    expect(screen.getByTestId('roi-annual-value')).toHaveTextContent('R 18,931,000');
+
+    const cta = screen.getByTestId('whatsapp-roi-cta');
+    expect(cta.getAttribute('href')).toMatch(/^https:\/\/wa\.me\/27749442626\?text=/);
+    await user.click(cta);
+
+    expect(open).toHaveBeenCalledOnce();
+    const [url] = open.mock.calls[0];
+    const decoded = decodeURIComponent(String(url));
+    expect(decoded).toContain('Team Size Impacted: 85 Team Members');
+    expect(decoded).toContain('Time Reclaimed: 8 hrs / week per person');
+    expect(decoded).toContain('Source: sainpse.co.za/emergence#roi');
+  });
+});
+
+describe('EmergenceFaqGuarantees component', () => {
+  it('renders guarantee cards, toggles FAQ accordion, and copies executive summary', async () => {
+    const user = userEvent.setup();
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText },
+    });
+
+    render(<EmergenceFaqGuarantees />);
+
+    expect(screen.getByText(/01 · Full Asset Ownership/i)).toBeInTheDocument();
+    expect(screen.getByText(/02 · Milestone Sign-Off Control/i)).toBeInTheDocument();
+    expect(screen.getByText(/03 · POPIA & Enterprise Confidentiality/i)).toBeInTheDocument();
+    expect(screen.getByText(/04 · Clean Handover & Zero Lock-In/i)).toBeInTheDocument();
+
+    const firstQuestion = screen.getByRole('button', { name: /who owns the software, source code, and intellectual property/i });
+    const secondQuestion = screen.getByRole('button', { name: /how do you keep budgets predictable/i });
+
+    expect(firstQuestion).toHaveAttribute('aria-expanded', 'true');
+    expect(secondQuestion).toHaveAttribute('aria-expanded', 'false');
+
+    await user.click(secondQuestion);
+    expect(firstQuestion).toHaveAttribute('aria-expanded', 'false');
+    expect(secondQuestion).toHaveAttribute('aria-expanded', 'true');
+
+    await user.click(screen.getByTestId('copy-executive-summary-btn'));
+    expect(writeText).toHaveBeenCalledOnce();
+    expect(screen.getByText(/copied to clipboard/i)).toBeInTheDocument();
+  });
+});
+
+describe('Emergence full route new sections & Pazogen showcase', () => {
+  it('renders #roi, #faq, preserved Pazogen heading/iframe, and interactive showcase tabs', async () => {
+    const user = userEvent.setup();
+    render(
+      <MemoryRouter initialEntries={['/emergence']}>
+        <Emergence />
+      </MemoryRouter>
+    );
+
+    expect(screen.getByTestId('emergence-roi-simulator')).toBeInTheDocument();
+    expect(screen.getByTestId('emergence-faq-guarantees')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'Pazogen' })).toBeInTheDocument();
+    expect(screen.getByTitle('Live preview of the Pazogen website')).toBeInTheDocument();
+
+    const experienceTab = screen.getByRole('tab', { name: /modernized experience/i });
+    const overviewTab = screen.getByRole('tab', { name: /overview & impact/i });
+
+    await user.click(experienceTab);
+    expect(experienceTab).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByText(/Industrial Solution Finder/i)).toBeInTheDocument();
+
+    await user.click(overviewTab);
+    expect(overviewTab).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByText(/Clean engineering authority built to win industrial trust/i)).toBeInTheDocument();
   });
 });

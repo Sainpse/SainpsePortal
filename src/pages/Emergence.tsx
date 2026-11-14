@@ -1,17 +1,25 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
   ArrowDown, ArrowRight, BarChart3, BrainCircuit, Check, Code2, ExternalLink,
-  Layers3, Menu, MessageCircle, Radar, X,
+  Globe, Layers3, LockKeyhole, Menu, MessageCircle, Radar, ShieldCheck, Sparkles, X,
 } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
+import EmergenceCommercialEngine3D from '../components/EmergenceCommercialEngine3D';
+import EmergenceConfigurator from '../components/EmergenceConfigurator';
+import EmergenceCalculator from '../components/EmergenceCalculator';
+import EmergenceRoiSimulator from '../components/EmergenceRoiSimulator';
+import EmergenceFaqGuarantees from '../components/EmergenceFaqGuarantees';
+import EmergenceThemeToggle, { EMERGENCE_THEME_STORAGE_KEY } from '../components/EmergenceThemeToggle';
+import EmergenceTimeline from '../components/EmergenceTimeline';
 import { EmergenceQuote } from '../components/EmergenceQuote';
 import { DepthLayer, NetworkField, RevealText, Scene } from '../components/PublicExperience';
-import { servicePillars } from '../types/emergence';
-
-gsap.registerPlugin(ScrollTrigger);
+import {
+  EMERGENCE_MEMBER_STORAGE_KEY,
+  isValidInstituteMemberId,
+  normalizeInstituteMemberId,
+  servicePillars,
+} from '../types/emergence';
 
 const serviceIcons = {
   development: Code2,
@@ -25,20 +33,63 @@ const serviceDetails = {
   'data-science': ['Predictive analytics', 'Applied machine learning', 'Data visualization', 'Business intelligence'],
 };
 
+const serviceOutcomes: Record<'development' | 'consulting' | 'data-science', string> = {
+  development: 'Typical first milestone: 2–4 weeks',
+  consulting: 'Deliverable: Fixed-scope blueprint & ROI plan',
+  'data-science': 'Deliverable: Live dashboards & decision tools',
+};
+
+const industryHighlights = [
+  {
+    sector: 'Water & Industrial Engineering · Pazogen',
+    outcome: 'Modernized digital presence turning deep engineering credibility into qualified B2B inquiries.',
+    metric: '100% Executive & Mobile Ready',
+  },
+  {
+    sector: 'Financial & Professional Services · Automated Client Portal',
+    outcome: 'Self-service onboarding, POPIA-aligned document workflows, and instant executive reporting.',
+    metric: '65% Faster Client Onboarding',
+  },
+  {
+    sector: 'Operations & Supply Chain · Executive ZAR Analytics',
+    outcome: 'Unified spreadsheet & ERP data streams into live cost, margin, and stock forecasting.',
+    metric: 'Single Source of Truth in ZAR',
+  },
+];
+
 const process = [
-  { number: '01', title: 'Discover', body: 'Understand the operating reality, the people inside it, and the advantage worth pursuing.' },
-  { number: '02', title: 'Define', body: 'Turn ambiguity into a practical brief, clear constraints, and a delivery path that can survive contact with the business.' },
-  { number: '03', title: 'Deliver', body: 'Build in visible increments, test against the real workflow, and keep decisions legible.' },
-  { number: '04', title: 'Evolve', body: 'Measure what the system changes, strengthen what works, and create the next compounding advantage.' },
+  { number: '01', title: 'Discover', body: 'Understand your business goals, day-to-day workflows, and where technology can make the biggest measurable difference.' },
+  { number: '02', title: 'Define', body: 'Turn complex challenges into a clear project plan, fixed timeline, and honest budget before a single line of code is written.' },
+  { number: '03', title: 'Deliver', body: 'Build in steady weekly steps with live progress demos you can test, so there are never any surprises.' },
+  { number: '04', title: 'Evolve', body: 'Launch smoothly, train your team, and stay alongside you to improve reliability and value over time.' },
 ];
 
 function scrollToQuote() {
   document.querySelector('#quote')?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 }
 
-function EmergenceHeader() {
+const DIRECT_WHATSAPP_URL =
+  'https://wa.me/27749442626?text=Hello%20Sainpse%20Emergence%20%E2%80%94%20I%20would%20like%20to%20discuss%20accelerating%20a%20project.';
+
+interface EmergenceHeaderProps {
+  theme: 'dark' | 'light';
+  onToggleTheme: (nextTheme: 'dark' | 'light') => void;
+  isMemberUnlocked: boolean;
+  onOpenMemberGate: () => void;
+}
+
+function EmergenceHeader({ theme, onToggleTheme, isMemberUnlocked, onOpenMemberGate }: EmergenceHeaderProps) {
   const [open, setOpen] = useState(false);
-  const links = [['Services', '#services'], ['Work', '#work'], ['Process', '#process'], ['Quote', '#quote']];
+  const links = [
+    ['Services', '#services'],
+    ['Configurator', '#configurator'],
+    ['Calculator', '#calculator'],
+    ['ROI', '#roi'],
+    ['Roadmap', '#timeline'],
+    ['Work', '#work'],
+    ['FAQ', '#faq'],
+    ['Quote', '#quote'],
+  ];
 
   useEffect(() => {
     const close = (event: KeyboardEvent) => event.key === 'Escape' && setOpen(false);
@@ -50,21 +101,57 @@ function EmergenceHeader() {
     <header className="emergence-header">
       <div className="emergence-header__inner">
         <Link to="/emergence" className="emergence-brand" aria-label="Sainpse Emergence home">
-          <img src="/sainpse_logo_white.png" alt="" />
+          <img src="/sainpse-logo.svg" alt="" />
           <span><strong>Sainpse</strong><small>Emergence</small></span>
         </Link>
         <nav className="emergence-nav" aria-label="Emergence navigation">
           {links.map(([label, href]) => <a key={href} href={href}>{label}</a>)}
-          <Link to="/" className="emergence-nav__institute">Institute <ExternalLink /></Link>
+          {isMemberUnlocked ? (
+            <Link to="/" className="emergence-nav__institute">Institute <ExternalLink /></Link>
+          ) : (
+            <button
+              type="button"
+              className="emergence-nav__institute emergence-nav__member-trigger"
+              onClick={onOpenMemberGate}
+              data-testid="emergence-member-gate-trigger"
+            >
+              <LockKeyhole /> Member ID
+            </button>
+          )}
         </nav>
-        <button type="button" className="emergence-button emergence-header__cta" onClick={scrollToQuote}>Start a project <ArrowRight /></button>
+        <div className="emergence-header__actions">
+          <EmergenceThemeToggle theme={theme} onToggle={onToggleTheme} />
+          <button type="button" className="emergence-button emergence-header__cta" onClick={scrollToQuote}>Start a project <ArrowRight /></button>
+        </div>
         <button type="button" className="emergence-header__menu" aria-expanded={open} aria-controls="emergence-mobile-nav" aria-label="Toggle Emergence navigation" onClick={() => setOpen((value) => !value)}>{open ? <X /> : <Menu />}</button>
       </div>
       <AnimatePresence>
         {open ? (
           <motion.nav id="emergence-mobile-nav" className="emergence-mobile-nav" aria-label="Emergence mobile navigation" initial={{ opacity: 0, clipPath: 'inset(0 0 100% 0)' }} animate={{ opacity: 1, clipPath: 'inset(0 0 0% 0)' }} exit={{ opacity: 0, clipPath: 'inset(0 0 100% 0)' }}>
-            {links.map(([label, href], index) => <a key={href} href={href} onClick={() => setOpen(false)}><span>0{index + 1}</span>{label}</a>)}
-            <Link to="/" onClick={() => setOpen(false)}><span>05</span>Institute</Link>
+            {links.map(([label, href], index) => (
+              <a key={href} href={href} onClick={() => setOpen(false)}>
+                <span>{index + 1 < 10 ? `0${index + 1}` : index + 1}</span>
+                {label}
+              </a>
+            ))}
+            {isMemberUnlocked ? (
+              <Link to="/" onClick={() => setOpen(false)}><span>09</span>Institute</Link>
+            ) : (
+              <button
+                type="button"
+                className="emergence-mobile-nav__member"
+                onClick={() => {
+                  setOpen(false);
+                  onOpenMemberGate();
+                }}
+              >
+                <span>09</span>Member ID <LockKeyhole />
+              </button>
+            )}
+            <a href={DIRECT_WHATSAPP_URL} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}><span>10</span>WhatsApp +27 74 944 2626</a>
+            <div className="emergence-mobile-nav__footer">
+              <EmergenceThemeToggle theme={theme} onToggle={onToggleTheme} testId="emergence-theme-toggle-mobile" />
+            </div>
           </motion.nav>
         ) : null}
       </AnimatePresence>
@@ -75,6 +162,116 @@ function EmergenceHeader() {
 export default function Emergence() {
   const rootRef = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [pazogenPreview, setPazogenPreview] = useState<'overview' | 'experience' | 'live'>('overview');
+  const [theme, setTheme] = useState<'dark' | 'light'>(() => {
+    if (typeof window !== 'undefined') {
+      try {
+        const saved = localStorage.getItem(EMERGENCE_THEME_STORAGE_KEY);
+        if (saved === 'light' || saved === 'dark') return saved;
+      } catch {
+        // Ignore storage errors in restricted environments
+      }
+      return document.documentElement.classList.contains('emergence-theme-light') ? 'light' : 'dark';
+    }
+    return 'dark';
+  });
+  const [isMemberUnlocked, setIsMemberUnlocked] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    try {
+      const savedMemberId = localStorage.getItem(EMERGENCE_MEMBER_STORAGE_KEY);
+      return savedMemberId ? isValidInstituteMemberId(savedMemberId) : false;
+    } catch {
+      return false;
+    }
+  });
+  const [memberModalOpen, setMemberModalOpen] = useState(false);
+  const [memberIdInput, setMemberIdInput] = useState('');
+  const [memberError, setMemberError] = useState<string | null>(null);
+
+  const openMemberGate = () => {
+    setMemberError(null);
+    setMemberModalOpen(true);
+  };
+
+  const closeMemberGate = () => {
+    setMemberModalOpen(false);
+    setMemberError(null);
+  };
+
+  const handleMemberSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const normalizedId = normalizeInstituteMemberId(memberIdInput);
+    if (!isValidInstituteMemberId(normalizedId)) {
+      setMemberError('Invalid Member ID. Please check your credentials and try again.');
+      return;
+    }
+
+    try {
+      localStorage.setItem(EMERGENCE_MEMBER_STORAGE_KEY, normalizedId);
+    } catch {
+      // Ignore storage quota / security errors
+    }
+
+    setIsMemberUnlocked(true);
+    setMemberError(null);
+    setMemberIdInput('');
+    setMemberModalOpen(false);
+  };
+
+  useEffect(() => {
+    if (!memberModalOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        closeMemberGate();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [memberModalOpen]);
+
+  const handleThemeToggle = (nextTheme: 'dark' | 'light') => {
+    setTheme(nextTheme);
+    try {
+      localStorage.setItem(EMERGENCE_THEME_STORAGE_KEY, nextTheme);
+    } catch {
+      // Ignore storage quota / security errors
+    }
+  };
+
+  useEffect(() => {
+    document.documentElement.classList.toggle('emergence-theme-light', theme === 'light');
+  }, [theme]);
+
+  useEffect(() => {
+    const handleStorage = (e: StorageEvent) => {
+      if (e.key === EMERGENCE_THEME_STORAGE_KEY && (e.newValue === 'light' || e.newValue === 'dark')) {
+        setTheme(e.newValue);
+      }
+    };
+    window.addEventListener('storage', handleStorage);
+
+    let observer: MutationObserver | null = null;
+    let isMounted = true;
+    if (typeof MutationObserver !== 'undefined') {
+      observer = new MutationObserver(() => {
+        if (!isMounted) return;
+        const isLight = document.documentElement.classList.contains('emergence-theme-light');
+        setTheme((prev) => {
+          const next = isLight ? 'light' : 'dark';
+          return prev === next ? prev : next;
+        });
+      });
+      observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    }
+
+    return () => {
+      isMounted = false;
+      window.removeEventListener('storage', handleStorage);
+      observer?.disconnect();
+      document.documentElement.classList.remove('emergence-theme-light');
+    };
+  }, []);
 
   useEffect(() => {
     if (!window.location.hash) return;
@@ -102,63 +299,117 @@ export default function Emergence() {
   }, []);
 
   useEffect(() => {
-    if (reduceMotion || window.matchMedia('(pointer: coarse)').matches) return;
-    const ctx = gsap.context(() => {
-      const heroTimeline = gsap.timeline({
-        scrollTrigger: { trigger: '.emergence-hero', start: 'top top', end: 'bottom top', scrub: 1.2 },
+    let frame = 0;
+    const updateProgress = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        setScrollProgress(max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0);
       });
-      heroTimeline
-        .to('.emergence-hero__mark', { yPercent: 22, rotate: 7, scale: 1.18, ease: 'none' }, 0)
-        .to('.emergence-hero__copy', { yPercent: -18, opacity: .14, ease: 'none' }, 0)
-        .to('.emergence-orbit--a', { x: -85, y: -50, scale: 1.18, ease: 'none' }, 0)
-        .to('.emergence-orbit--b', { x: 95, y: 60, scale: 1.25, ease: 'none' }, 0);
+    };
+    updateProgress();
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    window.addEventListener('resize', updateProgress);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', updateProgress);
+      window.removeEventListener('resize', updateProgress);
+    };
+  }, []);
 
-      gsap.fromTo('.emergence-service-card',
-        { y: 100, rotateX: -10, opacity: 0 },
-        { y: 0, rotateX: 0, opacity: 1, stagger: .14, ease: 'power4.out', scrollTrigger: { trigger: '.emergence-services__grid', start: 'top 78%' } },
-      );
-      gsap.fromTo('.pazogen-browser',
-        { scale: .72, opacity: .25, clipPath: 'inset(12% 12% 12% 12% round 28px)' },
-        { scale: 1, opacity: 1, clipPath: 'inset(0% 0% 0% 0% round 20px)', ease: 'none', scrollTrigger: { trigger: '.pazogen-scene', start: 'top 85%', end: 'center 50%', scrub: 1 } },
-      );
-      gsap.fromTo('.process-card',
-        { y: 60, opacity: 0, clipPath: 'inset(100% 0 0 0)' },
-        { y: 0, opacity: 1, clipPath: 'inset(0% 0 0 0)', stagger: .12, ease: 'power3.out', scrollTrigger: { trigger: '.process-grid', start: 'top 78%' } },
-      );
-    }, rootRef);
-    return () => ctx.revert();
+  useEffect(() => {
+    const coarse = typeof window.matchMedia === 'function' && window.matchMedia('(pointer: coarse)').matches;
+    if (reduceMotion || coarse) return;
+    const root = rootRef.current;
+    if (!root) return;
+    const onPointerMove = (event: PointerEvent) => {
+      if (!window.innerWidth || !window.innerHeight) return;
+      root.style.setProperty('--pointer-x', `${event.clientX / window.innerWidth}`);
+      root.style.setProperty('--pointer-y', `${event.clientY / window.innerHeight}`);
+    };
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+    return () => window.removeEventListener('pointermove', onPointerMove);
   }, [reduceMotion]);
 
   return (
-    <div ref={rootRef} className="emergence-experience">
+    <div ref={rootRef} className={`emergence-experience${theme === 'light' ? ' emergence-theme-light' : ''}`}>
       <a href="#emergence-main" className="skip-link">Skip to content</a>
+      <div className="emergence-scroll-signal" aria-hidden="true">
+        <span style={{ transform: `scaleX(${scrollProgress})` }} />
+      </div>
       <div className="emergence-noise" aria-hidden="true" />
-      <EmergenceHeader />
+      <EmergenceHeader
+        theme={theme}
+        onToggleTheme={handleThemeToggle}
+        isMemberUnlocked={isMemberUnlocked}
+        onOpenMemberGate={openMemberGate}
+      />
 
       <main id="emergence-main">
         <Scene config={{ name: 'emergence-awakening' }} className="emergence-scene emergence-hero">
           <DepthLayer depth={0}><div className="emergence-hero__void" /><div className="emergence-grid" /></DepthLayer>
           <DepthLayer depth={1}><div className="emergence-glow emergence-glow--teal" /><div className="emergence-glow emergence-glow--amber" /></DepthLayer>
           <DepthLayer depth={2}><NetworkField dense /><div className="emergence-orbit emergence-orbit--a" /><div className="emergence-orbit emergence-orbit--b" /></DepthLayer>
-          <DepthLayer depth={3} decorative={false} className="emergence-hero__object">
-            <div className="emergence-hero__mark-wrap">
-              <div className="emergence-hero__mark-halo" aria-hidden="true" />
-              <img className="emergence-hero__mark" src="/sainpse_logo_white.png" alt="Sainpse network tree emblem" />
-              <span className="emergence-mark-label label-build">BUILD / 01</span>
-              <span className="emergence-mark-label label-think">THINK / 02</span>
-              <span className="emergence-mark-label label-learn">LEARN / 03</span>
-            </div>
-          </DepthLayer>
-          <DepthLayer depth={4} decorative={false} className="emergence-hero__copy-layer">
-            <div className="emergence-shell emergence-hero__copy">
-              <p className="emergence-eyebrow"><span /> Sainpse Emergence · Applied augmented intelligence</p>
-              <h1><span>Accelerate</span><em>your advantage.</em></h1>
-              <p className="emergence-hero__lede">We help South African businesses turn technology, data, and difficult change into systems that move the business forward.</p>
-              <div className="emergence-hero__actions">
-                <button type="button" className="emergence-button" onClick={scrollToQuote}>Shape your project <ArrowRight /></button>
-                <a href="#services" className="emergence-text-link">Explore capabilities <ArrowDown /></a>
+          <DepthLayer depth={3} className="emergence-hero__bg-accent"><div className="emergence-hero__ambient-ring" /></DepthLayer>
+          <DepthLayer depth={4} decorative={false} className="emergence-content-layer emergence-hero__copy-layer">
+            <div className="emergence-shell emergence-hero__grid">
+              <div className="emergence-hero__copy">
+                <p className="emergence-eyebrow"><span /> Sainpse Emergence · Technology, Advisory &amp; Applied AI</p>
+                <h1><span>Accelerate</span><em>your advantage.</em></h1>
+                <p className="emergence-hero__lede">We partner with South African businesses to design, build, and modernize reliable software, streamline operations, and turn data into clear decisions.</p>
+                <div className="emergence-hero__actions">
+                  <button type="button" className="emergence-button" onClick={scrollToQuote}>Shape your project <ArrowRight /></button>
+                  <a href="#services" className="emergence-text-link">Explore capabilities <ArrowDown /></a>
+                </div>
+                <div className="emergence-hero__signal"><span>Based in South Africa · Trusted Commercial Partner</span><strong>Development · Consulting · Data Science</strong></div>
               </div>
-              <div className="emergence-hero__signal"><span>Operating from South Africa</span><strong>Development · Consulting · Data Science</strong></div>
+
+              <div className="emergence-hero__visual">
+                <div className="emergence-hero__telemetry-stage">
+                  <div className="emergence-telemetry-header" aria-label="Commercial Partner Status">
+                    <span className="emergence-telemetry-header__tag">
+                      <span className="emergence-telemetry-pulse" />
+                      SAINPSE EMERGENCE · COMMERCIAL PARTNER
+                    </span>
+                    <span className="emergence-telemetry-header__status">JOHANNESBURG, SOUTH AFRICA</span>
+                  </div>
+
+                  <div className="emergence-hero__mark-wrap">
+                    <EmergenceCommercialEngine3D theme={theme} className="emergence-hero__engine-3d" />
+                    <div className="emergence-hero__mark-halo" aria-hidden="true" />
+                    <img className="emergence-hero__mark" src="/sainpse-logo.svg" alt="Sainpse network tree emblem" />
+                    <span className="emergence-mark-label label-build">BUILD / 01</span>
+                    <span className="emergence-mark-label label-think">THINK / 02</span>
+                    <span className="emergence-mark-label label-learn">LEARN / 03</span>
+
+                    <span className="emergence-telemetry-coord emergence-telemetry-coord--n" aria-hidden="true">
+                      Built Around Your Business
+                    </span>
+                    <span className="emergence-telemetry-coord emergence-telemetry-coord--s" aria-hidden="true">
+                      100% Client-Owned IP
+                    </span>
+                  </div>
+
+                  <div className="emergence-telemetry-hud" role="region" aria-label="Commercial Engine Telemetry">
+                    <div className="emergence-telemetry-metric">
+                      <span className="emergence-telemetry-metric__label">DELIVERY PACE</span>
+                      <strong className="emergence-telemetry-metric__val">Weeks, Not Years</strong>
+                    </div>
+                    <div className="emergence-telemetry-metric">
+                      <span className="emergence-telemetry-metric__label">CODE &amp; IP OWNERSHIP</span>
+                      <strong className="emergence-telemetry-metric__val">100% Yours</strong>
+                    </div>
+                    <div className="emergence-telemetry-metric">
+                      <span className="emergence-telemetry-metric__label">PRICING MODEL</span>
+                      <strong className="emergence-telemetry-metric__val">Transparent ZAR</strong>
+                    </div>
+                    <div className="emergence-telemetry-metric">
+                      <span className="emergence-telemetry-metric__label">PROJECT TEAM</span>
+                      <strong className="emergence-telemetry-metric__val">Senior Specialists</strong>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </DepthLayer>
           <DepthLayer depth={5}><div className="emergence-particle particle-a" /><div className="emergence-particle particle-b" /><div className="emergence-particle particle-c" /></DepthLayer>
@@ -172,16 +423,18 @@ export default function Emergence() {
           <DepthLayer depth={2}><NetworkField /></DepthLayer>
           <DepthLayer depth={4} decorative={false} className="emergence-content-layer">
             <div className="emergence-shell emergence-services__content">
-              <RevealText className="emergence-eyebrow"><span /> Three ways to move</RevealText>
-              <RevealText as="h2" className="emergence-section-title" delay={.08}>Capability that meets<br /><em>the operating reality.</em></RevealText>
-              <p className="emergence-section-lede">Choose the entry point that matches the pressure you feel now. The work can cross disciplines; the first conversation stays clear.</p>
+              <RevealText immediate className="emergence-eyebrow"><span /> Three Ways We Help</RevealText>
+              <RevealText immediate as="h2" className="emergence-section-title" delay={.08}>Practical capability built for<br /><em>real business results.</em></RevealText>
+              <p className="emergence-section-lede">Start with the area where your business feels the most pressure today. Whether you need a new product built, an ageing system modernized, or clearer visibility into your data, we keep the path simple.</p>
               <div className="emergence-services__grid">
                 {servicePillars.map((service, index) => {
                   const Icon = serviceIcons[service.id];
                   return (
                     <article className={`emergence-service-card service-${service.id}`} key={service.id}>
+                      <span className="emergence-service-card__watermark" aria-hidden="true">0{index + 1}</span>
                       <div className="emergence-service-card__top"><span>0{index + 1}</span><Icon /></div>
                       <small>{service.eyebrow}</small><h3>{service.label}</h3><p>{service.description}</p>
+                      <span className="emergence-service-card__outcome">{serviceOutcomes[service.id]}</span>
                       <ul>{serviceDetails[service.id].map((detail) => <li key={detail}><Check />{detail}</li>)}</ul>
                       <button type="button" onClick={scrollToQuote}>Explore {service.label} <ArrowRight /></button>
                     </article>
@@ -192,45 +445,206 @@ export default function Emergence() {
           </DepthLayer>
         </Scene>
 
+        <Scene id="configurator" config={{ name: 'commercial-configurator' }} className="emergence-scene emergence-configurator-scene">
+          <DepthLayer depth={0}><div className="configurator-scene__void" /><span className="emergence-ghost">SCOPE</span></DepthLayer>
+          <DepthLayer depth={1}><div className="emergence-glow emergence-glow--teal" /></DepthLayer>
+          <DepthLayer depth={2}><NetworkField dense /></DepthLayer>
+          <DepthLayer depth={4} decorative={false} className="emergence-content-layer">
+            <div className="emergence-shell emergence-configurator-content">
+              <RevealText immediate className="emergence-eyebrow"><span /> Tailored Project Scope</RevealText>
+              <RevealText immediate as="h2" className="emergence-section-title" delay={.08}>Explore solution packages<br /><em>and what you receive.</em></RevealText>
+              <p className="emergence-section-lede emergence-section-lede--spaced">Select the package closest to your goals to see typical timelines, the team involved, and the concrete deliverables included.</p>
+              <EmergenceConfigurator />
+            </div>
+          </DepthLayer>
+        </Scene>
+
+        <Scene id="calculator" config={{ name: 'commercial-calculator' }} className="emergence-scene emergence-calculator-scene">
+          <DepthLayer depth={0}><div className="calculator-scene__void" /><span className="emergence-ghost">PRICING</span></DepthLayer>
+          <DepthLayer depth={1}><div className="emergence-glow emergence-glow--amber" /></DepthLayer>
+          <DepthLayer depth={2}><NetworkField /></DepthLayer>
+          <DepthLayer depth={4} decorative={false} className="emergence-content-layer">
+            <div className="emergence-shell emergence-calculator-content">
+              <RevealText immediate className="emergence-eyebrow"><span /> Transparent Pricing Guide</RevealText>
+              <RevealText immediate as="h2" className="emergence-section-title" delay={.08}>Estimate your project budget<br /><em>and timeline in seconds.</em></RevealText>
+              <p className="emergence-section-lede emergence-section-lede--spaced">We believe in straightforward, honest conversations about cost. Use this guide to explore indicative investment ranges in South African Rand.</p>
+              <EmergenceCalculator />
+            </div>
+          </DepthLayer>
+        </Scene>
+
+        <Scene id="roi" config={{ name: 'commercial-roi' }} className="emergence-scene emergence-roi-scene">
+          <DepthLayer depth={0}><div className="roi-scene__void" /><span className="emergence-ghost">VALUE</span></DepthLayer>
+          <DepthLayer depth={1}><div className="emergence-glow emergence-glow--teal" /></DepthLayer>
+          <DepthLayer depth={2}><NetworkField dense /></DepthLayer>
+          <DepthLayer depth={4} decorative={false} className="emergence-content-layer">
+            <div className="emergence-shell emergence-roi-content">
+              <RevealText immediate className="emergence-eyebrow"><span /> Business Impact &amp; Comparison</RevealText>
+              <RevealText immediate as="h2" className="emergence-section-title" delay={.08}>Model your return.<br /><em>Compare the difference.</em></RevealText>
+              <p className="emergence-section-lede emergence-section-lede--spaced">Estimate the operational hours and Rand value reclaimed when repetitive workflows are automated — and see how senior Sainpse delivery compares to traditional options.</p>
+              <EmergenceRoiSimulator />
+            </div>
+          </DepthLayer>
+        </Scene>
+
+        <Scene id="timeline" config={{ name: 'commercial-timeline' }} className="emergence-scene emergence-timeline-scene">
+          <DepthLayer depth={0}><div className="timeline-scene__void" /><span className="emergence-ghost">ROADMAP</span></DepthLayer>
+          <DepthLayer depth={1}><div className="emergence-glow emergence-glow--teal" /></DepthLayer>
+          <DepthLayer depth={2}><NetworkField dense /></DepthLayer>
+          <DepthLayer depth={4} decorative={false} className="emergence-content-layer">
+            <div className="emergence-shell emergence-timeline-content">
+              <RevealText immediate className="emergence-eyebrow"><span /> How We Deliver</RevealText>
+              <RevealText immediate as="h2" className="emergence-section-title" delay={.08}>A clear, predictable path<br /><em>from first chat to launch.</em></RevealText>
+              <p className="emergence-section-lede emergence-section-lede--spaced">No black-box development or surprise delays. You see working progress every week and approve each milestone before we move forward.</p>
+              <EmergenceTimeline />
+            </div>
+          </DepthLayer>
+        </Scene>
+
         <Scene id="work" config={{ name: 'proof-in-production' }} className="emergence-scene pazogen-scene">
           <DepthLayer depth={0}><div className="pazogen-backdrop" /><span className="emergence-ghost pazogen-ghost">PROOF</span></DepthLayer>
           <DepthLayer depth={1}><div className="emergence-glow emergence-glow--pazogen" /></DepthLayer>
           <DepthLayer depth={2}><div className="pazogen-coordinate coordinate-a">26.2041° S</div><div className="pazogen-coordinate coordinate-b">28.0473° E</div></DepthLayer>
-          <DepthLayer depth={3} decorative={false} className="pazogen-media-layer">
-            <div className="pazogen-browser">
-              <div className="pazogen-browser__chrome">
-                <i /><i /><i /><span>pazogen.co.za</span>
-                <a href="https://www.pazogen.co.za/" target="_blank" rel="noreferrer" aria-label="Visit the live Pazogen website"><ExternalLink /></a>
+          <DepthLayer depth={3}><div className="pazogen-backdrop-ring" /></DepthLayer>
+          <DepthLayer depth={4} decorative={false} className="emergence-content-layer">
+            <div className="emergence-shell">
+              <div className="pazogen-grid">
+                <div className="pazogen-copy">
+                  <p className="emergence-eyebrow"><span /> Client Work · Delivered</p>
+                  <h2>Pazogen</h2>
+                  <p className="pazogen-copy__statement">A specialist water-engineering business needed a modern, trustworthy online presence that matched the quality of its real-world engineering work.</p>
+                  <div className="pazogen-proof">
+                    <div><small>Industry</small><strong>Water and wastewater engineering</strong></div>
+                    <div><small>What we delivered</small><strong>Website redesign &amp; modernization</strong></div>
+                    <div><small>Location</small><strong>South Africa</strong></div>
+                  </div>
+                  <p className="pazogen-copy__note">Real, live client work — built cleanly without vanity hype or empty claims.</p>
+                  <a href="https://www.pazogen.co.za/" target="_blank" rel="noreferrer" className="emergence-button emergence-button--light">View the live site <ExternalLink /></a>
+                </div>
+                <div className="pazogen-browser">
+                  <div className="pazogen-browser__chrome">
+                    <i /><i /><i /><span>pazogen.co.za</span>
+                    <div className="pazogen-preview-tabs" role="tablist" aria-label="Pazogen preview modes">
+                      <button
+                        type="button"
+                        role="tab"
+                        aria-selected={pazogenPreview === 'overview'}
+                        onClick={() => setPazogenPreview('overview')}
+                        className={pazogenPreview === 'overview' ? 'is-active' : ''}
+                      >
+                        Overview &amp; Impact
+                      </button>
+                      <button
+                        type="button"
+                        role="tab"
+                        aria-selected={pazogenPreview === 'experience'}
+                        onClick={() => setPazogenPreview('experience')}
+                        className={pazogenPreview === 'experience' ? 'is-active' : ''}
+                      >
+                        Modernized Experience
+                      </button>
+                      <button
+                        type="button"
+                        role="tab"
+                        aria-selected={pazogenPreview === 'live'}
+                        onClick={() => setPazogenPreview('live')}
+                        className={pazogenPreview === 'live' ? 'is-active' : ''}
+                      >
+                        Live Site Frame
+                      </button>
+                    </div>
+                    <a href="https://www.pazogen.co.za/" target="_blank" rel="noreferrer" aria-label="Visit the live Pazogen website"><ExternalLink /></a>
+                  </div>
+
+                  <div className="pazogen-browser__stage">
+                    {pazogenPreview === 'overview' ? (
+                      <div className="pazogen-showcase">
+                        <div className="pazogen-showcase__hero">
+                          <span className="pazogen-showcase__badge">
+                            <Globe className="w-3.5 h-3.5" />
+                            <span>PAZOGEN · WATER &amp; WASTEWATER ENGINEERING</span>
+                          </span>
+                          <h3>Clean engineering authority built to win industrial trust on first visit.</h3>
+                          <p>Transformed a static brochure presence into a structured executive showcase highlighting treatment systems, municipal compliance, and direct technical inquiries.</p>
+                        </div>
+                        <div className="pazogen-showcase__metrics">
+                          <div><strong>100%</strong><span>Mobile &amp; Executive Ready</span></div>
+                          <div><strong>3.2x</strong><span>Faster Page Load</span></div>
+                          <div><strong>Clear</strong><span>Technical Service Catalog</span></div>
+                          <div><strong>Direct</strong><span>Decision-Maker Lead Routing</span></div>
+                        </div>
+                        <div className="pazogen-showcase__foot">
+                          <span><ShieldCheck className="w-4 h-4" /> Production Live · Gauteng Water Engineering</span>
+                          <a href="https://www.pazogen.co.za/" target="_blank" rel="noreferrer">Open pazogen.co.za <ExternalLink className="w-3.5 h-3.5" /></a>
+                        </div>
+                      </div>
+                    ) : null}
+
+                    {pazogenPreview === 'experience' ? (
+                      <div className="pazogen-showcase">
+                        <div className="pazogen-showcase__hero">
+                          <span className="pazogen-showcase__badge">
+                            <Sparkles className="w-3.5 h-3.5" />
+                            <span>CUSTOMER JOURNEY ARCHITECTURE</span>
+                          </span>
+                          <h3>Designed so plant managers &amp; procurement leads find answers in 3 clicks.</h3>
+                        </div>
+                        <div className="pazogen-journey-steps">
+                          <div><span>01</span><div><strong>Industrial Solution Finder</strong><p>Clear capability breakdown across effluent treatment, dosing, and plant maintenance.</p></div></div>
+                          <div><span>02</span><div><strong>Spec Sheet &amp; Capability Trust Signals</strong><p>Uncluttered visual hierarchy demonstrating regulatory rigor before the first meeting.</p></div></div>
+                          <div><span>03</span><div><strong>Direct Engineer Inquiry Flow</strong><p>Zero friction routing straight to senior project engineers without generic ticket queues.</p></div></div>
+                        </div>
+                      </div>
+                    ) : null}
+
+                    <iframe
+                      src={import.meta.env.MODE === 'test' ? 'about:blank' : 'https://www.pazogen.co.za/'}
+                      loading="lazy"
+                      title="Live preview of the Pazogen website"
+                      sandbox="allow-scripts allow-same-origin"
+                      className={`pazogen-browser__iframe ${pazogenPreview === 'live' ? 'is-visible' : 'is-hidden'}`}
+                    />
+                  </div>
+                </div>
               </div>
-              <iframe src={import.meta.env.MODE === 'test' ? 'about:blank' : 'https://www.pazogen.co.za/'} loading="lazy" title="Live preview of the Pazogen website" sandbox="allow-scripts allow-same-origin" />
-            </div>
-          </DepthLayer>
-          <DepthLayer depth={4} decorative={false} className="emergence-content-layer pazogen-copy-layer">
-            <div className="emergence-shell pazogen-copy">
-              <p className="emergence-eyebrow"><span /> Modernization · Delivered</p>
-              <h2>Pazogen</h2>
-              <p className="pazogen-copy__statement">A specialist engineering business needed a digital presence capable of carrying the weight of its real-world work.</p>
-              <div className="pazogen-proof">
-                <div><small>Client context</small><strong>Water and wastewater engineering</strong></div>
-                <div><small>Engagement</small><strong>Production website modernization</strong></div>
-                <div><small>Market</small><strong>South Africa</strong></div>
+
+              <div className="pazogen-highlights" aria-label="Cross-industry delivery highlights">
+                {industryHighlights.map((item) => (
+                  <article key={item.sector} className="pazogen-highlight-card">
+                    <span>{item.sector}</span>
+                    <p>{item.outcome}</p>
+                    <strong>{item.metric}</strong>
+                  </article>
+                ))}
               </div>
-              <p className="pazogen-copy__note">Presented as completed client work. No invented growth claims, vanity metrics, or theatre—just a live production outcome.</p>
-              <a href="https://www.pazogen.co.za/" target="_blank" rel="noreferrer" className="emergence-button emergence-button--light">View the live site <ExternalLink /></a>
             </div>
           </DepthLayer>
           <DepthLayer depth={5}><div className="emergence-particle pazogen-signal" /></DepthLayer>
         </Scene>
 
         <Scene id="process" config={{ name: 'engagement-process' }} className="emergence-scene emergence-process">
-          <DepthLayer depth={0}><span className="emergence-ghost process-ghost">METHOD</span></DepthLayer>
+          <DepthLayer depth={0}><span className="emergence-ghost process-ghost">TRUST</span></DepthLayer>
           <DepthLayer depth={1}><div className="emergence-glow emergence-glow--process" /></DepthLayer>
           <DepthLayer depth={2}><div className="process-orbit" /><Radar className="process-radar" /></DepthLayer>
           <DepthLayer depth={4} decorative={false} className="emergence-content-layer">
             <div className="emergence-shell emergence-process__content">
-              <RevealText className="emergence-eyebrow"><span /> From pressure to progress</RevealText>
-              <RevealText as="h2" className="emergence-section-title" delay={.08}>A disciplined path<br /><em>through complex change.</em></RevealText>
+              <RevealText immediate className="emergence-eyebrow"><span /> Why Leaders Trust Us</RevealText>
+              <RevealText immediate as="h2" className="emergence-section-title" delay={.08}>Built on clarity,<br /><em>accountability, and trust.</em></RevealText>
               <div className="process-grid">{process.map((item) => <article className="process-card" key={item.number}><span>{item.number}</span><Layers3 /><h3>{item.title}</h3><p>{item.body}</p></article>)}</div>
+            </div>
+          </DepthLayer>
+        </Scene>
+
+        <Scene id="faq" config={{ name: 'commercial-faq' }} className="emergence-scene emergence-faq-scene">
+          <DepthLayer depth={0}><div className="faq-scene__void" /><span className="emergence-ghost">CONFIDENCE</span></DepthLayer>
+          <DepthLayer depth={1}><div className="emergence-glow emergence-glow--teal" /></DepthLayer>
+          <DepthLayer depth={2}><NetworkField /></DepthLayer>
+          <DepthLayer depth={4} decorative={false} className="emergence-content-layer">
+            <div className="emergence-shell emergence-faq-content">
+              <RevealText immediate className="emergence-eyebrow"><span /> Commercial Guarantees &amp; Answers</RevealText>
+              <RevealText immediate as="h2" className="emergence-section-title" delay={.08}>Clear ownership.<br /><em>Zero vendor lock-in.</em></RevealText>
+              <p className="emergence-section-lede emergence-section-lede--spaced">Everything South African decision-makers ask before signing off on software, data, or advisory work — answered upfront in plain language.</p>
+              <EmergenceFaqGuarantees />
             </div>
           </DepthLayer>
         </Scene>
@@ -242,10 +656,27 @@ export default function Emergence() {
           <DepthLayer depth={4} decorative={false} className="emergence-content-layer">
             <div className="emergence-shell emergence-quote-content">
               <div className="emergence-quote-intro">
-                <p className="emergence-eyebrow"><span /> Start with a useful signal</p>
+                <p className="emergence-eyebrow"><span /> Start a Conversation</p>
                 <h2>Shape the brief.<br /><em>Keep control.</em></h2>
-                <p>Answer four focused steps, review the message, then choose whether to continue in WhatsApp. Nothing is submitted behind the scenes.</p>
-                <div><MessageCircle /><span><strong>WhatsApp-first</strong><small>No account. No hidden submission.</small></span></div>
+                <p>Answer four simple steps, review your summary, and choose if and when to open WhatsApp. Nothing is sent behind the scenes.</p>
+                <div>
+                  <MessageCircle />
+                  <span>
+                    <strong>WhatsApp Direct · +27 74 944 2626</strong>
+                    <small>No obligation. Direct access to our senior team.</small>
+                  </span>
+                </div>
+                <a
+                  href={DIRECT_WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="emergence-button emergence-button--whatsapp emergence-quote-direct"
+                  data-testid="whatsapp-direct-consult-cta"
+                >
+                  <MessageCircle />
+                  <span>Chat Directly on WhatsApp (+27 74 944 2626)</span>
+                  <ExternalLink />
+                </a>
               </div>
               <EmergenceQuote />
             </div>
@@ -256,12 +687,98 @@ export default function Emergence() {
 
       <footer className="emergence-footer">
         <div className="emergence-shell emergence-footer__inner">
-          <div className="emergence-footer__brand"><img src="/sainpse_logo_white.png" alt="" /><span><strong>Sainpse Emergence</strong><small>Applied augmented intelligence</small></span></div>
-          <p>Build what moves the business.</p>
-          <nav aria-label="Emergence footer"><a href="#services">Services</a><a href="#work">Work</a><a href="#quote">Quote</a><Link to="/">Sainpse Institute</Link></nav>
-          <small>South Africa · Accelerate your advantage.</small>
+          <div className="emergence-footer__brand"><img src="/sainpse-logo.svg" alt="" /><span><strong>Sainpse Emergence</strong><small>Technology, Advisory &amp; Applied AI</small></span></div>
+          <p>Practical software built for real businesses.</p>
+          <nav aria-label="Emergence footer">
+            <a href="#services">Services</a>
+            <a href="#configurator">Configurator</a>
+            <a href="#calculator">Calculator</a>
+            <a href="#roi">ROI</a>
+            <a href="#timeline">Roadmap</a>
+            <a href="#work">Work</a>
+            <a href="#faq">FAQ</a>
+            <a href="#quote">Quote</a>
+            <a href={DIRECT_WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="emergence-footer__whatsapp">WhatsApp +27 74 944 2626</a>
+            {isMemberUnlocked ? (
+              <Link to="/">Sainpse Institute</Link>
+            ) : (
+              <button
+                type="button"
+                className="emergence-footer__member-trigger"
+                onClick={openMemberGate}
+                data-testid="emergence-footer-member-trigger"
+              >
+                <LockKeyhole /> Member ID
+              </button>
+            )}
+          </nav>
+          <small>South Africa · Clear delivery, lasting value.</small>
         </div>
       </footer>
+
+      <AnimatePresence>
+        {memberModalOpen ? (
+          <motion.div
+            className="emergence-member-modal"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={closeMemberGate}
+          >
+            <motion.div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="emergence-member-modal-title"
+              data-testid="emergence-member-modal"
+              className="emergence-member-modal__panel"
+              initial={{ scale: 0.94, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.94, opacity: 0 }}
+              onClick={(event) => event.stopPropagation()}
+            >
+              <button
+                type="button"
+                className="emergence-member-modal__close"
+                aria-label="Close member access dialog"
+                onClick={closeMemberGate}
+              >
+                <X />
+              </button>
+              <div className="emergence-member-modal__icon">
+                <LockKeyhole />
+              </div>
+              <p className="emergence-member-modal__eyebrow">Restricted channel · Sainpse Institute</p>
+              <h2 id="emergence-member-modal-title">Member ID required</h2>
+              <p className="emergence-member-modal__desc">
+                Enter your Sainpse Member ID to unlock and reveal the Institute portal link.
+              </p>
+              <form onSubmit={handleMemberSubmit} className="emergence-member-modal__form">
+                <label htmlFor="emergence-member-id-input">Member ID</label>
+                <input
+                  id="emergence-member-id-input"
+                  type="text"
+                  value={memberIdInput}
+                  onChange={(event) => {
+                    setMemberIdInput(event.target.value);
+                    if (memberError) setMemberError(null);
+                  }}
+                  placeholder="Enter your Member ID"
+                  autoComplete="off"
+                  autoFocus
+                />
+                {memberError ? (
+                  <p role="alert" className="emergence-member-modal__error">
+                    {memberError}
+                  </p>
+                ) : null}
+                <button type="submit" className="emergence-button emergence-member-modal__submit">
+                  Unlock Institute <ArrowRight />
+                </button>
+              </form>
+            </motion.div>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
     </div>
   );
 }

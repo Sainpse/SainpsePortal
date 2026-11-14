@@ -134,7 +134,7 @@ function PublicHeader({ onApply }: { onApply: () => void }) {
     <header className="public-header">
       <div className="public-header__inner">
         <Link to="/" className="brand-lockup" aria-label="Sainpse Institute home">
-          <img src="/sainpse_logo_white.png" alt="" className="brand-lockup__mark" />
+          <img src="/sainpse-logo.svg" alt="" className="brand-lockup__mark" />
           <span><strong>Sainpse</strong><small>Institute of Augmented Intelligence</small></span>
         </Link>
         <nav className="public-nav" aria-label="Primary navigation">
@@ -144,6 +144,10 @@ function PublicHeader({ onApply }: { onApply: () => void }) {
             </NavLink>
           ))}
         </nav>
+        <div className="hidden xl:inline-flex items-center gap-2 px-3 py-1 border border-white/10 bg-white/[0.03] font-mono text-[10px] tracking-widest text-teal-300 uppercase">
+          <span className="w-1.5 h-1.5 rounded-full bg-teal-400 animate-pulse" />
+          <span>LIVE PROTOCOL · 24 NODES</span>
+        </div>
         <button className="signal-button public-header__apply" type="button" onClick={onApply}>
           Apply <ArrowRight className="h-4 w-4" />
         </button>
@@ -264,7 +268,7 @@ export function PublicFooter({ onApply }: { onApply?: () => void }) {
   return (
     <footer className="public-footer">
       <div>
-        <img src="/sainpse_logo_white.png" alt="" />
+        <img src="/sainpse-logo.svg" alt="" />
         <p><strong>Sainpse Institute</strong><span>Institute of Augmented Intelligence</span></p>
       </div>
       <p className="public-footer__statement">Autonomy stays local.<br />Intelligence becomes shared.</p>

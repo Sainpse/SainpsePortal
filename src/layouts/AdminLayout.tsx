@@ -23,7 +23,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                 className="flex items-center gap-2 text-xl font-bold text-snow hover:text-accent
                          transition-colors duration-300"
               >
-                <img src="/sainpse_logo_white.png" alt="Sainpse Logo" className="w-6 h-6 object-contain" />
+                <img src="/sainpse-logo.svg" alt="Sainpse Logo" className="w-6 h-6 object-contain" />
                 Sainpse
               </Link>
               <div className="h-6 w-px bg-white/20" />

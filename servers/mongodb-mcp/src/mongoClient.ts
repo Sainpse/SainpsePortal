@@ -1,5 +1,5 @@
 import { MongoClient, Collection, Document } from 'mongodb'
-import { getEnv } from './config'
+import { getEnv } from './config.js'
 
 let cachedClient: MongoClient | null = null
 

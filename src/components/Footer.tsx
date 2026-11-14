@@ -38,7 +38,7 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 mb-20">
           <div className="lg:col-span-2">
             <div className="flex items-center mb-8">
-              <img src="/sainpse_logo_white.png" alt="Sainpse Logo" className="h-10 w-10 mr-4 object-contain" />
+              <img src="/sainpse-logo.svg" alt="Sainpse Logo" className="h-10 w-10 mr-4 object-contain" />
               <div>
                 <h3 className="text-xl font-black text-snow uppercase tracking-tighter">Sainpse Institute</h3>
                 <p className="text-[10px] font-bold text-accent uppercase tracking-[0.2em]">Institute of Augmented Intelligence</p>

@@ -1,5 +1,5 @@
-import { McpServer } from '@modelcontextprotocol/sdk/dist/esm/server/mcp.js'
-import { StdioServerTransport } from '@modelcontextprotocol/sdk/dist/esm/server/stdio.js'
+import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'
+import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import {
   aggregateWatchlistEntries,
   countWatchlistEntries,
@@ -8,7 +8,7 @@ import {
   findWatchlistEntries,
   insertWatchlistEntry,
   updateWatchlistEntries,
-} from './services/watchlistService'
+} from './services/watchlistService.js'
 import {
   AggregateArgsSchema,
   CountArgsSchema,
@@ -16,16 +16,8 @@ import {
   FindArgsSchema,
   UpdateArgsSchema,
   WatchlistInsertSchema,
-} from './schemas/watchlist'
-import type {
-  AggregateArgs,
-  CountArgs,
-  DeleteArgs,
-  FindArgs,
-  UpdateArgs,
-  WatchlistInsertInput,
-} from './schemas/watchlist'
-import { closeMongoClient } from './mongoClient'
+} from './schemas/watchlist.js'
+import { closeMongoClient } from './mongoClient.js'
 
 const server = new McpServer({
   name: 'SainpseMongoWatchlist',
@@ -40,7 +32,7 @@ server.registerTool('watchlist.ensure', {
   return {
     content: [
       {
-        type: 'text',
+        type: 'text' as const,
         text: `Collection ${summary.collection} in database ${summary.database} is ready.`,
       },
     ],
@@ -52,12 +44,12 @@ server.registerTool('watchlist.insert', {
   title: 'Insert watchlist entry',
   description: 'Insert a new join-watchlist entry into MongoDB',
   inputSchema: WatchlistInsertSchema,
-}, async (args: WatchlistInsertInput) => {
-  const result = await insertWatchlistEntry(args)
+}, async (args) => {
+  const result = await insertWatchlistEntry(WatchlistInsertSchema.parse(args))
   return {
     content: [
       {
-        type: 'text',
+        type: 'text' as const,
         text: `Inserted entry ${result.insertedId}`,
       },
     ],
@@ -69,12 +61,12 @@ server.registerTool('watchlist.find', {
   title: 'Query watchlist entries',
   description: 'Run a filtered query against the watchlist collection',
   inputSchema: FindArgsSchema,
-}, async (args: FindArgs) => {
+}, async (args) => {
   const result = await findWatchlistEntries(args)
   return {
     content: [
       {
-        type: 'text',
+        type: 'text' as const,
         text: `Returned ${result.total} documents`,
       },
     ],
@@ -86,12 +78,12 @@ server.registerTool('watchlist.update', {
   title: 'Update watchlist entries',
   description: 'Update one or more documents with MongoDB update syntax',
   inputSchema: UpdateArgsSchema,
-}, async (args: UpdateArgs) => {
+}, async (args) => {
   const result = await updateWatchlistEntries(args)
   return {
     content: [
       {
-        type: 'text',
+        type: 'text' as const,
         text: `Matched ${result.matchedCount} / Modified ${result.modifiedCount}`,
       },
     ],
@@ -103,12 +95,12 @@ server.registerTool('watchlist.delete', {
   title: 'Delete watchlist entries',
   description: 'Delete one or many documents based on a filter',
   inputSchema: DeleteArgsSchema,
-}, async (args: DeleteArgs) => {
+}, async (args) => {
   const result = await deleteWatchlistEntries(args)
   return {
     content: [
       {
-        type: 'text',
+        type: 'text' as const,
         text: `Deleted ${result.deletedCount} documents`,
       },
     ],
@@ -120,12 +112,12 @@ server.registerTool('watchlist.aggregate', {
   title: 'Aggregate over watchlist',
   description: 'Run an aggregation pipeline against the watchlist documents',
   inputSchema: AggregateArgsSchema,
-}, async (args: AggregateArgs) => {
+}, async (args) => {
   const result = await aggregateWatchlistEntries(args)
   return {
     content: [
       {
-        type: 'text',
+        type: 'text' as const,
         text: `Aggregation returned ${result.total} documents`,
       },
     ],
@@ -137,12 +129,12 @@ server.registerTool('watchlist.count', {
   title: 'Count watchlist entries',
   description: 'Count documents that match a given filter',
   inputSchema: CountArgsSchema,
-}, async (args: CountArgs) => {
+}, async (args) => {
   const result = await countWatchlistEntries(args)
   return {
     content: [
       {
-        type: 'text',
+        type: 'text' as const,
         text: `Counted ${result.count} documents`,
       },
     ],
