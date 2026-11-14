@@ -9,9 +9,14 @@ import EmergenceFaqGuarantees from '../components/EmergenceFaqGuarantees';
 import EmergenceTimeline from '../components/EmergenceTimeline';
 import { EmergenceQuote } from '../components/EmergenceQuote';
 import Emergence from '../pages/Emergence';
+import Index from '../pages/Index';
 import {
   buildWhatsAppMessage, buildWhatsAppUrl, EMERGENCE_MEMBER_STORAGE_KEY, isValidWhatsAppNumber, type QuoteDraft,
 } from '../types/emergence';
+
+vi.mock('../components/CyberneticCore3D', () => ({
+  default: () => <div data-testid="cybernetic-core-mock" />,
+}));
 
 const completeDraft: QuoteDraft = {
   service: 'development',
@@ -466,5 +471,53 @@ describe('Emergence full route new sections & Pazogen showcase', () => {
     await user.click(overviewTab);
     expect(overviewTab).toHaveAttribute('aria-selected', 'true');
     expect(screen.getByText(/Clean engineering authority built to win industrial trust/i)).toBeInTheDocument();
+  });
+});
+
+describe('Institute landing page Member ID gate & commercial CTA', () => {
+  beforeEach(() => {
+    localStorage.removeItem(EMERGENCE_MEMBER_STORAGE_KEY);
+  });
+
+  it('displays a non-dismissible Member ID gate with a prominent commercial link to /emergence', () => {
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <Index />
+      </MemoryRouter>
+    );
+
+    const dialog = screen.getByTestId('institute-member-gate-modal');
+    expect(dialog).toBeInTheDocument();
+    expect(within(dialog).getByText(/OPEN FOR BUSINESS · SAINPSE EMERGENCE/i)).toBeInTheDocument();
+
+    const commercialCta = within(dialog).getByTestId('institute-gate-commercial-cta');
+    expect(commercialCta).toHaveAttribute('href', '/emergence');
+    expect(commercialCta).toHaveTextContent(/explore sainpse emergence/i);
+  });
+
+  it('rejects invalid Member IDs and unlocks the Institute landing page for valid credentials', async () => {
+    const user = userEvent.setup();
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <Index />
+      </MemoryRouter>
+    );
+
+    const dialog = screen.getByTestId('institute-member-gate-modal');
+    const input = within(dialog).getByTestId('institute-gate-member-input');
+
+    await user.type(input, 'WRONG-ID');
+    await user.click(within(dialog).getByTestId('institute-gate-submit'));
+    expect(within(dialog).getByRole('alert')).toHaveTextContent(/invalid member id/i);
+    expect(screen.getByTestId('institute-member-gate-modal')).toBeInTheDocument();
+
+    await user.clear(input);
+    await user.type(input, 'snp-fd-0001');
+    await user.click(within(dialog).getByTestId('institute-gate-submit'));
+
+    await waitFor(() => {
+      expect(screen.queryByTestId('institute-member-gate-modal')).not.toBeInTheDocument();
+    });
+    expect(localStorage.getItem(EMERGENCE_MEMBER_STORAGE_KEY)).toBe('SNP-FD-0001');
   });
 });

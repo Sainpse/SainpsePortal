@@ -1960,3 +1960,246 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   color: #92400e;
 }
 
+/* ==========================================================================
+   Institute Root Landing Gate & Commercial Spotlight Modal
+   ========================================================================== */
+.institute-gate-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 260;
+  display: grid;
+  place-items: center;
+  padding: clamp(1rem, 3vw, 2rem);
+  overflow-y: auto;
+  background:
+    radial-gradient(circle at 22% 18%, rgba(19, 217, 209, 0.16), transparent 45%),
+    radial-gradient(circle at 82% 80%, rgba(251, 191, 36, 0.14), transparent 45%),
+    rgba(2, 5, 5, 0.88);
+  backdrop-filter: blur(22px);
+}
+
+.institute-gate-modal__panel {
+  position: relative;
+  width: min(100%, 40rem);
+  margin: auto;
+  padding: clamp(1.35rem, 3vw, 2.25rem);
+  border: 1px solid rgba(19, 217, 209, 0.34);
+  border-radius: 22px;
+  background: linear-gradient(160deg, rgba(10, 18, 17, 0.98), rgba(4, 8, 8, 0.99));
+  color: #f7f8f7;
+  box-shadow:
+    0 36px 100px rgba(0, 0, 0, 0.78),
+    0 0 80px rgba(19, 217, 209, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.institute-gate-commercial-card {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(1.25rem, 2.6vw, 1.75rem);
+  border: 1px solid rgba(253, 230, 138, 0.42);
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 90% 10%, rgba(251, 191, 36, 0.2), transparent 52%),
+    radial-gradient(circle at 8% 95%, rgba(19, 217, 209, 0.22), transparent 55%),
+    linear-gradient(145deg, rgba(16, 36, 34, 0.92), rgba(14, 19, 20, 0.96));
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.45),
+    0 0 42px rgba(251, 191, 36, 0.12);
+}
+
+.institute-gate-commercial-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid rgba(253, 230, 138, 0.4);
+  border-radius: 999px;
+  background: rgba(251, 191, 36, 0.12);
+  color: #fde68a;
+  font-size: 0.62rem;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.institute-gate-commercial-badge svg {
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.institute-gate-pulse {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 999px;
+  background: #34d399;
+  box-shadow: 0 0 10px #34d399;
+  animation: instituteGatePulse 1.8s ease-in-out infinite;
+}
+
+@keyframes instituteGatePulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+}
+
+.institute-gate-commercial-title {
+  margin-top: 0.95rem;
+  font-size: clamp(1.3rem, 2.5vw, 1.65rem);
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+
+.institute-gate-commercial-desc {
+  margin-top: 0.6rem;
+  color: rgba(236, 248, 246, 0.82);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+
+.institute-gate-commercial-pills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.institute-gate-commercial-pills li {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.48rem 0.65rem;
+  border: 1px solid rgba(107, 231, 212, 0.22);
+  border-radius: 10px;
+  background: rgba(5, 13, 13, 0.55);
+  color: #dffaf6;
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.institute-gate-commercial-pills li svg {
+  flex-shrink: 0;
+  width: 0.95rem;
+  height: 0.95rem;
+  color: #5eead4;
+}
+
+.institute-gate-commercial-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  width: 100%;
+  margin-top: 1.15rem;
+  padding: 0.95rem 1.35rem;
+  border-radius: 12px;
+  background: linear-gradient(105deg, #2dd4bf 0%, #6be7d4 45%, #fde68a 100%);
+  color: #031110;
+  font-size: 0.92rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow:
+    0 12px 32px rgba(45, 212, 191, 0.34),
+    0 0 28px rgba(253, 230, 138, 0.24);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+.institute-gate-commercial-cta:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow:
+    0 16px 40px rgba(45, 212, 191, 0.48),
+    0 0 36px rgba(253, 230, 138, 0.34);
+}
+
+.institute-gate-commercial-cta svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  transition: transform 0.2s ease;
+}
+
+.institute-gate-commercial-cta:hover svg {
+  transform: translateX(3px);
+}
+
+.institute-gate-commercial-note {
+  display: block;
+  margin-top: 0.6rem;
+  text-align: center;
+  color: rgba(253, 230, 138, 0.88);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.institute-gate-divider {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 1.35rem 0 1.2rem;
+}
+
+.institute-gate-divider::before {
+  content: "";
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.institute-gate-divider span {
+  position: relative;
+  padding: 0 0.85rem;
+  background: #070e0d;
+  color: rgba(255, 255, 255, 0.48);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.institute-gate-member-header {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.institute-gate-member-header .emergence-member-modal__eyebrow {
+  margin-top: 0;
+}
+
+.institute-gate-member-header h2 {
+  margin-top: 0.25rem;
+  font-size: 1.45rem;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.institute-gate-member-box .emergence-member-modal__desc {
+  margin-top: 0.65rem;
+  font-size: 0.82rem;
+}
+
+.institute-gate-member-box .emergence-member-modal__form {
+  margin-top: 1rem;
+}
+
+@media (max-width: 600px) {
+  .institute-gate-commercial-pills {
+    grid-template-columns: 1fr;
+  }
+}
+
