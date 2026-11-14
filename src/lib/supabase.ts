@@ -1,12 +1,8 @@
 import { createClient } from '@supabase/supabase-js'
 import { JoinApplication } from '../types/join'
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL
-const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY
-
-if (!supabaseUrl || !supabaseKey) {
-  throw new Error('Missing Supabase environment variables')
-}
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL || 'http://127.0.0.1:54321'
+const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY || 'local-dev-placeholder'
 
 export const supabase = createClient(supabaseUrl, supabaseKey)
 
