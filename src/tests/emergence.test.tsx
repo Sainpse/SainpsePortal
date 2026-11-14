@@ -9,13 +9,24 @@ import EmergenceFaqGuarantees from '../components/EmergenceFaqGuarantees';
 import EmergenceTimeline from '../components/EmergenceTimeline';
 import { EmergenceQuote } from '../components/EmergenceQuote';
 import Emergence from '../pages/Emergence';
+import Education from '../pages/Education';
 import Index from '../pages/Index';
+import Tools from '../pages/Tools';
 import {
   buildWhatsAppMessage, buildWhatsAppUrl, EMERGENCE_MEMBER_STORAGE_KEY, isValidWhatsAppNumber, type QuoteDraft,
 } from '../types/emergence';
 
 vi.mock('../components/CyberneticCore3D', () => ({
   default: () => <div data-testid="cybernetic-core-mock" />,
+}));
+
+vi.mock('../hooks/useTools', () => ({
+  useTools: () => ({
+    tools: [],
+    categories: [],
+    isLoading: false,
+    updateRating: { mutate: vi.fn() },
+  }),
 }));
 
 const completeDraft: QuoteDraft = {
@@ -519,5 +530,42 @@ describe('Institute landing page Member ID gate & commercial CTA', () => {
       expect(screen.queryByTestId('institute-member-gate-modal')).not.toBeInTheDocument();
     });
     expect(localStorage.getItem(EMERGENCE_MEMBER_STORAGE_KEY)).toBe('SNP-FD-0001');
+  });
+
+  it('gates Exchange (/tools) and Field Lab (/education) until a valid Member ID is stored', () => {
+    const toolsView = render(
+      <MemoryRouter initialEntries={['/tools']}>
+        <Tools />
+      </MemoryRouter>
+    );
+    expect(screen.getByTestId('institute-member-gate-modal')).toBeInTheDocument();
+    expect(screen.getByTestId('institute-gate-commercial-cta')).toHaveAttribute('href', '/emergence');
+    toolsView.unmount();
+
+    const educationView = render(
+      <MemoryRouter initialEntries={['/education']}>
+        <Education />
+      </MemoryRouter>
+    );
+    expect(screen.getByTestId('institute-member-gate-modal')).toBeInTheDocument();
+    expect(screen.getByTestId('institute-gate-commercial-cta')).toHaveAttribute('href', '/emergence');
+    educationView.unmount();
+
+    localStorage.setItem(EMERGENCE_MEMBER_STORAGE_KEY, 'SNP-FD-0001');
+
+    const unlockedToolsView = render(
+      <MemoryRouter initialEntries={['/tools']}>
+        <Tools />
+      </MemoryRouter>
+    );
+    expect(screen.queryByTestId('institute-member-gate-modal')).not.toBeInTheDocument();
+    unlockedToolsView.unmount();
+
+    render(
+      <MemoryRouter initialEntries={['/education']}>
+        <Education />
+      </MemoryRouter>
+    );
+    expect(screen.queryByTestId('institute-member-gate-modal')).not.toBeInTheDocument();
   });
 });

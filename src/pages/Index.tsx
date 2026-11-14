@@ -3,10 +3,10 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import {
   ArrowDown, ArrowRight, BadgeCheck, BrainCircuit, CircleDollarSign, Crown,
-  FlaskConical, Gavel, Handshake, LockKeyhole, Network, Orbit, Scale, ShieldCheck, Sparkles,
+  FlaskConical, Gavel, Handshake, Network, Orbit, Scale, ShieldCheck, Sparkles,
   Swords, Target, Users, Zap,
 } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import JoinModal from '../components/JoinModal';
 import CyberneticCore3D from '../components/CyberneticCore3D';
@@ -16,11 +16,6 @@ import {
   DepthLayer, NetworkField, PublicFooter, PublicShell, RevealText, Scene,
 } from '../components/PublicExperience';
 import { contentMeta } from '../types/content';
-import {
-  EMERGENCE_MEMBER_STORAGE_KEY,
-  isValidInstituteMemberId,
-  normalizeInstituteMemberId,
-} from '../types/emergence';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -293,166 +288,14 @@ function HomeExperience({ onApply }: { onApply: () => void }) {
   );
 }
 
-const commercialCapabilities = [
-  'Custom Web & Mobile Apps',
-  'AI & Workflow Automation',
-  '100% IP & Code Ownership',
-  'Instant Cost & ROI Estimator',
-];
-
 export default function Index() {
   const [showJoinModal, setShowJoinModal] = useState(false);
-  const [isMemberUnlocked, setIsMemberUnlocked] = useState<boolean>(() => {
-    if (typeof window === 'undefined') return false;
-    try {
-      const savedMemberId = localStorage.getItem(EMERGENCE_MEMBER_STORAGE_KEY);
-      return savedMemberId ? isValidInstituteMemberId(savedMemberId) : false;
-    } catch {
-      return false;
-    }
-  });
-  const [memberIdInput, setMemberIdInput] = useState('');
-  const [memberError, setMemberError] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (isMemberUnlocked) return;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.body.style.overflow = previousOverflow;
-    };
-  }, [isMemberUnlocked]);
-
-  const handleMemberSubmit = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    const normalizedId = normalizeInstituteMemberId(memberIdInput);
-    if (!isValidInstituteMemberId(normalizedId)) {
-      setMemberError('Invalid Member ID. Please check your credentials and try again.');
-      return;
-    }
-
-    try {
-      localStorage.setItem(EMERGENCE_MEMBER_STORAGE_KEY, normalizedId);
-    } catch {
-      // Ignore storage quota / security errors
-    }
-
-    setIsMemberUnlocked(true);
-    setMemberError(null);
-    setMemberIdInput('');
-  };
-
   const openApplication = () => setShowJoinModal(true);
 
   return (
     <PublicShell onApply={openApplication}>
-      <div aria-hidden={!isMemberUnlocked}>
-        <HomeExperience onApply={openApplication} />
-      </div>
+      <HomeExperience onApply={openApplication} />
       <JoinModal isOpen={showJoinModal} onClose={() => setShowJoinModal(false)} />
-      <AnimatePresence>
-        {!isMemberUnlocked ? (
-          <motion.div
-            className="institute-gate-modal"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-          >
-            <motion.div
-              role="dialog"
-              aria-modal="true"
-              aria-labelledby="institute-gate-title"
-              data-testid="institute-member-gate-modal"
-              className="institute-gate-modal__panel"
-              initial={{ scale: 0.94, y: 18, opacity: 0 }}
-              animate={{ scale: 1, y: 0, opacity: 1 }}
-              exit={{ scale: 0.95, y: 12, opacity: 0 }}
-              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            >
-              <section className="institute-gate-commercial-card" aria-label="Sainpse Emergence Commercial Studio">
-                <div className="institute-gate-commercial-badge">
-                  <span className="institute-gate-pulse" aria-hidden="true" />
-                  <Sparkles aria-hidden="true" />
-                  <span>OPEN FOR BUSINESS · SAINPSE EMERGENCE</span>
-                </div>
-                <h3 className="institute-gate-commercial-title">
-                  Build Custom Software, AI &amp; Smart Automation With Our Commercial Team
-                </h3>
-                <p className="institute-gate-commercial-desc">
-                  Looking to launch a web or mobile app, automate operations, modernize legacy systems, or unlock data science ROI? Enter our commercial studio directly.
-                </p>
-                <ul className="institute-gate-commercial-pills" aria-label="Commercial capabilities">
-                  {commercialCapabilities.map((item) => (
-                    <li key={item}>
-                      <BadgeCheck aria-hidden="true" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-                <Link
-                  to="/emergence"
-                  className="institute-gate-commercial-cta"
-                  data-testid="institute-gate-commercial-cta"
-                >
-                  <span>Explore Sainpse Emergence</span>
-                  <ArrowRight aria-hidden="true" />
-                </Link>
-                <span className="institute-gate-commercial-note">
-                  No Member ID required — explore solutions &amp; estimate your project instantly
-                </span>
-              </section>
-
-              <div className="institute-gate-divider" aria-hidden="true">
-                <span>OR ENTER INSTITUTE CREDENTIALS</span>
-              </div>
-
-              <section className="institute-gate-member-box">
-                <div className="institute-gate-member-header">
-                  <div className="emergence-member-modal__icon">
-                    <LockKeyhole aria-hidden="true" />
-                  </div>
-                  <div>
-                    <p className="emergence-member-modal__eyebrow">Restricted Channel · Sainpse Institute</p>
-                    <h2 id="institute-gate-title">Member ID required</h2>
-                  </div>
-                </div>
-                <p className="emergence-member-modal__desc">
-                  The Sainpse Institute is a private network reserved for verified member organizations. Enter your Member ID to unlock the Institute portal.
-                </p>
-                <form onSubmit={handleMemberSubmit} className="emergence-member-modal__form">
-                  <label htmlFor="institute-gate-member-input">Member ID</label>
-                  <input
-                    id="institute-gate-member-input"
-                    data-testid="institute-gate-member-input"
-                    type="text"
-                    value={memberIdInput}
-                    onChange={(event) => {
-                      setMemberIdInput(event.target.value);
-                      if (memberError) setMemberError(null);
-                    }}
-                    placeholder="Enter your Member ID"
-                    autoComplete="off"
-                    autoFocus
-                  />
-                  {memberError ? (
-                    <p role="alert" className="emergence-member-modal__error">
-                      {memberError}
-                    </p>
-                  ) : null}
-                  <button
-                    type="submit"
-                    className="signal-button emergence-member-modal__submit"
-                    data-testid="institute-gate-submit"
-                  >
-                    <span>Unlock Institute</span>
-                    <ArrowRight aria-hidden="true" />
-                  </button>
-                </form>
-              </section>
-            </motion.div>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
     </PublicShell>
   );
 }
