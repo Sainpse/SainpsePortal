@@ -1,15 +1,10 @@
 import { useState } from 'react';
-import { createClient } from '@supabase/supabase-js';
+import { supabase } from '@/lib/supabase';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { Label } from './ui/label';
 import { Eye, EyeOff } from 'lucide-react';
 import { useToast } from './ui/use-toast';
-
-const supabase = createClient(
-  import.meta.env.VITE_SUPABASE_URL || 'http://127.0.0.1:54321',
-  import.meta.env.VITE_SUPABASE_ANON_KEY || 'local-dev-placeholder'
-);
 
 export const Auth = () => {
   const [email, setEmail] = useState('');

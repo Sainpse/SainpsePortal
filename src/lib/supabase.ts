@@ -1,8 +1,25 @@
 import { createClient } from '@supabase/supabase-js'
 import { JoinApplication } from '../types/join'
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL || 'http://127.0.0.1:54321'
-const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY || 'local-dev-placeholder'
+const DEFAULT_SUPABASE_URL = 'http://127.0.0.1:54321'
+const DEFAULT_SUPABASE_ANON_KEY = 'local-dev-placeholder'
+
+function resolveSupabaseUrl(raw?: string): string {
+  const candidate = raw?.trim()
+  if (!candidate) return DEFAULT_SUPABASE_URL
+  try {
+    const parsed = new URL(candidate)
+    if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+      return candidate
+    }
+  } catch {
+    // Fallback when env var is a placeholder or missing protocol
+  }
+  return DEFAULT_SUPABASE_URL
+}
+
+const supabaseUrl = resolveSupabaseUrl(import.meta.env.VITE_SUPABASE_URL)
+const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY?.trim() || DEFAULT_SUPABASE_ANON_KEY
 
 export const supabase = createClient(supabaseUrl, supabaseKey)
 
