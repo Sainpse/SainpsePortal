@@ -52,9 +52,9 @@ const commercialCapabilities: CapabilityItem[] = [
 ];
 
 const institutePerks = [
-  { label: 'Associate · R0/yr', note: 'Approval-gated SMME entry, Exchange & Field Lab', icon: PanelsTopLeft },
-  { label: 'Partner · R4,800/yr', note: 'Co-project leadership, beta tools & micro-grants', icon: FlaskConical },
-  { label: 'Steward · R0 upfront', note: 'Investors · Custom term-sheet & equity/IP negotiation', icon: Network },
+  { label: 'Exchange', note: 'Tools & member discounts', icon: PanelsTopLeft },
+  { label: 'Field Lab', note: 'Live AI research sprints', icon: FlaskConical },
+  { label: 'Co-Projects', note: 'Shared IP & upside', icon: Network },
 ];
 
 type InstituteTab = 'login' | 'join';
@@ -436,22 +436,13 @@ export function InstituteGateModal({
                     <ArrowRight aria-hidden="true" />
                   </button>
 
-                  <div className="flex items-center justify-between gap-3 w-full">
-                    <button
-                      type="button"
-                      className="institute-gate-switch-hint"
-                      onClick={() => setActiveTab('login')}
-                    >
-                      Have a Member ID? <span>Sign in</span>
-                    </button>
-                    <Link
-                      to="/join"
-                      className="institute-gate-switch-hint"
-                      data-testid="institute-gate-full-join-link"
-                    >
-                      <span>Open /join page</span>
-                    </Link>
-                  </div>
+                  <button
+                    type="button"
+                    className="institute-gate-switch-hint"
+                    onClick={() => setActiveTab('login')}
+                  >
+                    Have a Member ID? <span>Sign in</span>
+                  </button>
                 </motion.div>
               )}
             </AnimatePresence>
