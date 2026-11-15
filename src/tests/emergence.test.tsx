@@ -644,7 +644,7 @@ describe('Institute landing page Member ID gate & commercial CTA', () => {
     await user.click(joinCta);
 
     expect(
-      await screen.findByRole('dialog', { name: /apply to the sainpse network/i })
+      await screen.findByRole('dialog', { name: /we do not accept applications at the moment/i })
     ).toBeInTheDocument();
   });
 });

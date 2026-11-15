@@ -54,14 +54,15 @@ describe('Living Intelligence public experience', () => {
     expect(screen.getByRole('heading', { name: /reputation ledger prototype/i })).toBeInTheDocument();
   });
 
-  it('keeps the application on step one until required signal is provided', async () => {
+  it('shows the applications paused notice and closes cleanly', async () => {
     const user = userEvent.setup();
     const onClose = vi.fn();
     render(<JoinModal isOpen onClose={onClose} />);
 
-    expect(screen.getByRole('dialog', { name: /apply to the sainpse network/i })).toBeInTheDocument();
-    await user.click(screen.getByRole('button', { name: /continue/i }));
-    expect(screen.getByText(/complete the highlighted fields/i)).toBeInTheDocument();
+    expect(
+      screen.getByRole('dialog', { name: /we do not accept applications at the moment/i })
+    ).toBeInTheDocument();
+    expect(screen.getByTestId('applications-paused-notice')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /close application/i }));
     expect(onClose).toHaveBeenCalledOnce();
   });

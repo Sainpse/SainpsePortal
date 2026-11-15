@@ -9,8 +9,8 @@ const MetadataSchema = z.record(z.string(), z.unknown()).default({})
 const WatchlistInsertSchema = z.object({
   full_name: z.string().min(1, 'Full name is required'),
   email: z.string().email(),
-  phone: z.string().min(3).max(50).optional(),
-  website: z.string().url().optional(),
+  phone: z.string().max(50).optional().or(z.literal('')),
+  website: z.string().max(500).optional().or(z.literal('')),
   job_title: z.string().optional(),
   company: z.string().optional(),
   experience: z.string().optional(),
@@ -25,6 +25,10 @@ const WatchlistInsertSchema = z.object({
 })
 
 const SERVICE_LABELS = {
+  'associate-member': 'Associate Membership (R0 / yr · Approval-gated)',
+  'partner-member': 'Partner Membership (R4,800 / yr)',
+  'steward-member': 'Steward Membership (R0 upfront · Negotiated Terms)',
+  'founding-council': 'Founding Council Track',
   modernization: 'Modernization partners',
   automation: 'Automation pilots',
   'ai-development': 'AI development drops',
@@ -58,6 +62,36 @@ function buildSubmissionSummary(payload, insertedId) {
   const serviceInterest = payload.service_interest ?? 'general'
   const serviceLabel = SERVICE_LABELS[serviceInterest] ?? SERVICE_LABELS.general
   const submissionId = insertedId.slice(-6).toUpperCase()
+
+  if (serviceInterest === 'associate-member') {
+    return {
+      headline: 'Associate dossier queued for review',
+      nextSteps:
+        'R0/yr (subject to approval). We verify SMME presence and Proof Vault items twice weekly — expect your Member ID decision within 3–5 business days.',
+      serviceLabel,
+      submissionId,
+    }
+  }
+
+  if (serviceInterest === 'partner-member') {
+    return {
+      headline: 'Partner dossier & Proof Vault received',
+      nextSteps:
+        'R4,800/yr is invoiced only after approval. Our curation team will verify your Proof Vault evidence and follow up within 3–5 business days.',
+      serviceLabel,
+      submissionId,
+    }
+  }
+
+  if (serviceInterest === 'steward-member') {
+    return {
+      headline: 'Steward negotiation brief logged',
+      nextSteps:
+        'R0 upfront. Our founding team will review your investor mandate and proposed terms and respond with a draft term sheet or call invite within 48 hours.',
+      serviceLabel,
+      submissionId,
+    }
+  }
 
   return {
     headline: `You're queued for ${serviceLabel}`,

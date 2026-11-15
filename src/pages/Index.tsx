@@ -12,6 +12,7 @@ import JoinModal from '../components/JoinModal';
 import CyberneticCore3D from '../components/CyberneticCore3D';
 import EngineFlowSimulator from '../components/EngineFlowSimulator';
 import CrucibleDiagnostic from '../components/CrucibleDiagnostic';
+import { MEMBERSHIP_TIERS } from '../data/membershipTiers';
 import {
   DepthLayer, NetworkField, PublicFooter, PublicShell, RevealText, Scene,
 } from '../components/PublicExperience';
@@ -44,26 +45,17 @@ const valueFlows = [
   { from: 'Partnerships', to: 'Capital engines', icon: CircleDollarSign },
 ];
 
-const tiers = [
-  {
-    id: 'associate', number: '01', label: 'Associate', icon: Users,
-    signal: 'Enter the network', intent: 'Contribute a real operating service and immediately participate in reciprocal value.',
-    benefits: ['Member service discounts', 'General-release tools', 'Education access'],
-    contribution: 'Offer a core service at discount and join one co-project each year.',
-  },
-  {
-    id: 'partner', number: '02', label: 'Partner', icon: Handshake,
-    signal: 'Build the network', intent: 'Lead working groups, mentor operators, and earn a formal strategic voice.',
-    benefits: ['Priority beta tools', 'Research previews', 'Micro-grant eligibility'],
-    contribution: 'Lead a co-project and contribute insight to the research lab.',
-  },
-  {
-    id: 'steward', number: '03', label: 'Steward', icon: Crown,
-    signal: 'Shape the architecture', intent: 'Commit strategic resources and co-own long-term infrastructure and upside.',
-    benefits: ['IP and revenue share', 'Equity-pool eligibility', 'Leadership advisory access'],
-    contribution: 'Contribute technology, data, capital, or strategic leverage.',
-  },
-];
+const tierIcons = {
+  associate: Users,
+  partner: Handshake,
+  steward: Crown,
+} as const;
+
+const tiers = MEMBERSHIP_TIERS.map((tier) => ({
+  ...tier,
+  id: tier.shortId,
+  icon: tierIcons[tier.shortId],
+}));
 
 const crucibleActs = [
   { title: 'Blackbook Nomination', label: 'Evidence', body: 'Referral chains surface candidates. Projects, testimony, and operating proof establish the first signal.', metric: 'Proof over posture' },
@@ -206,8 +198,8 @@ function HomeExperience({ onApply }: { onApply: () => void }) {
                 <motion.div id="tier-panel" role="tabpanel" className="tier-panel" key={selectedTier.id}
                   initial={{ opacity: 0, x: 48, clipPath: 'inset(0 0 0 25%)' }} animate={{ opacity: 1, x: 0, clipPath: 'inset(0 0 0 0%)' }} exit={{ opacity: 0, x: -32 }}>
                   <div className="tier-artifact"><span>{selectedTier.number}</span><selectedTier.icon /><i /></div>
-                  <div className="tier-copy"><p>{selectedTier.signal}</p><h3>{selectedTier.label} member</h3><strong>{selectedTier.intent}</strong>
-                    <div><span><b>Required signal</b>{selectedTier.contribution}</span><span><b>Unlocked value</b>{selectedTier.benefits.join(' / ')}</span></div>
+                  <div className="tier-copy"><p>{selectedTier.signal} · {selectedTier.priceHeadline}</p><h3>{selectedTier.label} member</h3><strong>{selectedTier.intent}</strong>
+                    <div><span><b>Annual fee &amp; gate</b>{selectedTier.priceHeadline} ({selectedTier.priceSubline})</span><span><b>Required signal</b>{selectedTier.contribution}</span><span><b>Unlocked value</b>{selectedTier.benefits.join(' / ')}</span></div>
                   </div>
                 </motion.div>
               </AnimatePresence>

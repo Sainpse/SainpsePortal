@@ -244,6 +244,242 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .application-backdrop{position:fixed;inset:0;z-index:280;display:grid;place-items:center;padding:1rem;background:rgba(0,0,0,.82);backdrop-filter:blur(18px)}.application-backdrop::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(56,173,169,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(56,173,169,.04) 1px,transparent 1px);background-size:52px 52px;mask-image:radial-gradient(circle at center,black,transparent 78%)}.application-modal{position:relative;width:min(100%,52rem);max-height:min(90vh,58rem);overflow-y:auto;padding:clamp(1.5rem,4vw,3.5rem);border:1px solid rgba(56,173,169,.3);background:linear-gradient(145deg,#0c1110,#070808 68%);box-shadow:0 40px 120px rgba(0,0,0,.7),0 0 80px rgba(56,173,169,.08)}.application-modal::before{content:'';position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--signal),var(--amber),var(--rose))}.application-modal__close{position:absolute;right:1rem;top:1rem;z-index:2;display:grid;place-items:center;width:2.5rem;height:2.5rem;border:1px solid var(--hairline);color:var(--muted)}.application-modal__close:hover{border-color:var(--signal);color:white}.application-modal__close svg{width:1.1rem}.application-modal__eyebrow{display:flex;align-items:center;gap:.6rem;margin-bottom:1rem;color:var(--signal);font-size:.58rem;font-weight:900;text-transform:uppercase;letter-spacing:.18em}.application-modal__heading h2{max-width:34rem;font-size:clamp(2.3rem,5vw,4.2rem);font-weight:900;line-height:.9;letter-spacing:-.06em}.application-modal__heading>p{max-width:40rem;margin-top:1rem;color:var(--muted);font-size:.82rem;line-height:1.7}.application-progress{display:flex;gap:.4rem;margin:1.6rem 0 2.5rem}.application-progress>div{height:2px;flex:1;background:rgba(255,255,255,.1)}.application-progress>div.bg-accent{background:var(--signal);box-shadow:0 0 10px rgba(56,173,169,.35)}.application-modal h3{font-size:1.5rem;font-weight:800;letter-spacing:-.03em}.application-modal label{font-size:.65rem;font-weight:800;text-transform:uppercase;letter-spacing:.07em}.application-modal input,.application-modal select,.application-modal textarea{border-radius:0;background:rgba(255,255,255,.035)}.application-modal form>div:last-child button{border-radius:0;min-height:2.8rem;font-size:.66rem;text-transform:uppercase;letter-spacing:.07em}.application-modal form>div:last-child button.bg-accent{background:var(--signal)}
 @media(max-width:600px){.application-backdrop{padding:0}.application-modal{width:100%;height:100%;max-height:none;padding:4rem 1rem 2rem;border-inline:0}.application-modal__heading h2{font-size:2.6rem}}
 
+.application-modal--wide {
+  width: min(100%, 74rem);
+  max-height: min(92vh, 66rem);
+  padding: clamp(1.5rem, 3vw, 2.75rem);
+}
+
+.application-modal--paused {
+  width: min(100%, 40rem);
+  padding: clamp(1.5rem, 3.5vw, 2.5rem);
+}
+
+.join-flow .application-modal__heading h2 {
+  max-width: none;
+  font-size: clamp(1.9rem, 3.6vw, 3rem);
+  line-height: 1;
+}
+
+.join-stepper {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.55rem;
+  margin: 1.5rem 0 1.75rem;
+}
+
+.join-stepper__item {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.025);
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  text-align: left;
+}
+
+.join-stepper__item.is-active {
+  border-color: rgba(19, 217, 209, 0.75);
+  background: rgba(19, 217, 209, 0.1);
+  color: #ffffff;
+}
+
+.join-stepper__item.is-done {
+  border-color: rgba(19, 217, 209, 0.35);
+  background: rgba(19, 217, 209, 0.05);
+  color: #13d9d1;
+  cursor: pointer;
+}
+
+.join-stepper__num {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid currentColor;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.68rem;
+  flex-shrink: 0;
+}
+
+.join-layout-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 19.5rem;
+  gap: 1.75rem;
+  align-items: start;
+}
+
+.join-tier-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.2rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.01));
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.join-tier-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(19, 217, 209, 0.45);
+  background: linear-gradient(160deg, rgba(19, 217, 209, 0.08), rgba(255, 255, 255, 0.02));
+}
+
+.join-tier-card.is-selected {
+  border-color: #13d9d1;
+  background: linear-gradient(160deg, rgba(19, 217, 209, 0.14), rgba(10, 18, 17, 0.9));
+  box-shadow: 0 0 28px rgba(19, 217, 209, 0.14);
+}
+
+.join-subcard {
+  padding: 1.15rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.join-select-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.025);
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.18s ease;
+  cursor: pointer;
+}
+
+.join-select-card:hover {
+  border-color: rgba(19, 217, 209, 0.45);
+  background: rgba(19, 217, 209, 0.05);
+}
+
+.join-select-card.is-active {
+  border-color: #13d9d1;
+  background: rgba(19, 217, 209, 0.12);
+  box-shadow: 0 0 18px rgba(19, 217, 209, 0.1);
+}
+
+.join-chip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.03);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.72rem;
+  font-weight: 600;
+  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+}
+
+.join-chip-btn:hover {
+  border-color: rgba(19, 217, 209, 0.5);
+  color: #ffffff;
+}
+
+.join-chip-btn.is-active {
+  border-color: #13d9d1;
+  background: rgba(19, 217, 209, 0.16);
+  color: #13d9d1;
+}
+
+.join-toggle-card {
+  padding: 0.85rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.025);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.join-toggle-card.is-active {
+  border-color: #13d9d1;
+  background: rgba(19, 217, 209, 0.1);
+}
+
+.join-input {
+  width: 100%;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  padding: 0.75rem 0.9rem;
+  color: #ffffff;
+  font-size: 0.875rem;
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.join-input::placeholder {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.join-input:focus {
+  border-color: #13d9d1;
+  box-shadow: 0 0 0 2px rgba(19, 217, 209, 0.2);
+}
+
+.join-dossier-rail {
+  position: sticky;
+  top: 1.5rem;
+  padding: 1.25rem;
+  border: 1px solid rgba(19, 217, 209, 0.26);
+  background: linear-gradient(170deg, rgba(19, 217, 209, 0.07), rgba(10, 14, 13, 0.92));
+}
+
+.join-success-state {
+  text-align: center;
+  padding: 2.5rem 1rem;
+}
+
+.join-success-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 9999px;
+  background: rgba(19, 217, 209, 0.16);
+  border: 1px solid rgba(19, 217, 209, 0.45);
+  margin-bottom: 1rem;
+}
+
+.join-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.65rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: #13d9d1;
+}
+
+.join-success-card {
+  max-width: 30rem;
+  margin: 1.75rem auto 0;
+  padding: 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.03);
+  text-align: left;
+}
+
+@media (max-width: 960px) {
+  .join-layout-grid {
+    grid-template-columns: 1fr;
+  }
+  .join-dossier-rail {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .join-stepper {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 ::selection {
   background: rgba(56, 173, 169, 0.35);
   color: white;

@@ -260,9 +260,24 @@ export default function ApplicationsAdmin() {
                     >
                       <div className="flex items-center gap-2 mb-2">
                         <Target className="w-4 h-4 text-accent" />
-                        <label className="text-sm text-accent font-medium">Goals</label>
+                        <label className="text-sm text-accent font-medium">Goals / Negotiation Brief</label>
                       </div>
                       <p className="whitespace-pre-wrap text-snow/90 leading-relaxed">{app.goals}</p>
+                    </motion.div>
+                  )}
+
+                  {app.metadata && Object.keys(app.metadata).length > 0 && (
+                    <motion.div
+                      className="md:col-span-2 bg-white/[0.02] rounded-xl p-4 border border-accent/20"
+                      whileHover={{ scale: 1.01 }}
+                    >
+                      <div className="flex items-center gap-2 mb-2">
+                        <Briefcase className="w-4 h-4 text-accent" />
+                        <label className="text-sm text-accent font-medium">Structured Dossier Metadata (Presence, Proof Vault &amp; Terms)</label>
+                      </div>
+                      <pre className="whitespace-pre-wrap text-xs text-snow/80 font-mono overflow-x-auto">
+                        {JSON.stringify(app.metadata, null, 2)}
+                      </pre>
                     </motion.div>
                   )}
                 </motion.div>
