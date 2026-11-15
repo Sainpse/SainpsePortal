@@ -420,7 +420,7 @@ describe('Sainpse Emergence: Comprehensive Multi-Tier E2E Test Suite', () => {
 
       it('T1.F4.2: recomputes live ZAR budget range dynamically on timeline and team size adjustments', () => {
         render(<EmergenceCalculator initialWeeks={4} initialSpecialists={2} initialComplexity={1.0} initialAddons={[]} />);
-        expect(screen.getByText(/304[\s\u00a0,.]*000/i)).toBeInTheDocument();
+        expect(screen.getAllByText(/15[\s\u00a0,.]*200/i).length).toBeGreaterThan(0);
 
         // Switch to 16 Weeks
         const btn16 = screen.getByRole('button', { name: /^16 weeks/i });
@@ -433,8 +433,8 @@ describe('Sainpse Emergence: Comprehensive Multi-Tier E2E Test Suite', () => {
         const frontierBtn = screen.getByText('Custom AI & High-Security Systems').closest('button')!;
         fireEvent.click(frontierBtn);
 
-        // Core cost with 1.75: 4 * 8 * 38000 * 1.75 = 2,128,000
-        expect(screen.getByText(/2[\s\u00a0,.]*128[\s\u00a0,.]*000/i)).toBeInTheDocument();
+        // Core cost with AADD (-90%) & 1.75x: 4 * 8 * 1900 * 1.75 = 106,400
+        expect(screen.getAllByText(/106[\s\u00a0,.]*400/i).length).toBeGreaterThan(0);
       });
 
       it('T1.F4.4: includes optional add-on infrastructure modules into investment calculation', () => {
@@ -442,8 +442,8 @@ describe('Sainpse Emergence: Comprehensive Multi-Tier E2E Test Suite', () => {
         const securityBtn = screen.getByRole('button', { name: /POPIA & Enterprise Security Review/i });
         fireEvent.click(securityBtn);
 
-        // Security addon adds R60,000 -> 1,276,000
-        expect(screen.getByText(/1[\s\u00a0,.]*276[\s\u00a0,.]*000/i)).toBeInTheDocument();
+        // Security addon under AADD (-90%) adds R3,000 -> 60,800 + 3,000 = 63,800
+        expect(screen.getAllByText(/63[\s\u00a0,.]*800/i).length).toBeGreaterThan(0);
       });
 
       it('T1.F4.5: triggers WhatsApp brief consultation with exact calculated simulation figures', () => {
@@ -947,10 +947,13 @@ describe('Sainpse Emergence: Comprehensive Multi-Tier E2E Test Suite', () => {
           complexity: 1.0,
           selectedAddons: [],
         });
-        expect(out.squadCoreCostZAR).toBe(4 * 2 * 38000 * 1.0); // 304,000
+        expect(out.squadCoreCostZAR).toBe(4 * 2 * 1900 * 1.0); // 15,200 (Before AADD: 152,000)
+        expect(out.standardSquadCoreCostZAR).toBe(4 * 2 * 19000 * 1.0);
         expect(out.addonTotalZAR).toBe(0);
-        expect(out.minBudgetZAR).toBe(289000);
-        expect(out.maxBudgetZAR).toBe(350000);
+        expect(out.minBudgetZAR).toBe(14000);
+        expect(out.maxBudgetZAR).toBe(17000);
+        expect(out.standardMinBudgetZAR).toBe(144000);
+        expect(out.standardMaxBudgetZAR).toBe(175000);
         expect(out.accelerationFactor).toBe(2.8);
       });
 
@@ -961,8 +964,9 @@ describe('Sainpse Emergence: Comprehensive Multi-Tier E2E Test Suite', () => {
           complexity: 1.75,
           selectedAddons: ['ci-cd', 'telemetry', 'security', 'ai-agent'],
         });
-        const coreCost = 6 * 24 * 38000 * 1.75; // 9,576,000
+        const coreCost = 6 * 24 * 1900 * 1.75; // 478,800 (Before AADD: 4,788,000)
         expect(out.squadCoreCostZAR).toBe(coreCost);
+        expect(out.standardSquadCoreCostZAR).toBe(6 * 24 * 19000 * 1.75);
         expect(out.addonTotalZAR).toBeGreaterThan(0);
         expect(out.accelerationFactor).toBe(3.9); // calculated acceleration factor
       });

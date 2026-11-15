@@ -397,7 +397,9 @@ export interface AddonOption {
   id: string;
   label: string;
   costDescription: string;
+  standardCostDescription: string;
   baseCost: number;
+  standardCost: number;
   isMonthly?: boolean;
   deliverables: string;
 }
@@ -406,30 +408,38 @@ export const ADDON_OPTIONS: AddonOption[] = [
   {
     id: 'ci-cd',
     label: 'Automated Cloud Hosting & Updates Setup',
-    costDescription: '+R45,000 once-off',
-    baseCost: 45000,
+    costDescription: '+R2,250 once-off',
+    standardCostDescription: 'R22,500',
+    baseCost: 2250,
+    standardCost: 22500,
     deliverables: 'Cloud server setup, automated backups, and smooth one-click updates.',
   },
   {
     id: 'telemetry',
     label: '24/7 System Monitoring & Priority Support',
-    costDescription: '+R35,000 / mo',
-    baseCost: 35000,
+    costDescription: '+R1,750 / mo',
+    standardCostDescription: 'R17,500 / mo',
+    baseCost: 1750,
+    standardCost: 17500,
     isMonthly: true,
     deliverables: 'Round-the-clock health monitoring, instant issue alerts, and priority support SLA.',
   },
   {
     id: 'security',
     label: 'POPIA & Enterprise Security Review',
-    costDescription: '+R60,000 once-off',
-    baseCost: 60000,
+    costDescription: '+R3,000 once-off',
+    standardCostDescription: 'R30,000',
+    baseCost: 3000,
+    standardCost: 30000,
     deliverables: 'Full data privacy review, security testing, encryption check, and compliance documentation.',
   },
   {
     id: 'ai-agent',
     label: 'Custom AI Assistant & Document Search',
-    costDescription: '+R55,000 once-off',
-    baseCost: 55000,
+    costDescription: '+R2,750 once-off',
+    standardCostDescription: 'R27,500',
+    baseCost: 2750,
+    standardCost: 27500,
     deliverables: 'Smart AI assistant connected securely to your company documents and workflows.',
   },
 ];
@@ -493,53 +503,108 @@ export interface CalculationOutputs {
   maxBudgetZAR: number;
   minBudgetUSD: number;
   maxBudgetUSD: number;
+  standardSquadCoreCostZAR: number;
+  standardAddonTotalZAR: number;
+  standardEstimateZAR: number;
+  standardMinBudgetZAR: number;
+  standardMaxBudgetZAR: number;
+  aaddSavingsZAR: number;
+  aaddDiscountPercent: number;
   accelerationFactor: number;
   capitalSavingsZAR: number;
   capitalSavingsPercent: number;
 }
 
-export const BASE_ENGINEER_WEEK_RATE_ZAR = 38000;
+export const AADD_DISCOUNT_RATE = 0.9;
+export const AADD_PAYABLE_MULTIPLIER = 0.1;
+export const AADD_CAMPAIGN_NAME = 'AI-Assisted Development Discount (AADD)';
+export const AADD_CAMPAIGN_SHORT = 'AADD · 90% OFF';
+export const AADD_CAMPAIGN_WINDOW = '6-Month Campaign · 15 Nov 2026 – 15 May 2027';
+export const AADD_CAMPAIGN_END_ISO = '2027-05-15T23:59:59+02:00';
+
+export const STANDARD_ENGINEER_WEEK_RATE_ZAR = 19000;
+export const BASE_ENGINEER_WEEK_RATE_ZAR = 1900;
 export const USD_BENCHMARK_RATE = 18.5;
+
+export interface ServiceCampaignPrice {
+  serviceId: 'development' | 'consulting' | 'data-science';
+  beforeLabel: string;
+  afterLabel: string;
+  unit: string;
+}
+
+export const SERVICE_CAMPAIGN_PRICING: Record<
+  'development' | 'consulting' | 'data-science',
+  ServiceCampaignPrice
+> = {
+  development: {
+    serviceId: 'development',
+    beforeLabel: 'R144,500',
+    afterLabel: 'R14,450',
+    unit: 'from · 4-week sprint MVP',
+  },
+  consulting: {
+    serviceId: 'consulting',
+    beforeLabel: 'R76,000',
+    afterLabel: 'R7,600',
+    unit: 'from · 2-week architecture blueprint',
+  },
+  'data-science': {
+    serviceId: 'data-science',
+    beforeLabel: 'R42,500',
+    afterLabel: 'R4,250',
+    unit: 'from · BI & predictive pipeline',
+  },
+};
 
 export function calculateProjectEstimate(state: CalculatorState): CalculationOutputs {
   const { weeks, specialists, complexity, selectedAddons } = state;
 
-  // 1. Squad Core Cost = TeamSize * Weeks * BaseRate * ComplexityMultiplier
+  // 1. Standard (Before AADD) vs. AADD (-90%) Core Engineering Cost
+  const standardSquadCoreCostZAR =
+    specialists * weeks * STANDARD_ENGINEER_WEEK_RATE_ZAR * complexity;
   const squadCoreCostZAR = specialists * weeks * BASE_ENGINEER_WEEK_RATE_ZAR * complexity;
 
-  // 2. Addon Total
+  // 2. Addon Totals (Before AADD & After 90% AADD Discount)
+  let standardAddonTotalZAR = 0;
   let addonTotalZAR = 0;
   selectedAddons.forEach((addonId) => {
     const addon = ADDON_OPTIONS.find((a) => a.id === addonId);
     if (!addon) return;
     if (addon.isMonthly) {
       const months = Math.max(1, Math.round(weeks / 4));
+      standardAddonTotalZAR += addon.standardCost * months;
       addonTotalZAR += addon.baseCost * months;
     } else {
+      standardAddonTotalZAR += addon.standardCost;
       addonTotalZAR += addon.baseCost;
     }
   });
 
-  // 3. Calculated Estimate
+  // 3. Subtotals
+  const standardEstimateZAR = standardSquadCoreCostZAR + standardAddonTotalZAR;
   const calculatedEstimateZAR = squadCoreCostZAR + addonTotalZAR;
 
-  // 4. Contingency range: [-5%, +15%] rounded to nearest R1,000
+  // 4. Contingency ranges: [-5%, +15%] rounded to nearest R1,000
+  const standardMinBudgetZAR = Math.round((standardEstimateZAR * 0.95) / 1000) * 1000;
+  const standardMaxBudgetZAR = Math.round((standardEstimateZAR * 1.15) / 1000) * 1000;
   const minBudgetZAR = Math.round((calculatedEstimateZAR * 0.95) / 1000) * 1000;
   const maxBudgetZAR = Math.round((calculatedEstimateZAR * 1.15) / 1000) * 1000;
 
   // 5. USD benchmark: 18.5 ZAR/USD rounded to nearest $100
-  const minBudgetUSD = Math.round((minBudgetZAR / USD_BENCHMARK_RATE) / 100) * 100;
-  const maxBudgetUSD = Math.round((maxBudgetZAR / USD_BENCHMARK_RATE) / 100) * 100;
+  const minBudgetUSD = Math.round(minBudgetZAR / USD_BENCHMARK_RATE / 100) * 100;
+  const maxBudgetUSD = Math.round(maxBudgetZAR / USD_BENCHMARK_RATE / 100) * 100;
 
   // 6. Acceleration factor: clamp(2.8 + (specialists - 2)*0.20 + (complexity - 1.0)*0.40, 2.8, 4.2)
-  const rawAcceleration = 2.8 + (specialists - 2) * 0.20 + (complexity - 1.0) * 0.40;
+  const rawAcceleration = 2.8 + (specialists - 2) * 0.2 + (complexity - 1.0) * 0.4;
   const clampedAcceleration = Math.min(4.2, Math.max(2.8, rawAcceleration));
   const accelerationFactor = Math.round(clampedAcceleration * 10) / 10;
 
-  // 7. Capital savings: 42.6% (~R savings calculated)
-  const capitalSavingsPercent = 42.6;
-  const traditionalBaseline = calculatedEstimateZAR / (1 - capitalSavingsPercent / 100);
-  const capitalSavingsZAR = Math.round((traditionalBaseline - calculatedEstimateZAR) / 1000) * 1000;
+  // 7. AADD 90% Campaign Savings
+  const aaddDiscountPercent = 90;
+  const aaddSavingsZAR = Math.round((standardEstimateZAR - calculatedEstimateZAR) / 1000) * 1000;
+  const capitalSavingsPercent = aaddDiscountPercent;
+  const capitalSavingsZAR = aaddSavingsZAR;
 
   return {
     squadCoreCostZAR,
@@ -549,6 +614,13 @@ export function calculateProjectEstimate(state: CalculatorState): CalculationOut
     maxBudgetZAR,
     minBudgetUSD,
     maxBudgetUSD,
+    standardSquadCoreCostZAR,
+    standardAddonTotalZAR,
+    standardEstimateZAR,
+    standardMinBudgetZAR,
+    standardMaxBudgetZAR,
+    aaddSavingsZAR,
+    aaddDiscountPercent,
     accelerationFactor,
     capitalSavingsZAR,
     capitalSavingsPercent,
@@ -576,6 +648,9 @@ export function buildCalculatorWhatsAppMessage(params: {
   const timelineText = `${state.weeks} Weeks (${timelineOpt?.sublabel ?? 'Custom'})`;
   const squadText = `${state.specialists} Specialists (${squadOpt?.tierName ?? 'Custom'})`;
   const complexityText = `${complexityOpt?.label ?? 'Custom'} (${complexityOpt?.sublabel ?? ''})`;
+  const standardBudgetText = `${formatZAR(outputs.standardMinBudgetZAR)} – ${formatZAR(
+    outputs.standardMaxBudgetZAR
+  )} ZAR`;
   const budgetText = `${formatZAR(outputs.minBudgetZAR)} – ${formatZAR(
     outputs.maxBudgetZAR
   )} ZAR (~${formatUSD(outputs.minBudgetUSD)} – ${formatUSD(outputs.maxBudgetUSD)} USD)`;
@@ -583,11 +658,13 @@ export function buildCalculatorWhatsAppMessage(params: {
   return [
     'Hello Sainpse Emergence — I have calibrated a project configuration:',
     '',
+    `• Campaign: ${AADD_CAMPAIGN_NAME} (-${outputs.aaddDiscountPercent}% · 6-Month Window)`,
     `• Timeline: ${timelineText}`,
     `• Squad Size: ${squadText}`,
     `• Complexity: ${complexityText}`,
     `• Included Add-ons: ${addonsText}`,
-    `• Estimated Budget Range: ${budgetText}`,
+    `• Before AADD (Standard Rate): ${standardBudgetText}`,
+    `• Estimated Budget Range (90% Off): ${budgetText}`,
     `• Projected Acceleration: ${outputs.accelerationFactor.toFixed(1)}x Faster to Production`,
     '',
     'I would like to discuss scoping and onboarding availability.',

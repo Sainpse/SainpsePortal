@@ -7,10 +7,10 @@ import { ArrowLeft } from 'lucide-react';
 const pricingPlans = [
   {
     title: 'Data Analysis',
-    price: 'R3500',
-    annualPrice: 'R33600',
-    savePercentage: 20,
-    description: 'Essential data analysis and visualization for businesses.',
+    price: 'R175 (Was R1,750)',
+    annualPrice: 'R1,680 (Was R16,800)',
+    savePercentage: 90,
+    description: 'Essential data analysis and visualization for businesses — 90% off under the 6-month AADD campaign.',
     features: [
       'Data cleaning & preprocessing',
       'Basic statistical analysis',
@@ -26,10 +26,10 @@ const pricingPlans = [
   },
   {
     title: 'Advanced Analytics',
-    price: 'R8500',
-    annualPrice: 'R81600',
-    savePercentage: 20,
-    description: 'Advanced analytics and predictive modeling solutions.',
+    price: 'R425 (Was R4,250)',
+    annualPrice: 'R4,080 (Was R40,800)',
+    savePercentage: 90,
+    description: 'Advanced analytics and predictive modeling solutions — 90% off under the 6-month AADD campaign.',
     features: [
       'Everything in Data Analysis, plus:',
       'Predictive modeling',
@@ -47,10 +47,10 @@ const pricingPlans = [
   },
   {
     title: 'Enterprise Analytics',
-    price: 'R25000',
-    annualPrice: 'R240000',
-    savePercentage: 20,
-    description: 'Full-scale data science and ML infrastructure.',
+    price: 'R1,250 (Was R12,500)',
+    annualPrice: 'R12,000 (Was R120,000)',
+    savePercentage: 90,
+    description: 'Full-scale data science and ML infrastructure — 90% off under the 6-month AADD campaign.',
     features: [
       'Everything in Advanced Analytics, plus:',
       'Custom ML model development',

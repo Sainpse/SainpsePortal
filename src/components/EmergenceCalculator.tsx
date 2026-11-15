@@ -20,7 +20,10 @@ import {
   SQUAD_OPTIONS,
   COMPLEXITY_OPTIONS,
   ADDON_OPTIONS,
+  AADD_CAMPAIGN_NAME,
+  AADD_CAMPAIGN_WINDOW,
   BASE_ENGINEER_WEEK_RATE_ZAR,
+  STANDARD_ENGINEER_WEEK_RATE_ZAR,
   calculateProjectEstimate,
   buildCalculatorWhatsAppMessage,
   buildCalculatorWhatsAppUrl,
@@ -148,23 +151,31 @@ export function EmergenceCalculator({
               <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-500 [.emergence-theme-light_&]:bg-amber-600" />
             </span>
             <span className="text-xs uppercase tracking-widest text-[#f7d760] [.emergence-theme-light_&]:text-[#b45309] font-bold">
-              TRANSPARENT INVESTMENT GUIDE
+              AADD CAMPAIGN ACTIVE · 90% OFF FOR 6 MONTHS
             </span>
           </div>
           <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-white [.emergence-theme-light_&]:text-[#09111e]">
             Project Budget &amp; Timeline Estimator
           </h3>
           <p className="text-sm text-white/65 [.emergence-theme-light_&]:text-[#334155] mt-1.5 max-w-2xl leading-relaxed">
-            Adjust the timeline, team size, and project needs below to see an instant, transparent estimate in South African Rand (ZAR).
+            Adjust the timeline, team size, and project needs below to compare standard pricing against our 6-month{' '}
+            <a href="/aadd" className="underline decoration-[#13d9d1]/60 hover:text-[#13d9d1] [.emergence-theme-light_&]:text-[#0284c7] font-semibold">
+              {AADD_CAMPAIGN_NAME}
+            </a>{' '}
+            in South African Rand (ZAR).
           </p>
         </div>
-        <div className="flex items-center gap-2 text-xs shrink-0">
+        <div className="flex flex-wrap items-center gap-2 text-xs shrink-0">
           <span className="px-3 py-1.5 rounded-full bg-white/[0.04] [.emergence-theme-light_&]:bg-slate-100 border border-white/10 [.emergence-theme-light_&]:border-slate-200 text-white/75 [.emergence-theme-light_&]:text-slate-700 text-[11px] uppercase tracking-wider font-semibold">
-            SENIOR TEAM RATE
+            <del className="opacity-60 mr-1.5">R{STANDARD_ENGINEER_WEEK_RATE_ZAR.toLocaleString('en-US')}/wk</del>
+            R{BASE_ENGINEER_WEEK_RATE_ZAR.toLocaleString('en-US')}/wk
           </span>
-          <span className="px-3 py-1.5 rounded-full bg-amber-400/10 [.emergence-theme-light_&]:bg-amber-50 border border-amber-400/30 [.emergence-theme-light_&]:border-amber-600/30 text-[#f7d760] [.emergence-theme-light_&]:text-[#b45309] text-[11px] uppercase tracking-wider font-bold">
-            ZAR PRICING
-          </span>
+          <a
+            href="/aadd"
+            className="px-3 py-1.5 rounded-full bg-amber-400/15 [.emergence-theme-light_&]:bg-amber-50 border border-amber-400/40 [.emergence-theme-light_&]:border-amber-600/40 text-[#f7d760] [.emergence-theme-light_&]:text-[#b45309] text-[11px] uppercase tracking-wider font-bold hover:bg-amber-400/25 transition-colors"
+          >
+            AADD · -90% ({AADD_CAMPAIGN_WINDOW})
+          </a>
         </div>
       </div>
 
@@ -425,9 +436,14 @@ export function EmergenceCalculator({
                         </div>
                       </div>
                     </div>
-                    <span className="text-xs text-[#f7d760] [.emergence-theme-light_&]:text-[#b45309] font-bold shrink-0 ml-3">
-                      {addon.costDescription}
-                    </span>
+                    <div className="text-right shrink-0 ml-3">
+                      <del className="block text-[10px] text-white/40 [.emergence-theme-light_&]:text-slate-400 font-medium">
+                        {addon.standardCostDescription}
+                      </del>
+                      <span className="text-xs text-[#f7d760] [.emergence-theme-light_&]:text-[#b45309] font-bold block">
+                        {addon.costDescription}
+                      </span>
+                    </div>
                   </button>
                 );
               })}
@@ -439,9 +455,20 @@ export function EmergenceCalculator({
         <div className="lg:col-span-5 space-y-5">
           {/* Main Investment Readout Card */}
           <div className="rounded-xl border border-white/15 [.emergence-theme-light_&]:border-slate-300 bg-[#09100f] [.emergence-theme-light_&]:bg-slate-50 p-6 relative overflow-hidden shadow-xl">
-            <span className="text-xs uppercase tracking-widest text-[#f7d760] [.emergence-theme-light_&]:text-[#b45309] block font-bold mb-2">
-              ESTIMATED INVESTMENT RANGE
-            </span>
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span className="text-xs uppercase tracking-widest text-[#f7d760] [.emergence-theme-light_&]:text-[#b45309] font-bold">
+                AADD INVESTMENT RANGE (90% OFF)
+              </span>
+              <span className="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-[#13d9d1]/15 [.emergence-theme-light_&]:bg-sky-100 text-[#13d9d1] [.emergence-theme-light_&]:text-[#0369a1] border border-[#13d9d1]/30 [.emergence-theme-light_&]:border-sky-300">
+                6-MO CAMPAIGN
+              </span>
+            </div>
+            <div className="text-xs text-white/50 [.emergence-theme-light_&]:text-slate-500 mb-1" data-testid="calculator-before-range">
+              <span>Before AADD: </span>
+              <del className="font-semibold">
+                {formatZAR(outputs.standardMinBudgetZAR)} – {formatZAR(outputs.standardMaxBudgetZAR)} ZAR
+              </del>
+            </div>
             <div className="text-2xl sm:text-3xl font-extrabold text-white [.emergence-theme-light_&]:text-[#09111e] tracking-tight">
               {formatZAR(outputs.minBudgetZAR)} – {formatZAR(outputs.maxBudgetZAR)}
               <span className="text-xs text-white/50 [.emergence-theme-light_&]:text-slate-500 font-semibold ml-2">
@@ -464,18 +491,18 @@ export function EmergenceCalculator({
                   {outputs.accelerationFactor.toFixed(1)}X VELOCITY
                 </span>
                 <span className="text-[11px] text-white/55 [.emergence-theme-light_&]:text-slate-500 block mt-0.5">
-                  vs traditional agency handoffs
+                  AI-assisted coding &amp; specs
                 </span>
               </div>
               <div className="p-3.5 rounded-xl border border-white/10 [.emergence-theme-light_&]:border-slate-200 bg-white/[0.02] [.emergence-theme-light_&]:bg-white">
                 <span className="text-[10px] uppercase tracking-wider text-white/50 [.emergence-theme-light_&]:text-slate-500 block font-bold">
-                  ESTIMATED SAVINGS
+                  AADD CAMPAIGN SAVINGS
                 </span>
                 <span className="text-base font-extrabold text-[#f7d760] [.emergence-theme-light_&]:text-[#b45309] mt-0.5 block">
                   ~{formatZAR(outputs.capitalSavingsZAR)}
                 </span>
                 <span className="text-[11px] text-white/55 [.emergence-theme-light_&]:text-slate-500 block mt-0.5">
-                  42.6% efficiency savings
+                  {outputs.aaddDiscountPercent}% AI efficiency discount
                 </span>
               </div>
             </div>
@@ -486,7 +513,19 @@ export function EmergenceCalculator({
             <span className="text-[11px] uppercase tracking-wider text-white/55 [.emergence-theme-light_&]:text-slate-500 font-bold block pb-2 border-b border-white/10 [.emergence-theme-light_&]:border-slate-200">
               HOW THIS ESTIMATE IS CALCULATED
             </span>
-            <div className="flex justify-between gap-3 text-white/75 [.emergence-theme-light_&]:text-slate-700">
+            <div className="flex justify-between gap-3 text-white/60 [.emergence-theme-light_&]:text-slate-500">
+              <span>Standard Rate Subtotal (Was {formatZAR(STANDARD_ENGINEER_WEEK_RATE_ZAR)}/wk):</span>
+              <del className="font-semibold shrink-0">
+                {formatZAR(outputs.standardEstimateZAR)}
+              </del>
+            </div>
+            <div className="flex justify-between gap-3 text-[#13d9d1] [.emergence-theme-light_&]:text-[#0284c7]">
+              <span>AI-Assisted Dev Discount (AADD -90%):</span>
+              <span className="font-bold shrink-0">
+                -{formatZAR(outputs.standardEstimateZAR - outputs.calculatedEstimateZAR)}
+              </span>
+            </div>
+            <div className="flex justify-between gap-3 text-white/75 [.emergence-theme-light_&]:text-slate-700 pt-1.5 border-t border-white/10 [.emergence-theme-light_&]:border-slate-200">
               <span>Core Team Investment ({weeks} wks × {specialists} spec × {complexity}x):</span>
               <span className="font-bold text-white [.emergence-theme-light_&]:text-[#09111e] shrink-0">
                 {formatZAR(outputs.squadCoreCostZAR)}
@@ -495,13 +534,13 @@ export function EmergenceCalculator({
             {selectedAddons.length > 0 && (
               <>
                 <div className="flex justify-between gap-3 text-white/75 [.emergence-theme-light_&]:text-slate-700">
-                  <span>Optional Enhancements ({selectedAddons.length} selected):</span>
+                  <span>Optional Enhancements ({selectedAddons.length} selected · -90%):</span>
                   <span className="font-bold text-white [.emergence-theme-light_&]:text-[#09111e] shrink-0">
                     {formatZAR(outputs.addonTotalZAR)}
                   </span>
                 </div>
                 <div className="flex justify-between gap-3 text-white/75 [.emergence-theme-light_&]:text-slate-700">
-                  <span>Combined Subtotal:</span>
+                  <span>Combined AADD Subtotal:</span>
                   <span className="font-bold text-white [.emergence-theme-light_&]:text-[#09111e] shrink-0">
                     {formatZAR(outputs.calculatedEstimateZAR)}
                   </span>
@@ -513,6 +552,12 @@ export function EmergenceCalculator({
               <span className="font-bold shrink-0">
                 {formatZAR(outputs.minBudgetZAR)} – {formatZAR(outputs.maxBudgetZAR)}
               </span>
+            </div>
+            <div className="pt-2 border-t border-white/10 [.emergence-theme-light_&]:border-slate-200 flex items-center justify-between text-[11px]">
+              <span className="text-white/55 [.emergence-theme-light_&]:text-slate-500">Wondering how 90% off works?</span>
+              <a href="/aadd" className="text-[#13d9d1] [.emergence-theme-light_&]:text-[#0284c7] font-bold hover:underline">
+                Read the AADD Campaign Brief →
+              </a>
             </div>
           </div>
 

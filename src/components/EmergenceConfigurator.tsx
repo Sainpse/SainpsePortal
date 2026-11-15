@@ -1,4 +1,4 @@
-import React, { useState, useId } from 'react';
+import React, { useEffect, useState, useId } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import {
   BrainCircuit,
@@ -31,6 +31,7 @@ const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
 export interface EmergenceConfiguratorProps {
   className?: string;
   initialModuleId?: ConfiguratorModuleId;
+  activeModuleId?: ConfiguratorModuleId | null;
   onSelectModule?: (module: CommercialModule) => void;
   onOpenCalculator?: () => void;
 }
@@ -38,6 +39,7 @@ export interface EmergenceConfiguratorProps {
 export function EmergenceConfigurator({
   className = '',
   initialModuleId = 'rapid-prototyping',
+  activeModuleId = null,
   onSelectModule,
   onOpenCalculator,
 }: EmergenceConfiguratorProps) {
@@ -46,6 +48,13 @@ export function EmergenceConfigurator({
   const [customNotes, setCustomNotes] = useState('');
   const reduceMotion = useReducedMotion();
   const notesId = useId();
+
+  useEffect(() => {
+    if (activeModuleId) {
+      setSelectedId(activeModuleId);
+      setSelectedDeliverables({});
+    }
+  }, [activeModuleId]);
 
   const activeModule =
     COMMERCIAL_MODULES.find((m) => m.id === selectedId) ?? COMMERCIAL_MODULES[1];

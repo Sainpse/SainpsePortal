@@ -1,4 +1,5 @@
 import React from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Check, Loader2 } from 'lucide-react';
 import { submitWatchlistEntry } from '@/services/watchlistApi';
@@ -60,11 +61,12 @@ const JoinModal = ({ isOpen, onClose }: JoinModalProps) => {
   React.useEffect(() => {
     if (isOpen) {
       triggerRef.current = document.activeElement as HTMLElement;
+      const previousOverflow = document.body.style.overflow;
       document.body.style.overflow = 'hidden';
       const frame = requestAnimationFrame(() => dialogRef.current?.querySelector<HTMLElement>('input, select, textarea, button')?.focus());
       return () => {
         cancelAnimationFrame(frame);
-        document.body.style.overflow = '';
+        document.body.style.overflow = previousOverflow;
         triggerRef.current?.focus();
       };
     }
@@ -455,7 +457,7 @@ const JoinModal = ({ isOpen, onClose }: JoinModalProps) => {
     );
   };
 
-  return (
+  const modalMarkup = (
     <AnimatePresence>
       {isOpen && (
         <motion.div
@@ -491,6 +493,12 @@ const JoinModal = ({ isOpen, onClose }: JoinModalProps) => {
       )}
     </AnimatePresence>
   );
+
+  if (typeof document === 'undefined') {
+    return modalMarkup;
+  }
+
+  return createPortal(modalMarkup, document.body);
 };
 
 export default JoinModal;

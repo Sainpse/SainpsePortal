@@ -9,6 +9,7 @@ import EmergenceFaqGuarantees from '../components/EmergenceFaqGuarantees';
 import EmergenceTimeline from '../components/EmergenceTimeline';
 import { EmergenceQuote } from '../components/EmergenceQuote';
 import Emergence from '../pages/Emergence';
+import AaddCampaign from '../pages/AaddCampaign';
 import Education from '../pages/Education';
 import Index from '../pages/Index';
 import Tools from '../pages/Tools';
@@ -171,6 +172,36 @@ describe('Sainpse Emergence commercial route', () => {
     });
   });
 
+  it('cycles and updates the 3 interactive hero proposal values cleanly', async () => {
+    const user = userEvent.setup();
+    render(<MemoryRouter><Emergence /></MemoryRouter>);
+
+    const expand = screen.getByTestId('emergence-proposal-value-expand');
+    const automate = screen.getByTestId('emergence-proposal-value-automate');
+    const augment = screen.getByTestId('emergence-proposal-value-augment');
+
+    expect(expand).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByText(/compound reach, revenue, and owned ip/i)).toBeInTheDocument();
+
+    await user.click(automate);
+    await waitFor(() => {
+      expect(automate).toHaveAttribute('aria-pressed', 'true');
+      expect(screen.getByText(/research-backed workflows and integrations/i)).toBeInTheDocument();
+    });
+
+    await user.click(augment);
+    await waitFor(() => {
+      expect(augment).toHaveAttribute('aria-pressed', 'true');
+      expect(screen.getByText(/augmented intelligence turning live operational data/i)).toBeInTheDocument();
+    });
+
+    // Clicking an already-pinned pillar routes smoothly to the matching #configurator module
+    await user.click(augment);
+    await waitFor(() => {
+      expect(screen.getByRole('tab', { name: /custom ai & smart automation/i })).toHaveAttribute('aria-selected', 'true');
+    });
+  });
+
   it('hides the Institute link until a valid Member ID is entered and persists unlock state', async () => {
     const user = userEvent.setup();
     render(<MemoryRouter><Emergence /></MemoryRouter>);
@@ -269,41 +300,43 @@ describe('EmergenceCalculator Component', () => {
     vi.stubEnv('VITE_WHATSAPP_NUMBER', '27749442626');
   });
 
-  it('renders default calibration with 8 weeks, 4 specialists, advanced complexity, and baseline budget', () => {
+  it('renders default calibration with 8 weeks, 4 specialists, advanced complexity, and 90% AADD discount vs Before AADD baseline', () => {
     render(<EmergenceCalculator />);
-    // 8 weeks, 4 specialists, 1.35x, ci-cd + security
-    // min: R 1,659,000, max: R 2,009,000 (appears in headline readout and breakdown band)
-    expect(screen.getAllByText(/R 1,659,000 – R 2,009,000/i).length).toBeGreaterThan(0);
-    expect(screen.getByText(/42.6% efficiency savings/i)).toBeInTheDocument();
+    // 8 weeks, 4 specialists, 1.35x, ci-cd (2.25k) + security (3k)
+    // AADD 90%-off min: R 83,000, max: R 100,000; Before AADD: R 830,000 – R 1,004,000
+    expect(screen.getAllByText(/R 83,000 – R 100,000/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/R 830,000 – R 1,004,000/i).length).toBeGreaterThan(0);
+    expect(screen.getByText(/90% AI efficiency discount/i)).toBeInTheDocument();
   });
 
-  it('updates budget when changing timeline to 4 weeks', async () => {
+  it('updates budget when changing timeline to 4 weeks under AADD', async () => {
     const user = userEvent.setup();
     render(<EmergenceCalculator />);
 
     // Click 4 weeks pill (exact match to avoid matching 24 weeks)
     await user.click(screen.getByRole('button', { name: /^4 weeks/i }));
-    // 4 weeks, 4 specialists, 1.35x, addons: ci-cd (45k) + security (60k)
-    // core cost = 4 * 4 * 38000 * 1.35 = 820,800 + 105,000 = 925,800
-    // min = 925,800 * 0.95 = 879,510 -> 880,000
-    // max = 925,800 * 1.15 = 1,064,670 -> 1,065,000
-    expect(screen.getAllByText(/R 880,000 – R 1,065,000/i).length).toBeGreaterThan(0);
+    // 4 weeks, 4 specialists, 1.35x, addons: ci-cd (2.25k) + security (3k)
+    // core cost = 4 * 4 * 1900 * 1.35 = 41,040 + 5,250 = 46,290
+    // min = 46,290 * 0.95 = 43,975.5 -> 44,000
+    // max = 46,290 * 1.15 = 53,233.5 -> 53,000
+    expect(screen.getAllByText(/R 44,000 – R 53,000/i).length).toBeGreaterThan(0);
   });
 
-  it('applies presets with 1-click update to all parameters', async () => {
+  it('applies presets with 1-click update to all parameters under AADD', async () => {
     const user = userEvent.setup();
     render(<EmergenceCalculator />);
 
     // Apply Focused Prototype / MVP
     await user.click(screen.getByRole('button', { name: /focused prototype \/ mvp/i }));
     // 4 weeks, 2 specialists, 1.0x, no addons
-    // core cost = 2 * 4 * 38000 * 1.0 = 304,000
-    // min = 289,000, max = 350,000
-    expect(screen.getAllByText(/R 289,000 – R 350,000/i).length).toBeGreaterThan(0);
+    // core cost = 2 * 4 * 1900 * 1.0 = 15,200
+    // min = 14,000, max = 17,000 (Before AADD: R 144,000 – R 175,000)
+    expect(screen.getAllByText(/R 14,000 – R 17,000/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/R 144,000 – R 175,000/i).length).toBeGreaterThan(0);
     expect(screen.getByText(/2.8x velocity/i)).toBeInTheDocument();
   });
 
-  it('generates valid WhatsApp deep link with calculated budget and acceleration factor', async () => {
+  it('generates valid WhatsApp deep link with AADD budget, Before AADD comparison, and acceleration factor', async () => {
     const user = userEvent.setup();
     const open = vi.spyOn(window, 'open').mockImplementation(() => null);
     render(<EmergenceCalculator />);
@@ -318,7 +351,8 @@ describe('EmergenceCalculator Component', () => {
     expect(decoded).toContain('Hello Sainpse Emergence — I have calibrated a project configuration:');
     expect(decoded).toContain('Timeline: 8 Weeks');
     expect(decoded).toContain('Squad Size: 4 Specialists');
-    expect(decoded).toContain('R 1,659,000 – R 2,009,000 ZAR');
+    expect(decoded).toContain('R 83,000 – R 100,000 ZAR');
+    expect(decoded).toContain('R 830,000 – R 1,004,000 ZAR');
     expect(decoded).toContain('Source: sainpse.co.za/emergence#calculator');
   });
 });
@@ -442,8 +476,8 @@ describe('EmergenceFaqGuarantees component', () => {
     expect(screen.getByText(/03 · POPIA & Enterprise Confidentiality/i)).toBeInTheDocument();
     expect(screen.getByText(/04 · Clean Handover & Zero Lock-In/i)).toBeInTheDocument();
 
-    const firstQuestion = screen.getByRole('button', { name: /who owns the software, source code, and intellectual property/i });
-    const secondQuestion = screen.getByRole('button', { name: /how do you keep budgets predictable/i });
+    const firstQuestion = screen.getByRole('button', { name: /why are service prices 90% lower/i });
+    const secondQuestion = screen.getByRole('button', { name: /who owns the software, source code, and intellectual property/i });
 
     expect(firstQuestion).toHaveAttribute('aria-expanded', 'true');
     expect(secondQuestion).toHaveAttribute('aria-expanded', 'false');
@@ -567,5 +601,90 @@ describe('Institute landing page Member ID gate & commercial CTA', () => {
       </MemoryRouter>
     );
     expect(screen.queryByTestId('institute-member-gate-modal')).not.toBeInTheDocument();
+  });
+
+  it('updates the capability readout when selecting interactive Emergence chips', async () => {
+    const user = userEvent.setup();
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <Index />
+      </MemoryRouter>
+    );
+
+    const dialog = screen.getByTestId('institute-member-gate-modal');
+    expect(within(dialog).getByTestId('institute-gate-capability-detail')).toHaveTextContent(
+      /production web & mobile platforms/i
+    );
+
+    await user.click(within(dialog).getByTestId('institute-gate-chip-roi'));
+    await waitFor(() => {
+      expect(within(dialog).getByTestId('institute-gate-capability-detail')).toHaveTextContent(
+        /interactive cost, timeline, and roi estimator/i
+      );
+    });
+  });
+
+  it('switches between Member ID login and Join Institute application flow', async () => {
+    const user = userEvent.setup();
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <Index />
+      </MemoryRouter>
+    );
+
+    const dialog = screen.getByTestId('institute-member-gate-modal');
+    const joinTab = within(dialog).getByTestId('institute-gate-tab-join');
+    const loginTab = within(dialog).getByTestId('institute-gate-tab-login');
+
+    expect(loginTab).toHaveAttribute('aria-selected', 'true');
+    await user.click(joinTab);
+    expect(joinTab).toHaveAttribute('aria-selected', 'true');
+
+    const joinCta = await within(dialog).findByTestId('institute-gate-join-cta');
+    await user.click(joinCta);
+
+    expect(
+      await screen.findByRole('dialog', { name: /apply to the sainpse network/i })
+    ).toBeInTheDocument();
+  });
+});
+
+describe('AaddCampaign Page (/aadd)', () => {
+  it('renders the 6-month AADD campaign story, 90% price comparison, and no ungated Institute link', () => {
+    render(
+      <MemoryRouter initialEntries={['/aadd']}>
+        <AaddCampaign />
+      </MemoryRouter>
+    );
+
+    const page = screen.getByTestId('aadd-campaign-page');
+    expect(page).toBeInTheDocument();
+    expect(screen.getAllByText(/ai-assisted development discount/i).length).toBeGreaterThan(0);
+    expect(screen.getByRole('heading', { name: /90% off engineering/i })).toBeInTheDocument();
+    expect(screen.getAllByText(/15 Nov 2026 – 15 May 2027/i).length).toBeGreaterThan(0);
+
+    // Default preset / calculator numbers shown with Before AADD vs Now comparison
+    expect(screen.getAllByText(/R 83,000 – R 100,000/i).length).toBeGreaterThan(0);
+    expect(screen.getAllByText(/R 830,000 – R 1,004,000/i).length).toBeGreaterThan(0);
+
+    // Ensure gated Institute route is not linked directly
+    const links = Array.from(page.querySelectorAll('a'));
+    const rootLink = links.find((a) => a.getAttribute('href') === '/');
+    expect(rootLink).toBeUndefined();
+  });
+
+  it('switches tier comparison cards on interaction', async () => {
+    const user = userEvent.setup();
+    render(
+      <MemoryRouter initialEntries={['/aadd']}>
+        <AaddCampaign />
+      </MemoryRouter>
+    );
+
+    await user.click(screen.getByRole('button', { name: /4 wks\s*mvp build/i }));
+    await waitFor(() => {
+      expect(screen.getAllByText(/R 14,000 – R 17,000/i).length).toBeGreaterThan(0);
+      expect(screen.getAllByText(/R 144,000 – R 175,000/i).length).toBeGreaterThan(0);
+    });
   });
 });

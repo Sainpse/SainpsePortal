@@ -30,6 +30,7 @@ interface ValueDriverOption {
   id: string;
   label: string;
   hourlyValueZar: number;
+  standardBuildZar: number;
   typicalBuildZar: number;
   summary: string;
 }
@@ -59,21 +60,24 @@ const VALUE_DRIVERS: ValueDriverOption[] = [
     id: 'admin-reporting',
     label: 'Automating Manual Admin & Reporting',
     hourlyValueZar: 420,
-    typicalBuildZar: 480000,
+    standardBuildZar: 240000,
+    typicalBuildZar: 24000,
     summary: 'Eliminate repetitive captures, reconciliations, and manual management reports.',
   },
   {
     id: 'customer-onboarding',
     label: 'Faster Customer Onboarding & Sales',
     hourlyValueZar: 580,
-    typicalBuildZar: 650000,
+    standardBuildZar: 325000,
+    typicalBuildZar: 32500,
     summary: 'Convert inquiries faster with self-service portals, automated approvals, and clean billing.',
   },
   {
     id: 'legacy-replacement',
     label: 'Replacing Slow Legacy Spreadsheets & Systems',
     hourlyValueZar: 510,
-    typicalBuildZar: 780000,
+    standardBuildZar: 390000,
+    typicalBuildZar: 39000,
     summary: 'Consolidate brittle spreadsheets and disconnected software into one dependable platform.',
   },
 ];
@@ -138,7 +142,7 @@ export function EmergenceRoiSimulator({ className = '' }: { className?: string }
     const annualValueZar = Math.round((annualHours * activeDriver.hourlyValueZar) / 1000) * 1000;
     const annualValueUsd = Math.round(annualValueZar / USD_BENCHMARK_RATE / 100) * 100;
     const rawPayback = (activeDriver.typicalBuildZar / annualValueZar) * 12;
-    const paybackMonths = Math.max(1.5, Math.min(9.5, Number(rawPayback.toFixed(1))));
+    const paybackMonths = Math.max(0.2, Math.min(9.5, Number(rawPayback.toFixed(1))));
     const rawMultiplier = (annualValueZar * 3) / activeDriver.typicalBuildZar;
     const threeYearMultiplier = Math.max(2.1, Number(rawMultiplier.toFixed(1)));
 
@@ -338,6 +342,17 @@ export function EmergenceRoiSimulator({ className = '' }: { className?: string }
               <p className="text-xs text-white/60 [.emergence-theme-light_&]:text-slate-600 mt-1">
                 Approx. {formatUSD(metrics.annualValueUsd)} USD / year in reclaimed productivity &amp; faster execution
               </p>
+              <div className="mt-3 inline-flex flex-wrap items-center gap-2 px-3 py-1.5 rounded-lg border border-amber-400/25 [.emergence-theme-light_&]:border-amber-600/25 bg-amber-400/10 [.emergence-theme-light_&]:bg-amber-50 text-[11px]">
+                <span className="font-bold text-[#f7d760] [.emergence-theme-light_&]:text-[#b45309] uppercase tracking-wider">
+                  AADD (-90%) Benchmark:
+                </span>
+                <del className="text-white/45 [.emergence-theme-light_&]:text-slate-400">
+                  {formatZAR(activeDriver.standardBuildZar)}
+                </del>
+                <strong className="text-white [.emergence-theme-light_&]:text-[#09111e]">
+                  {formatZAR(activeDriver.typicalBuildZar)} est. build
+                </strong>
+              </div>
             </motion.div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3 gap-3 mt-6">

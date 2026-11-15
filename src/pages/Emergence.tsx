@@ -15,10 +15,15 @@ import EmergenceTimeline from '../components/EmergenceTimeline';
 import { EmergenceQuote } from '../components/EmergenceQuote';
 import { DepthLayer, NetworkField, RevealText, Scene } from '../components/PublicExperience';
 import {
+  AADD_CAMPAIGN_NAME,
+  AADD_CAMPAIGN_SHORT,
+  AADD_CAMPAIGN_WINDOW,
   EMERGENCE_MEMBER_STORAGE_KEY,
+  SERVICE_CAMPAIGN_PRICING,
   isValidInstituteMemberId,
   normalizeInstituteMemberId,
   servicePillars,
+  type ConfiguratorModuleId,
 } from '../types/emergence';
 
 const serviceIcons = {
@@ -64,6 +69,33 @@ const process = [
   { number: '04', title: 'Evolve', body: 'Launch smoothly, train your team, and stay alongside you to improve reliability and value over time.' },
 ];
 
+const heroProposalValues = [
+  {
+    id: 'expand',
+    indexLabel: '01',
+    title: 'EXPAND',
+    summary: 'Scalable software & portals that compound reach, revenue, and owned IP.',
+    moduleId: 'go-to-market' as ConfiguratorModuleId,
+    positionClass: 'label-build',
+  },
+  {
+    id: 'automate',
+    indexLabel: '02',
+    title: 'AUTOMATE',
+    summary: 'Research-backed workflows and integrations that cut manual bottlenecks without lock-in.',
+    moduleId: 'venture-scaling' as ConfiguratorModuleId,
+    positionClass: 'label-think',
+  },
+  {
+    id: 'augment',
+    indexLabel: '03',
+    title: 'AUGMENT',
+    summary: 'Augmented Intelligence turning live operational data into sharper human decisions.',
+    moduleId: 'ip-incubation' as ConfiguratorModuleId,
+    positionClass: 'label-learn',
+  },
+] as const;
+
 function scrollToQuote() {
   document.querySelector('#quote')?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 }
@@ -106,6 +138,7 @@ function EmergenceHeader({ theme, onToggleTheme, isMemberUnlocked, onOpenMemberG
         </Link>
         <nav className="emergence-nav" aria-label="Emergence navigation">
           {links.map(([label, href]) => <a key={href} href={href}>{label}</a>)}
+          <Link to="/aadd" className="emergence-nav__aadd">{AADD_CAMPAIGN_SHORT}</Link>
           {isMemberUnlocked ? (
             <Link to="/" className="emergence-nav__institute">Institute <ExternalLink /></Link>
           ) : (
@@ -134,8 +167,9 @@ function EmergenceHeader({ theme, onToggleTheme, isMemberUnlocked, onOpenMemberG
                 {label}
               </a>
             ))}
+            <Link to="/aadd" onClick={() => setOpen(false)}><span>09</span>{AADD_CAMPAIGN_SHORT}</Link>
             {isMemberUnlocked ? (
-              <Link to="/" onClick={() => setOpen(false)}><span>09</span>Institute</Link>
+              <Link to="/" onClick={() => setOpen(false)}><span>10</span>Institute</Link>
             ) : (
               <button
                 type="button"
@@ -145,10 +179,10 @@ function EmergenceHeader({ theme, onToggleTheme, isMemberUnlocked, onOpenMemberG
                   onOpenMemberGate();
                 }}
               >
-                <span>09</span>Member ID <LockKeyhole />
+                <span>10</span>Member ID <LockKeyhole />
               </button>
             )}
-            <a href={DIRECT_WHATSAPP_URL} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}><span>10</span>WhatsApp +27 74 944 2626</a>
+            <a href={DIRECT_WHATSAPP_URL} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}><span>11</span>WhatsApp +27 74 944 2626</a>
             <div className="emergence-mobile-nav__footer">
               <EmergenceThemeToggle theme={theme} onToggle={onToggleTheme} testId="emergence-theme-toggle-mobile" />
             </div>
@@ -188,6 +222,27 @@ export default function Emergence() {
   const [memberModalOpen, setMemberModalOpen] = useState(false);
   const [memberIdInput, setMemberIdInput] = useState('');
   const [memberError, setMemberError] = useState<string | null>(null);
+  const [activeProposalIndex, setActiveProposalIndex] = useState(0);
+  const [pinnedProposalIndex, setPinnedProposalIndex] = useState<number | null>(null);
+  const [isProposalHovered, setIsProposalHovered] = useState(false);
+  const [configuratorModuleId, setConfiguratorModuleId] = useState<ConfiguratorModuleId | null>(null);
+
+  useEffect(() => {
+    if (reduceMotion || isProposalHovered || pinnedProposalIndex !== null) return;
+    const timer = window.setInterval(() => {
+      setActiveProposalIndex((prev) => (prev + 1) % heroProposalValues.length);
+    }, 5200);
+    return () => window.clearInterval(timer);
+  }, [reduceMotion, isProposalHovered, pinnedProposalIndex]);
+
+  const exploreProposalModule = (idx: number) => {
+    const proposal = heroProposalValues[idx];
+    if (!proposal) return;
+    setConfiguratorModuleId(proposal.moduleId);
+    document.querySelector('#configurator')?.scrollIntoView({
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+    });
+  };
 
   const openMemberGate = () => {
     setMemberError(null);
@@ -357,6 +412,14 @@ export default function Emergence() {
                 <p className="emergence-eyebrow"><span /> Sainpse Emergence · Technology, Advisory &amp; Applied AI</p>
                 <h1><span>Accelerate</span><em>your advantage.</em></h1>
                 <p className="emergence-hero__lede">We partner with South African businesses to design, build, and modernize reliable software, streamline operations, and turn data into clear decisions.</p>
+                <Link to="/aadd" className="emergence-aadd-banner" data-testid="emergence-aadd-banner">
+                  <span className="emergence-aadd-banner__pill">90% OFF · 6 MONTHS</span>
+                  <span className="emergence-aadd-banner__copy">
+                    <strong>{AADD_CAMPAIGN_NAME}</strong>
+                    <small>{AADD_CAMPAIGN_WINDOW} · Why prices dropped 90%</small>
+                  </span>
+                  <ArrowRight />
+                </Link>
                 <div className="emergence-hero__actions">
                   <button type="button" className="emergence-button" onClick={scrollToQuote}>Shape your project <ArrowRight /></button>
                   <a href="#services" className="emergence-text-link">Explore capabilities <ArrowDown /></a>
@@ -374,13 +437,49 @@ export default function Emergence() {
                     <span className="emergence-telemetry-header__status">JOHANNESBURG, SOUTH AFRICA</span>
                   </div>
 
-                  <div className="emergence-hero__mark-wrap">
-                    <EmergenceCommercialEngine3D theme={theme} className="emergence-hero__engine-3d" />
+                  <div
+                    className="emergence-hero__mark-wrap"
+                    onMouseLeave={() => setIsProposalHovered(false)}
+                  >
+                    <EmergenceCommercialEngine3D
+                      theme={theme}
+                      className="emergence-hero__engine-3d"
+                      activePillar={activeProposalIndex}
+                    />
                     <div className="emergence-hero__mark-halo" aria-hidden="true" />
                     <img className="emergence-hero__mark" src="/sainpse-logo.svg" alt="Sainpse network tree emblem" />
-                    <span className="emergence-mark-label label-build">BUILD / 01</span>
-                    <span className="emergence-mark-label label-think">THINK / 02</span>
-                    <span className="emergence-mark-label label-learn">LEARN / 03</span>
+                    {heroProposalValues.map((proposal, idx) => {
+                      const isActive = activeProposalIndex === idx;
+                      return (
+                        <button
+                          key={proposal.id}
+                          type="button"
+                          aria-pressed={isActive}
+                          data-testid={`emergence-proposal-value-${proposal.id}`}
+                          className={`emergence-mark-label ${proposal.positionClass}${isActive ? ' is-active' : ''}`}
+                          onMouseEnter={() => {
+                            setIsProposalHovered(true);
+                            setActiveProposalIndex(idx);
+                          }}
+                          onFocus={() => {
+                            setIsProposalHovered(true);
+                            setActiveProposalIndex(idx);
+                          }}
+                          onBlur={() => setIsProposalHovered(false)}
+                          onClick={() => {
+                            if (pinnedProposalIndex === idx) {
+                              exploreProposalModule(idx);
+                            } else {
+                              setPinnedProposalIndex(idx);
+                              setActiveProposalIndex(idx);
+                            }
+                          }}
+                        >
+                          <span className="emergence-mark-label__idx">{proposal.indexLabel}</span>
+                          <span className="emergence-mark-label__text">{proposal.title}</span>
+                        </button>
+                      );
+                    })}
 
                     <span className="emergence-telemetry-coord emergence-telemetry-coord--n" aria-hidden="true">
                       Built Around Your Business
@@ -388,6 +487,28 @@ export default function Emergence() {
                     <span className="emergence-telemetry-coord emergence-telemetry-coord--s" aria-hidden="true">
                       100% Client-Owned IP
                     </span>
+                  </div>
+
+                  <div className="emergence-proposal-readout" aria-live="polite">
+                    <AnimatePresence mode="wait">
+                      <motion.p
+                        key={heroProposalValues[activeProposalIndex].id}
+                        initial={reduceMotion ? { opacity: 1 } : { opacity: 0, y: 4 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={reduceMotion ? { opacity: 1 } : { opacity: 0, y: -4 }}
+                        transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                      >
+                        <strong>{heroProposalValues[activeProposalIndex].indexLabel} · {heroProposalValues[activeProposalIndex].title}</strong>
+                        <span>{heroProposalValues[activeProposalIndex].summary}</span>
+                        <button
+                          type="button"
+                          className="emergence-proposal-readout__cta"
+                          onClick={() => exploreProposalModule(activeProposalIndex)}
+                        >
+                          Explore <ArrowRight />
+                        </button>
+                      </motion.p>
+                    </AnimatePresence>
                   </div>
 
                   <div className="emergence-telemetry-hud" role="region" aria-label="Commercial Engine Telemetry">
@@ -429,11 +550,19 @@ export default function Emergence() {
               <div className="emergence-services__grid">
                 {servicePillars.map((service, index) => {
                   const Icon = serviceIcons[service.id];
+                  const campaignPrice = SERVICE_CAMPAIGN_PRICING[service.id];
                   return (
                     <article className={`emergence-service-card service-${service.id}`} key={service.id}>
                       <span className="emergence-service-card__watermark" aria-hidden="true">0{index + 1}</span>
                       <div className="emergence-service-card__top"><span>0{index + 1}</span><Icon /></div>
                       <small>{service.eyebrow}</small><h3>{service.label}</h3><p>{service.description}</p>
+                      <div className="emergence-service-card__pricing">
+                        <div className="emergence-service-card__price-row">
+                          <del>Before {campaignPrice.beforeLabel}</del>
+                          <span className="emergence-service-card__aadd-tag">AADD -90%</span>
+                        </div>
+                        <strong>{campaignPrice.afterLabel} <span>{campaignPrice.unit}</span></strong>
+                      </div>
                       <span className="emergence-service-card__outcome">{serviceOutcomes[service.id]}</span>
                       <ul>{serviceDetails[service.id].map((detail) => <li key={detail}><Check />{detail}</li>)}</ul>
                       <button type="button" onClick={scrollToQuote}>Explore {service.label} <ArrowRight /></button>
@@ -454,7 +583,7 @@ export default function Emergence() {
               <RevealText immediate className="emergence-eyebrow"><span /> Tailored Project Scope</RevealText>
               <RevealText immediate as="h2" className="emergence-section-title" delay={.08}>Explore solution packages<br /><em>and what you receive.</em></RevealText>
               <p className="emergence-section-lede emergence-section-lede--spaced">Select the package closest to your goals to see typical timelines, the team involved, and the concrete deliverables included.</p>
-              <EmergenceConfigurator />
+              <EmergenceConfigurator activeModuleId={configuratorModuleId} />
             </div>
           </DepthLayer>
         </Scene>
@@ -465,9 +594,15 @@ export default function Emergence() {
           <DepthLayer depth={2}><NetworkField /></DepthLayer>
           <DepthLayer depth={4} decorative={false} className="emergence-content-layer">
             <div className="emergence-shell emergence-calculator-content">
-              <RevealText immediate className="emergence-eyebrow"><span /> Transparent Pricing Guide</RevealText>
-              <RevealText immediate as="h2" className="emergence-section-title" delay={.08}>Estimate your project budget<br /><em>and timeline in seconds.</em></RevealText>
-              <p className="emergence-section-lede emergence-section-lede--spaced">We believe in straightforward, honest conversations about cost. Use this guide to explore indicative investment ranges in South African Rand.</p>
+              <RevealText immediate className="emergence-eyebrow"><span /> 6-Month AADD Campaign · 90% Off Standard Rates</RevealText>
+              <RevealText immediate as="h2" className="emergence-section-title" delay={.08}>Estimate your project budget<br /><em>at 90% off for 6 months.</em></RevealText>
+              <p className="emergence-section-lede emergence-section-lede--spaced">
+                Thanks to breakthroughs in AI-assisted coding and Sainpse’s applied research workflows,
+                all services carry an automatic 90% AI-Assisted Development Discount (AADD) until May 2027.{' '}
+                <Link to="/aadd" className="emergence-inline-campaign-link">
+                  See why prices dropped 90% <ArrowRight className="inline w-3.5 h-3.5" />
+                </Link>
+              </p>
               <EmergenceCalculator />
             </div>
           </DepthLayer>
@@ -697,6 +832,7 @@ export default function Emergence() {
             <a href="#timeline">Roadmap</a>
             <a href="#work">Work</a>
             <a href="#faq">FAQ</a>
+            <Link to="/aadd">AADD · 90% Off</Link>
             <a href="#quote">Quote</a>
             <a href={DIRECT_WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="emergence-footer__whatsapp">WhatsApp +27 74 944 2626</a>
             {isMemberUnlocked ? (

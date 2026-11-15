@@ -5,22 +5,55 @@ export interface EmergenceCommercialEngine3DProps {
   theme?: 'dark' | 'light';
   className?: string;
   intensity?: 'quiet' | 'cinematic' | 'spectacle';
+  activePillar?: number | null;
+}
+
+/**
+ * Generates a soft feathered circular radial-gradient sprite texture for WebGL particles.
+ * Falls back gracefully to null in headless environments without Canvas 2D support.
+ */
+function createGlowTexture(): THREE.CanvasTexture | null {
+  if (typeof document === 'undefined') return null;
+  try {
+    const canvas = document.createElement('canvas');
+    canvas.width = 64;
+    canvas.height = 64;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return null;
+
+    const gradient = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+    gradient.addColorStop(0, 'rgba(255, 255, 255, 1)');
+    gradient.addColorStop(0.28, 'rgba(255, 255, 255, 0.72)');
+    gradient.addColorStop(0.65, 'rgba(255, 255, 255, 0.14)');
+    gradient.addColorStop(1, 'rgba(255, 255, 255, 0)');
+
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0, 0, 64, 64);
+
+    const texture = new THREE.CanvasTexture(canvas);
+    texture.needsUpdate = true;
+    return texture;
+  } catch {
+    return null;
+  }
 }
 
 /**
  * EmergenceCommercialEngine3D
- * Monumental cybernetic 3D commercialization engine representing
- * capital velocity, applied machine intelligence, and systems engineering.
- * Pure Three.js imperative rendering inside a React lifecycle wrapper.
+ * Refined celestial astrolabe & harmonic Fibonacci constellation.
+ * Responds softly to pointer proximity and active proposal pillars without obscuring the central mark.
  */
 export default function EmergenceCommercialEngine3D({
   theme = 'dark',
   className = '',
   intensity = 'spectacle',
+  activePillar = null,
 }: EmergenceCommercialEngine3DProps) {
   const mountRef = useRef<HTMLDivElement>(null);
   const themeRef = useRef(theme);
   themeRef.current = theme;
+  const activePillarRef = useRef<number | null>(activePillar);
+  activePillarRef.current = activePillar;
   const themeUpdaterRef = useRef<((t: 'dark' | 'light') => void) | null>(null);
 
   useEffect(() => {
@@ -43,9 +76,9 @@ export default function EmergenceCommercialEngine3D({
     const width = container.clientWidth || 600;
     const height = container.clientHeight || 600;
 
-    const camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 100);
+    const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 100);
     const aspect = width / height;
-    camera.position.z = aspect < 1 ? 16.5 / aspect : 16.5;
+    camera.position.z = aspect < 1 ? 16.2 / aspect : 16.2;
 
     let renderer: THREE.WebGLRenderer;
     try {
@@ -55,7 +88,6 @@ export default function EmergenceCommercialEngine3D({
         powerPreference: 'high-performance',
       });
     } catch {
-      // Graceful fallback if WebGL is unavailable (e.g. test environment / headless)
       return;
     }
 
@@ -74,135 +106,158 @@ export default function EmergenceCommercialEngine3D({
     const engineGroup = new THREE.Group();
     scene.add(engineGroup);
 
-    // Color Palette Generator
     const getThemeColors = (isLight: boolean) => ({
-      primaryTeal: new THREE.Color(isLight ? '#087a75' : '#13d9d1'),
-      secondaryAmber: new THREE.Color(isLight ? '#b45309' : '#f7d760'),
+      primaryTeal: new THREE.Color(isLight ? '#0d7470' : '#2be4dc'),
+      secondaryAmber: new THREE.Color(isLight ? '#b45309' : '#f2ca58'),
       accentRose: new THREE.Color(isLight ? '#9f1239' : '#f3bcc4'),
-      structureTitanium: new THREE.Color(isLight ? '#0f1716' : '#2dd4bf'),
-      coreEmissive: new THREE.Color(isLight ? '#087a75' : '#13d9d1'),
-      particleOpacity: isLight ? 0.6 : 0.75,
-      ringOpacity1: isLight ? 0.85 : 0.65,
-      ringOpacity2: isLight ? 0.75 : 0.45,
-      ringOpacity3: isLight ? 0.5 : 0.3,
-      knotOpacity: isLight ? 0.4 : 0.22,
-      coreCageOpacity: isLight ? 0.5 : 0.35,
-      nucleusOpacity: isLight ? 0.75 : 0.6,
+      structureSlate: new THREE.Color(isLight ? '#0369a1' : '#5eead4'),
+      filamentColor: new THREE.Color(isLight ? '#0f766e' : '#38ada9'),
+      particleOpacity: isLight ? 0.58 : 0.72,
+      ringOpacity1: isLight ? 0.42 : 0.34,
+      ringOpacity2: isLight ? 0.32 : 0.22,
+      ringOpacity3: isLight ? 0.2 : 0.14,
+      latticeOpacity: isLight ? 0.1 : 0.07,
+      filamentOpacity: isLight ? 0.14 : 0.1,
       blending: isLight ? THREE.NormalBlending : THREE.AdditiveBlending,
     });
 
     const initialColors = getThemeColors(themeRef.current === 'light');
+    const glowTexture = createGlowTexture();
 
-    // Gimbal Ring 1: Primary Cyan/Teal Accelerator
-    const ring1Geo = new THREE.TorusGeometry(4.8, 0.035, 16, 140);
+    // Precision Hairline Meridian 1: Primary Equatorial Arc
+    const ring1Geo = new THREE.TorusGeometry(4.55, 0.013, 12, 180);
     const ring1Mat = new THREE.MeshBasicMaterial({
       color: initialColors.primaryTeal,
       transparent: true,
       opacity: initialColors.ringOpacity1,
     });
     const ring1 = new THREE.Mesh(ring1Geo, ring1Mat);
-    ring1.rotation.x = Math.PI * 0.38;
+    ring1.rotation.x = Math.PI * 0.36;
+    ring1.rotation.y = -Math.PI * 0.08;
     engineGroup.add(ring1);
 
-    // Gimbal Ring 2: Secondary Amber Counter-Rotor
-    const ring2Geo = new THREE.TorusGeometry(5.4, 0.028, 16, 140);
+    // Precision Hairline Meridian 2: Inclined Amber Balance Arc
+    const ring2Geo = new THREE.TorusGeometry(5.1, 0.01, 12, 180);
     const ring2Mat = new THREE.MeshBasicMaterial({
       color: initialColors.secondaryAmber,
       transparent: true,
       opacity: initialColors.ringOpacity2,
     });
     const ring2 = new THREE.Mesh(ring2Geo, ring2Mat);
-    ring2.rotation.x = -Math.PI * 0.28;
-    ring2.rotation.y = Math.PI * 0.25;
+    ring2.rotation.x = -Math.PI * 0.31;
+    ring2.rotation.y = Math.PI * 0.24;
     engineGroup.add(ring2);
 
-    // Gimbal Ring 3: Equatorial Boundary Rail
-    const ring3Geo = new THREE.TorusGeometry(6.0, 0.018, 16, 120);
+    // Precision Hairline Meridian 3: Outer Horizon Boundary
+    const ring3Geo = new THREE.TorusGeometry(5.6, 0.008, 12, 160);
     const ring3Mat = new THREE.MeshBasicMaterial({
-      color: initialColors.structureTitanium,
+      color: initialColors.structureSlate,
       transparent: true,
       opacity: initialColors.ringOpacity3,
     });
     const ring3 = new THREE.Mesh(ring3Geo, ring3Mat);
-    ring3.rotation.y = Math.PI * 0.5;
+    ring3.rotation.y = Math.PI * 0.48;
+    ring3.rotation.x = Math.PI * 0.12;
     engineGroup.add(ring3);
 
-    // Kinetic Accelerator Coil (Torus Knot Rotor)
-    const knotGeo = new THREE.TorusKnotGeometry(2.8, 0.06, 160, 20, 2, 5);
-    const knotMat = new THREE.MeshBasicMaterial({
-      color: initialColors.primaryTeal,
+    // Whisper-Quiet Inner Architectural Geodesic Frame (leaves center emblem crisp)
+    const latticeGeo = new THREE.IcosahedronGeometry(2.35, 1);
+    const latticeMat = new THREE.MeshBasicMaterial({
+      color: initialColors.structureSlate,
       wireframe: true,
       transparent: true,
-      opacity: initialColors.knotOpacity,
+      opacity: initialColors.latticeOpacity,
     });
-    const knotMesh = new THREE.Mesh(knotGeo, knotMat);
-    engineGroup.add(knotMesh);
+    const latticeMesh = new THREE.Mesh(latticeGeo, latticeMat);
+    engineGroup.add(latticeMesh);
 
-    // Polyhedral Neural Quantum Core: Outer Icosahedron Wireframe Cage
-    const coreGeo = new THREE.IcosahedronGeometry(1.6, 1);
-    const coreMat = new THREE.MeshBasicMaterial({
-      color: initialColors.coreEmissive,
-      wireframe: true,
-      transparent: true,
-      opacity: initialColors.coreCageOpacity,
-    });
-    const coreCage = new THREE.Mesh(coreGeo, coreMat);
-    engineGroup.add(coreCage);
+    // 3 Symmetrical Proposal Value Beacons (Node Core + Soft Halo Ring)
+    const pillarColors = [
+      initialColors.primaryTeal,
+      initialColors.secondaryAmber,
+      initialColors.accentRose,
+    ];
+    const beaconGeo = new THREE.SphereGeometry(0.085, 16, 16);
+    const haloGeo = new THREE.RingGeometry(0.15, 0.185, 32);
+    const beaconNodes: {
+      group: THREE.Group;
+      coreMat: THREE.MeshBasicMaterial;
+      halo: THREE.Mesh;
+      haloMat: THREE.MeshBasicMaterial;
+      baseAngle: number;
+    }[] = [];
 
-    // Polyhedral Neural Quantum Core: Inner Glowing Octahedron Nucleus
-    const nucleusGeo = new THREE.OctahedronGeometry(0.7, 0);
-    const nucleusMat = new THREE.MeshBasicMaterial({
-      color: initialColors.secondaryAmber,
-      wireframe: true,
-      transparent: true,
-      opacity: initialColors.nucleusOpacity,
-    });
-    const nucleus = new THREE.Mesh(nucleusGeo, nucleusMat);
-    engineGroup.add(nucleus);
-
-    // 8 Orbiting Commercial Relay Satellites
-    const nodeCount = 8;
-    const nodeGeo = new THREE.SphereGeometry(0.12, 16, 16);
-    const nodeMat = new THREE.MeshBasicMaterial({
-      color: initialColors.secondaryAmber,
-      transparent: true,
-      opacity: 0.95,
-    });
-    const nodes: THREE.Mesh[] = [];
-    for (let i = 0; i < nodeCount; i++) {
-      const node = new THREE.Mesh(nodeGeo, nodeMat);
-      engineGroup.add(node);
-      nodes.push(node);
+    // Align triad phases near top-right (0), bottom-right (1), bottom-left (2)
+    const triadAngles = [Math.PI * 0.22, -Math.PI * 0.28, Math.PI * 1.12];
+    for (let i = 0; i < 3; i++) {
+      const group = new THREE.Group();
+      const coreMat = new THREE.MeshBasicMaterial({
+        color: pillarColors[i],
+        transparent: true,
+        opacity: 0.72,
+      });
+      const core = new THREE.Mesh(beaconGeo, coreMat);
+      const haloMat = new THREE.MeshBasicMaterial({
+        color: pillarColors[i],
+        side: THREE.DoubleSide,
+        transparent: true,
+        opacity: 0.35,
+      });
+      const halo = new THREE.Mesh(haloGeo, haloMat);
+      group.add(core);
+      group.add(halo);
+      engineGroup.add(group);
+      beaconNodes.push({
+        group,
+        coreMat,
+        halo,
+        haloMat,
+        baseAngle: triadAngles[i],
+      });
     }
 
-    // Volumetric Holographic Particle Mesh (260 procedural data coordinates)
+    // Harmonic Fibonacci Particle Shell + Subtle Magnetic Dispersion
     const particleCount = prefersReducedMotion
       ? 60
       : intensity === 'quiet'
-        ? 100
+        ? 95
         : intensity === 'cinematic'
-          ? 180
-          : 260;
+          ? 150
+          : 210;
 
     const particlePositions = new Float32Array(particleCount * 3);
+    const particleBase = new Float32Array(particleCount * 3);
     const particleColors = new Float32Array(particleCount * 3);
     const particleColorSeeds = new Float32Array(particleCount);
+    const particlePhases = new Float32Array(particleCount);
 
+    const goldenAngle = Math.PI * (3 - Math.sqrt(5));
     for (let i = 0; i < particleCount; i++) {
       const i3 = i * 3;
-      const radius = 2.2 + Math.random() * 5.3;
-      const theta = Math.random() * Math.PI * 2;
-      const phi = (Math.random() - 0.5) * Math.PI;
+      const t = particleCount > 1 ? i / (particleCount - 1) : 0.5;
+      const y = 1 - t * 2;
+      const radialSlice = Math.sqrt(Math.max(0, 1 - y * y));
+      const theta = goldenAngle * i;
+      const shellJitter = 4.05 + ((i * 73) % 100) * 0.014;
 
-      particlePositions[i3] = radius * Math.cos(theta) * Math.cos(phi);
-      particlePositions[i3 + 1] = radius * Math.sin(phi);
-      particlePositions[i3 + 2] = radius * Math.sin(theta) * Math.cos(phi);
+      const x = Math.cos(theta) * radialSlice * shellJitter;
+      const py = y * shellJitter;
+      const z = Math.sin(theta) * radialSlice * shellJitter;
 
-      const seed = Math.random();
+      particleBase[i3] = x;
+      particleBase[i3 + 1] = py;
+      particleBase[i3 + 2] = z;
+      particlePositions[i3] = x;
+      particlePositions[i3 + 1] = py;
+      particlePositions[i3 + 2] = z;
+
+      particlePhases[i] = (i * 0.37) % (Math.PI * 2);
+
+      const seed = (i * 0.6180339887) % 1;
       particleColorSeeds[i] = seed;
-      const col = seed > 0.6
+      const col = seed > 0.55
         ? initialColors.primaryTeal
-        : seed > 0.35
+        : seed > 0.25
           ? initialColors.secondaryAmber
           : initialColors.accentRose;
 
@@ -216,7 +271,9 @@ export default function EmergenceCommercialEngine3D({
     particleGeo.setAttribute('color', new THREE.BufferAttribute(particleColors, 3));
 
     const particleMat = new THREE.PointsMaterial({
-      size: 0.12,
+      size: glowTexture ? 0.22 : 0.09,
+      map: glowTexture,
+      alphaTest: 0.01,
       vertexColors: true,
       transparent: true,
       opacity: initialColors.particleOpacity,
@@ -226,7 +283,48 @@ export default function EmergenceCommercialEngine3D({
     const particleCloud = new THREE.Points(particleGeo, particleMat);
     engineGroup.add(particleCloud);
 
-    // In-Place Dynamic Theme Update Subroutine
+    // Subtle Constellation Filaments connecting proximate Fibonacci shell points
+    const filamentCoords: number[] = [];
+    const maxConnections = 42;
+    for (let i = 0; i < particleCount && filamentCoords.length / 6 < maxConnections; i += 4) {
+      const ix = particleBase[i * 3];
+      const iy = particleBase[i * 3 + 1];
+      const iz = particleBase[i * 3 + 2];
+      let nearestIdx = -1;
+      let nearestDistSq = Infinity;
+
+      for (let j = i + 1; j < particleCount; j++) {
+        const dx = particleBase[j * 3] - ix;
+        const dy = particleBase[j * 3 + 1] - iy;
+        const dz = particleBase[j * 3 + 2] - iz;
+        const distSq = dx * dx + dy * dy + dz * dz;
+        if (distSq > 0.45 && distSq < 2.9 && distSq < nearestDistSq) {
+          nearestDistSq = distSq;
+          nearestIdx = j;
+        }
+      }
+
+      if (nearestIdx !== -1) {
+        filamentCoords.push(
+          ix, iy, iz,
+          particleBase[nearestIdx * 3],
+          particleBase[nearestIdx * 3 + 1],
+          particleBase[nearestIdx * 3 + 2]
+        );
+      }
+    }
+
+    const filamentGeo = new THREE.BufferGeometry();
+    filamentGeo.setAttribute('position', new THREE.Float32BufferAttribute(filamentCoords, 3));
+    const filamentMat = new THREE.LineBasicMaterial({
+      color: initialColors.filamentColor,
+      transparent: true,
+      opacity: initialColors.filamentOpacity,
+    });
+    const filamentLines = new THREE.LineSegments(filamentGeo, filamentMat);
+    particleCloud.add(filamentLines);
+
+    // Dynamic In-Place Theme Recoloring
     const updateThemeMaterials = (activeTheme: 'dark' | 'light') => {
       const isLight = activeTheme === 'light';
       const colors = getThemeColors(isLight);
@@ -239,40 +337,37 @@ export default function EmergenceCommercialEngine3D({
       ring2Mat.opacity = colors.ringOpacity2;
       ring2Mat.needsUpdate = true;
 
-      ring3Mat.color.copy(colors.structureTitanium);
+      ring3Mat.color.copy(colors.structureSlate);
       ring3Mat.opacity = colors.ringOpacity3;
       ring3Mat.needsUpdate = true;
 
-      knotMat.color.copy(colors.primaryTeal);
-      knotMat.opacity = colors.knotOpacity;
-      knotMat.needsUpdate = true;
+      latticeMat.color.copy(colors.structureSlate);
+      latticeMat.opacity = colors.latticeOpacity;
+      latticeMat.needsUpdate = true;
 
-      coreMat.color.copy(colors.coreEmissive);
-      coreMat.opacity = colors.coreCageOpacity;
-      coreMat.needsUpdate = true;
+      filamentMat.color.copy(colors.filamentColor);
+      filamentMat.opacity = colors.filamentOpacity;
+      filamentMat.needsUpdate = true;
 
-      nucleusMat.color.copy(colors.secondaryAmber);
-      nucleusMat.opacity = colors.nucleusOpacity;
-      nucleusMat.needsUpdate = true;
-
-      nodeMat.color.copy(colors.secondaryAmber);
-      nodeMat.opacity = isLight ? 0.95 : 0.9;
-      nodeMat.needsUpdate = true;
+      const themeBeaconColors = [colors.primaryTeal, colors.secondaryAmber, colors.accentRose];
+      beaconNodes.forEach((node, idx) => {
+        node.coreMat.color.copy(themeBeaconColors[idx]);
+        node.haloMat.color.copy(themeBeaconColors[idx]);
+      });
 
       particleMat.blending = colors.blending;
       particleMat.opacity = colors.particleOpacity;
       particleMat.needsUpdate = true;
 
-      // Update particle vertex colors buffer
       const colAttr = particleGeo.getAttribute('color') as THREE.BufferAttribute | undefined;
       if (colAttr) {
         const arr = colAttr.array as Float32Array;
         for (let i = 0; i < particleCount; i++) {
           const i3 = i * 3;
           const seed = particleColorSeeds[i];
-          const col = seed > 0.6
+          const col = seed > 0.55
             ? colors.primaryTeal
-            : seed > 0.35
+            : seed > 0.25
               ? colors.secondaryAmber
               : colors.accentRose;
           arr[i3] = col.r;
@@ -286,17 +381,35 @@ export default function EmergenceCommercialEngine3D({
     themeUpdaterRef.current = updateThemeMaterials;
     updateThemeMaterials(themeRef.current);
 
-    // 3. Decoupled Pointer Parallax & Impulse Acceleration
-    const mouse = { x: 0, y: 0, targetX: 0, targetY: 0, impulse: 1.0 };
-    let hasPointerMoved = false;
+    // 3. Weighted Pointer Parallax & Cursor Magnetism
+    const mouse = {
+      x: 0,
+      y: 0,
+      targetX: 0,
+      targetY: 0,
+      rawX: 0,
+      rawY: 0,
+      smoothRawX: 0,
+      smoothRawY: 0,
+      energy: 0,
+    };
     let lastPointerX = 0;
     let lastPointerY = 0;
+    let hasPointerMoved = false;
+
+    const clamp = (val: number, min: number, max: number) => Math.max(min, Math.min(max, val));
 
     const handlePointerMove = (e: PointerEvent) => {
-      const normX = (e.clientX / (window.innerWidth || 1)) * 2 - 1;
-      const normY = -(e.clientY / (window.innerHeight || 1)) * 2 + 1;
-      mouse.targetX = normX * 0.45;
-      mouse.targetY = normY * 0.35;
+      if (!Number.isFinite(e.clientX) || !Number.isFinite(e.clientY)) return;
+      const vw = window.innerWidth || 1;
+      const vh = window.innerHeight || 1;
+      const normX = clamp((e.clientX / vw) * 2 - 1, -1, 1);
+      const normY = clamp(-(e.clientY / vh) * 2 + 1, -1, 1);
+
+      mouse.targetX = normX * 0.24;
+      mouse.targetY = normY * 0.18;
+      mouse.rawX = normX * 4.5;
+      mouse.rawY = normY * 4.5;
 
       if (!hasPointerMoved) {
         hasPointerMoved = true;
@@ -305,26 +418,24 @@ export default function EmergenceCommercialEngine3D({
         return;
       }
 
-      const deltaX = Math.abs(e.clientX - lastPointerX);
-      const deltaY = Math.abs(e.clientY - lastPointerY);
+      const delta = Math.abs(e.clientX - lastPointerX) + Math.abs(e.clientY - lastPointerY);
       lastPointerX = e.clientX;
       lastPointerY = e.clientY;
-
-      mouse.impulse = Math.min(mouse.impulse + (deltaX + deltaY) * 0.0025, 2.2);
+      mouse.energy = Math.min(mouse.energy + delta * 0.0012, 0.35);
     };
 
     if (typeof window !== 'undefined') {
       window.addEventListener('pointermove', handlePointerMove, { passive: true });
     }
 
-    // 4. Responsive Framing with Clamped DPR & ResizeObserver
+    // 4. Responsive Framing with ResizeObserver
     const handleResize = () => {
       if (!container || !renderer) return;
       const w = container.clientWidth || 600;
       const h = container.clientHeight || 600;
       const currentAspect = w / h;
       camera.aspect = currentAspect;
-      camera.position.z = currentAspect < 1 ? 16.5 / currentAspect : 16.5;
+      camera.position.z = currentAspect < 1 ? 16.2 / currentAspect : 16.2;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h, false);
     };
@@ -334,7 +445,7 @@ export default function EmergenceCommercialEngine3D({
       resizeObserver.observe(container);
     }
 
-    // 5. Viewport Occlusion Detection (IntersectionObserver)
+    // 5. Viewport Occlusion Detection
     if (typeof IntersectionObserver !== 'undefined') {
       intersectionObserver = new IntersectionObserver(
         ([entry]) => {
@@ -372,14 +483,25 @@ export default function EmergenceCommercialEngine3D({
     canvas.addEventListener('webglcontextlost', handleContextLost, false);
     canvas.addEventListener('webglcontextrestored', handleContextRestored, false);
 
-    // 7. Kinetic Animation Loop
+    // 7. Calm Celestial Animation Loop
     const clock = new THREE.Clock();
     let lastTime = performance.now();
     let baseRotationY = 0;
-    let orbitPhase1 = 0;
-    let orbitPhase2 = 0;
-
+    let beaconDrift = 0;
+    let focusTiltX = 0;
+    let focusTiltY = 0;
+    let shellExpand = 1;
+    let horizonExpand = 1;
+    let cadenceMultiplier = 1;
+    let neuralIllumination = 0;
+    const beaconScales = [1, 1, 1];
     const scratchVector = new THREE.Vector3();
+
+    const pillarTargets = [
+      { x: -0.09, y: 0.14 },
+      { x: 0.11, y: 0.11 },
+      { x: 0.06, y: -0.16 },
+    ];
 
     const animate = () => {
       if (!isVisible || isContextLost) return;
@@ -390,59 +512,131 @@ export default function EmergenceCommercialEngine3D({
       lastTime = now;
       const elapsed = clock.getElapsedTime();
 
-      // Exponential dampening lerp
-      const factor = 1 - Math.exp(-6.0 * dt);
-      mouse.x += (mouse.targetX - mouse.x) * factor;
-      mouse.y += (mouse.targetY - mouse.y) * factor;
+      const damp = 1 - Math.exp(-4.2 * dt);
+      const moodDamp = 1 - Math.exp(-2.8 * dt);
+      mouse.x += (mouse.targetX - mouse.x) * damp;
+      mouse.y += (mouse.targetY - mouse.y) * damp;
+      mouse.smoothRawX += (mouse.rawX - mouse.smoothRawX) * damp;
+      mouse.smoothRawY += (mouse.rawY - mouse.smoothRawY) * damp;
+      mouse.energy *= Math.exp(-2.6 * dt);
 
-      // Exponential decay of cursor velocity impulse back to baseline 1.0
-      mouse.impulse += (1.0 - mouse.impulse) * (1 - Math.exp(-3.0 * dt));
+      const activeIdx = activePillarRef.current;
+      const targetTilt = activeIdx !== null && activeIdx >= 0 && activeIdx < 3
+        ? pillarTargets[activeIdx]
+        : { x: 0, y: 0 };
+      focusTiltX += (targetTilt.x - focusTiltX) * damp;
+      focusTiltY += (targetTilt.y - focusTiltY) * damp;
 
-      // Compound engine perspective tilt
-      baseRotationY += dt * 0.07 * mouse.impulse;
-      engineGroup.rotation.y = mouse.x + baseRotationY;
-      engineGroup.rotation.x = -mouse.y + Math.sin(elapsed * 0.25) * 0.06;
+      // Subtle mood targets:
+      // 0 (Expand): gently widens Fibonacci shell & outer horizon ring
+      // 1 (Automate): synchronizes meridian rings into harmonious precision cadence
+      // 2 (Augment): softly illuminates inner geodesic lattice & constellation filaments
+      const targetShellExpand = activeIdx === 0 ? 1.07 : 1.0;
+      const targetHorizonExpand = activeIdx === 0 ? 1.045 : 1.0;
+      const targetCadence = activeIdx === 1 ? 1.55 : 1.0;
+      const targetNeural = activeIdx === 2 ? 1.0 : 0.0;
 
-      // Gimbal sub-assembly kinetics
-      knotMesh.rotation.z += 0.005 * mouse.impulse;
-      knotMesh.rotation.y -= 0.003 * mouse.impulse;
-      ring1.rotation.z += 0.006 * mouse.impulse;
-      ring2.rotation.z -= 0.005 * mouse.impulse;
-      ring3.rotation.x += 0.002;
-      coreCage.rotation.x += 0.004;
-      coreCage.rotation.y += 0.006;
-      nucleus.rotation.y -= 0.01;
-      nucleus.rotation.z += 0.008;
-      particleCloud.rotation.y -= 0.0015;
+      shellExpand += (targetShellExpand - shellExpand) * moodDamp;
+      horizonExpand += (targetHorizonExpand - horizonExpand) * moodDamp;
+      cadenceMultiplier += (targetCadence - cadenceMultiplier) * moodDamp;
+      neuralIllumination += (targetNeural - neuralIllumination) * moodDamp;
 
-      // 8 Orbiting commercial relay satellites along gimbal ring coordinate planes
-      orbitPhase1 += dt * 0.75 * mouse.impulse;
-      orbitPhase2 -= dt * 0.65 * mouse.impulse;
+      // Calm, weighted celestial precession
+      baseRotationY += dt * 0.045;
+      engineGroup.rotation.y = mouse.x + focusTiltY + Math.sin(elapsed * 0.18) * 0.12;
+      engineGroup.rotation.x = -mouse.y + focusTiltX + Math.cos(elapsed * 0.14) * 0.05;
 
-      for (let i = 0; i < nodeCount; i++) {
-        const isRing1 = i < 4;
-        const ring = isRing1 ? ring1 : ring2;
-        const radius = isRing1 ? 4.8 : 5.4;
-        const phaseOffset = ((isRing1 ? i : i - 4) / 4) * Math.PI * 2;
-        const angle = (isRing1 ? orbitPhase1 : orbitPhase2) + phaseOffset;
+      ring1.rotation.z += dt * 0.065 * cadenceMultiplier;
+      ring2.rotation.z -= dt * 0.048 * cadenceMultiplier;
+      ring3.rotation.x += dt * 0.028 * cadenceMultiplier;
+      ring3.scale.setScalar(horizonExpand);
 
-        scratchVector.set(Math.cos(angle) * radius, Math.sin(angle) * radius, 0);
-        scratchVector.applyEuler(ring.rotation);
-        nodes[i].position.copy(scratchVector);
+      const targetRing1X = activeIdx === 1 ? Math.PI * 0.32 : Math.PI * 0.36;
+      const targetRing2X = activeIdx === 1 ? -Math.PI * 0.25 : -Math.PI * 0.31;
+      ring1.rotation.x += (targetRing1X - ring1.rotation.x) * moodDamp;
+      ring2.rotation.x += (targetRing2X - ring2.rotation.x) * moodDamp;
+
+      const isLightNow = themeRef.current === 'light';
+      const baseLatticeOp = isLightNow ? 0.1 : 0.07;
+      const baseFilamentOp = isLightNow ? 0.14 : 0.1;
+      latticeMat.opacity = baseLatticeOp + neuralIllumination * (isLightNow ? 0.09 : 0.08);
+      filamentMat.opacity = baseFilamentOp + neuralIllumination * (isLightNow ? 0.13 : 0.14);
+
+      latticeMesh.rotation.y = baseRotationY * 0.65;
+      latticeMesh.rotation.x = Math.sin(elapsed * 0.2) * 0.08;
+      particleCloud.rotation.y = baseRotationY * 0.5;
+      particleCloud.rotation.x = Math.sin(elapsed * 0.15) * 0.04;
+
+      // Update Fibonacci particle breathing, Expand radius, & cursor proximity halo bloom
+      const posAttr = particleGeo.getAttribute('position') as THREE.BufferAttribute | undefined;
+      if (posAttr) {
+        const arr = posAttr.array as Float32Array;
+        const influenceRadiusSq = 9.0;
+        for (let i = 0; i < particleCount; i++) {
+          const i3 = i * 3;
+          const bx = particleBase[i3];
+          const by = particleBase[i3 + 1];
+          const bz = particleBase[i3 + 2];
+
+          const harmonic = (1 + Math.sin(elapsed * 0.7 + particlePhases[i]) * 0.022) * shellExpand;
+          let px = bx * harmonic;
+          let py = by * harmonic;
+          let pz = bz * harmonic;
+
+          if (hasPointerMoved) {
+            const dx = px - mouse.smoothRawX;
+            const dy = py - mouse.smoothRawY;
+            const distSq = dx * dx + dy * dy;
+            if (distSq < influenceRadiusSq) {
+              const strength = (1 - distSq / influenceRadiusSq) * (0.14 + mouse.energy * 0.35);
+              px += bx * strength * 0.06;
+              py += by * strength * 0.06;
+              pz += bz * strength * 0.06;
+            }
+          }
+
+          arr[i3] = px;
+          arr[i3 + 1] = py;
+          arr[i3 + 2] = pz;
+        }
+        posAttr.needsUpdate = true;
+      }
+
+      // Position & pulse the 3 proposal beacons along the primary meridian
+      beaconDrift += dt * 0.14;
+      for (let i = 0; i < beaconNodes.length; i++) {
+        const node = beaconNodes[i];
+        const angle = node.baseAngle + Math.sin(beaconDrift + i * 2.1) * 0.14;
+        scratchVector.set(Math.cos(angle) * 4.55, Math.sin(angle) * 4.55, 0);
+        scratchVector.applyEuler(ring1.rotation);
+        node.group.position.copy(scratchVector);
+        node.halo.lookAt(camera.position);
+
+        const isFocused = activeIdx === i;
+        const targetScale = isFocused ? 1.55 : 1.0;
+        beaconScales[i] += (targetScale - beaconScales[i]) * (1 - Math.exp(-6.0 * dt));
+        node.halo.scale.setScalar(beaconScales[i] + Math.sin(elapsed * 2.2 + i) * 0.06);
+        node.haloMat.opacity += ((isFocused ? 0.88 : 0.32) - node.haloMat.opacity) * (1 - Math.exp(-6.0 * dt));
+        node.coreMat.opacity += ((isFocused ? 1.0 : 0.68) - node.coreMat.opacity) * (1 - Math.exp(-6.0 * dt));
       }
 
       renderer.render(scene, camera);
     };
 
     if (prefersReducedMotion) {
-      // Static isometric hero perspective
-      engineGroup.rotation.set(0.28, 0.42, 0);
+      engineGroup.rotation.set(0.18, 0.28, 0);
+      for (let i = 0; i < beaconNodes.length; i++) {
+        const node = beaconNodes[i];
+        scratchVector.set(Math.cos(node.baseAngle) * 4.55, Math.sin(node.baseAngle) * 4.55, 0);
+        scratchVector.applyEuler(ring1.rotation);
+        node.group.position.copy(scratchVector);
+      }
       renderer.render(scene, camera);
     } else {
       animationId = requestAnimationFrame(animate);
     }
 
-    // 8. Deep Recursive Garbage Collection and Explicit Disposal on Unmount
+    // 8. Recursive Disposal on Unmount
     return () => {
       if (animationId) {
         cancelAnimationFrame(animationId);
@@ -456,22 +650,23 @@ export default function EmergenceCommercialEngine3D({
       if (resizeObserver) resizeObserver.disconnect();
       if (intersectionObserver) intersectionObserver.disconnect();
 
-      // Deep recursive scene traversal disposal
       scene.traverse((object) => {
-        if ((object as THREE.Mesh).isMesh || (object as THREE.Points).isPoints) {
-          const mesh = object as THREE.Mesh | THREE.Points;
-          if (mesh.geometry) {
-            mesh.geometry.dispose();
-          }
-          if (mesh.material) {
-            if (Array.isArray(mesh.material)) {
-              mesh.material.forEach((m) => m.dispose());
-            } else {
-              mesh.material.dispose();
-            }
+        const renderable = object as THREE.Mesh | THREE.Points | THREE.LineSegments;
+        if (renderable.geometry) {
+          renderable.geometry.dispose();
+        }
+        if (renderable.material) {
+          if (Array.isArray(renderable.material)) {
+            renderable.material.forEach((m) => m.dispose());
+          } else {
+            renderable.material.dispose();
           }
         }
       });
+
+      if (glowTexture) {
+        glowTexture.dispose();
+      }
 
       renderer.dispose();
       renderer.forceContextLoss();
@@ -482,7 +677,6 @@ export default function EmergenceCommercialEngine3D({
     };
   }, [intensity]);
 
-  // Reactive theme prop listener triggering dynamic in-place material update
   useEffect(() => {
     if (themeUpdaterRef.current) {
       themeUpdaterRef.current(theme);

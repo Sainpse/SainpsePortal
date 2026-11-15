@@ -52,6 +52,12 @@ const GUARANTEE_CARDS: GuaranteeCard[] = [
 
 const FAQ_ITEMS: FaqItem[] = [
   {
+    id: 'faq-aadd',
+    question: 'Why are service prices 90% lower under the AI-Assisted Development Discount (AADD)?',
+    answer:
+      'Advances in AI-assisted coding, automated verification harnesses, and research pipelines from our Augmented Intelligence lab have dramatically compressed engineering boilerplate and delivery hours. For the next 6 months (Nov 2026 – May 2027), we are passing 90% of that cost reduction directly to clients while keeping Principal South African architects leading every scope, security check, and milestone.',
+  },
+  {
     id: 'faq-ip',
     question: 'Who owns the software, source code, and intellectual property?',
     answer:
@@ -99,7 +105,7 @@ const EXECUTIVE_SUMMARY_TEXT = [
   '4. Full Staff Training, Documentation & Zero Vendor Lock-In',
   '',
   'PRICING & TIMELINES:',
-  'Transparent ZAR project estimates (typical first working versions delivered in 2–4 weeks; full core builds in 8–12 weeks).',
+  '6-Month AI-Assisted Development Discount (AADD): 90% off standard ZAR rates (e.g. R14,000–R17,000 MVP builds vs. R144,000–R175,000 standard; 2–4 weeks first version).',
   '',
   'DIRECT SENIOR TEAM CONTACT:',
   'WhatsApp Direct: +27 74 944 2626 (https://wa.me/27749442626)',
