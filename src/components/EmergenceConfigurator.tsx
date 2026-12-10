@@ -241,13 +241,13 @@ export function EmergenceConfigurator({
                       key={item}
                       type="button"
                       onClick={() => toggleDeliverable(item)}
-                      className={`w-full flex items-center justify-between p-3.5 rounded-xl border text-left transition-colors cursor-pointer ${
+                      className={`w-full flex items-center justify-between gap-3 p-3.5 rounded-xl border text-left transition-colors cursor-pointer ${
                         isChecked
                           ? 'border-white/15 [.emergence-theme-light_&]:border-slate-200 bg-white/[0.03] [.emergence-theme-light_&]:bg-white text-white [.emergence-theme-light_&]:text-[#09111e]'
                           : 'border-white/5 [.emergence-theme-light_&]:border-slate-200/50 bg-transparent text-white/40 [.emergence-theme-light_&]:text-slate-400'
                       }`}
                     >
-                      <div className="flex items-center gap-3">
+                      <div className="flex items-center gap-3 min-w-0">
                         <div
                           className={`w-4 h-4 rounded border flex items-center justify-center transition-colors shrink-0 ${
                             isChecked
@@ -257,7 +257,7 @@ export function EmergenceConfigurator({
                         >
                           {isChecked && <Check className="w-3 h-3 stroke-[3]" />}
                         </div>
-                        <span className="text-sm font-medium">{item}</span>
+                        <span className="text-sm font-medium min-w-0">{item}</span>
                       </div>
                       <span className="text-[11px] tracking-wider text-teal-400 [.emergence-theme-light_&]:text-sky-700 font-bold shrink-0 ml-2">
                         {isChecked ? '[INCLUDED]' : '[OPTIONAL]'}

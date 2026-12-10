@@ -412,7 +412,7 @@ export function EmergenceCalculator({
                     key={addon.id}
                     type="button"
                     onClick={() => toggleAddon(addon.id)}
-                    className={`w-full flex items-center justify-between p-3.5 rounded-xl border text-left transition-colors cursor-pointer ${
+                    className={`w-full flex flex-col sm:flex-row sm:items-center sm:justify-between p-3.5 rounded-xl border text-left transition-colors cursor-pointer ${
                       isSelected
                         ? 'border-white/20 [.emergence-theme-light_&]:border-slate-300 bg-white/[0.04] [.emergence-theme-light_&]:bg-white text-white [.emergence-theme-light_&]:text-[#09111e]'
                         : 'border-white/5 [.emergence-theme-light_&]:border-slate-200 bg-transparent text-white/45 [.emergence-theme-light_&]:text-slate-500'
@@ -429,14 +429,14 @@ export function EmergenceCalculator({
                         {isSelected && <Check className="w-3 h-3 stroke-[3]" />}
                       </div>
                       <Icon className="w-4 h-4 text-white/60 [.emergence-theme-light_&]:text-slate-600 shrink-0" />
-                      <div>
+                      <div className="min-w-0 flex-1">
                         <div className="text-xs font-semibold">{addon.label}</div>
                         <div className="text-[11px] text-white/45 [.emergence-theme-light_&]:text-slate-500 leading-snug mt-0.5">
                           {addon.deliverables}
                         </div>
                       </div>
                     </div>
-                    <div className="text-right shrink-0 ml-3">
+                    <div className="text-left sm:text-right shrink-0 sm:ml-3 mt-2.5 sm:mt-0">
                       <del className="block text-[10px] text-white/40 [.emergence-theme-light_&]:text-slate-400 font-medium">
                         {addon.standardCostDescription}
                       </del>
