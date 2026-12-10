@@ -198,6 +198,7 @@ export default function Emergence() {
   const reduceMotion = useReducedMotion();
   const [scrollProgress, setScrollProgress] = useState(0);
   const [pazogenPreview, setPazogenPreview] = useState<'overview' | 'experience' | 'live'>('overview');
+  const [meterhubPreview, setMeterhubPreview] = useState<'overview' | 'live'>('overview');
   const [theme, setTheme] = useState<'dark' | 'light'>(() => {
     if (typeof window !== 'undefined') {
       try {
@@ -738,6 +739,80 @@ export default function Emergence() {
                       title="Live preview of the Pazogen website"
                       sandbox="allow-scripts allow-same-origin"
                       className={`pazogen-browser__iframe ${pazogenPreview === 'live' ? 'is-visible' : 'is-hidden'}`}
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div className="pazogen-grid pazogen-grid--reverse">
+                <div className="pazogen-copy">
+                  <p className="emergence-eyebrow"><span /> Client Work · Delivered</p>
+                  <h2>The Meter Hub</h2>
+                  <p className="pazogen-copy__statement">A precision instrumentation supplier needed more than a brochure — the entire platform was designed, built, and shipped from the ground up.</p>
+                  <div className="pazogen-proof">
+                    <div><small>Industry</small><strong>Flow, level, liquid analysis &amp; pressure instrumentation</strong></div>
+                    <div><small>What we delivered</small><strong>Full development — design, build &amp; deployment</strong></div>
+                    <div><small>Location</small><strong>Lonehill, Johannesburg</strong></div>
+                  </div>
+                  <p className="pazogen-copy__note">Real, live client work — carried from first architecture decision to production deployment.</p>
+                  <a href="https://themeterhub.co.za/" target="_blank" rel="noreferrer" className="emergence-button emergence-button--light">View the live site <ExternalLink /></a>
+                </div>
+                <div className="pazogen-browser">
+                  <div className="pazogen-browser__chrome">
+                    <i /><i /><i /><span>themeterhub.co.za</span>
+                    <div className="pazogen-preview-tabs" role="tablist" aria-label="The Meter Hub preview modes">
+                      <button
+                        type="button"
+                        role="tab"
+                        aria-selected={meterhubPreview === 'overview'}
+                        onClick={() => setMeterhubPreview('overview')}
+                        className={meterhubPreview === 'overview' ? 'is-active' : ''}
+                      >
+                        Overview &amp; Impact
+                      </button>
+                      <button
+                        type="button"
+                        role="tab"
+                        aria-selected={meterhubPreview === 'live'}
+                        onClick={() => setMeterhubPreview('live')}
+                        className={meterhubPreview === 'live' ? 'is-active' : ''}
+                      >
+                        Live Site Frame
+                      </button>
+                    </div>
+                    <a href="https://themeterhub.co.za/" target="_blank" rel="noreferrer" aria-label="Visit the live Meter Hub website"><ExternalLink /></a>
+                  </div>
+
+                  <div className="pazogen-browser__stage">
+                    {meterhubPreview === 'overview' ? (
+                      <div className="pazogen-showcase">
+                        <div className="pazogen-showcase__hero">
+                          <span className="pazogen-showcase__badge">
+                            <Globe className="w-3.5 h-3.5" />
+                            <span>THE METER HUB · INDUSTRIAL INSTRUMENTATION</span>
+                          </span>
+                          <h3>A full ground-up build for a precision instrumentation supplier — no template, no handover gaps.</h3>
+                          <p>Engineered end to end for a Johannesburg supplier of 80 GHz radar and ultrasonic level transmitters, flow meters, liquid analysis sensors, and online water quality stations.</p>
+                        </div>
+                        <div className="pazogen-showcase__metrics">
+                          <div><strong>100%</strong><span>Built From Scratch In-House</span></div>
+                          <div><strong>Full</strong><span>Design · Build · Deployment Ownership</span></div>
+                          <div><strong>5</strong><span>Instrumentation Categories Cataloged</span></div>
+                          <div><strong>Spec</strong><span>Driven Technical Inquiry Flow</span></div>
+                        </div>
+                        <div className="pazogen-showcase__foot">
+                          <span><ShieldCheck className="w-4 h-4" /> Production Live · Lonehill, Johannesburg</span>
+                          <a href="https://themeterhub.co.za/" target="_blank" rel="noreferrer">Open themeterhub.co.za <ExternalLink className="w-3.5 h-3.5" /></a>
+                        </div>
+                      </div>
+                    ) : null}
+
+                    <iframe
+                      src={import.meta.env.MODE === 'test' ? 'about:blank' : 'https://themeterhub.co.za/'}
+                      loading="lazy"
+                      title="Live preview of The Meter Hub website"
+                      sandbox="allow-scripts allow-same-origin"
+                      className={`pazogen-browser__iframe ${meterhubPreview === 'live' ? 'is-visible' : 'is-hidden'}`}
                     />
                   </div>
                 </div>

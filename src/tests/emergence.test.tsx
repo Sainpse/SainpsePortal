@@ -506,9 +506,9 @@ describe('Emergence full route new sections & Pazogen showcase', () => {
     expect(screen.getByRole('heading', { level: 2, name: 'Pazogen' })).toBeInTheDocument();
     expect(screen.getByTitle('Live preview of the Pazogen website')).toBeInTheDocument();
 
-    const experienceTab = screen.getByRole('tab', { name: /modernized experience/i });
-    const overviewTab = screen.getByRole('tab', { name: /overview & impact/i });
-
+    const pazogenTabs = within(screen.getByRole('tablist', { name: /pazogen preview modes/i }));
+    const experienceTab = pazogenTabs.getByRole('tab', { name: /modernized experience/i });
+    const overviewTab = pazogenTabs.getByRole('tab', { name: /overview & impact/i });
     await user.click(experienceTab);
     expect(experienceTab).toHaveAttribute('aria-selected', 'true');
     expect(screen.getByText(/Industrial Solution Finder/i)).toBeInTheDocument();
