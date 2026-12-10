@@ -3192,3 +3192,1041 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .emergence-theme-light .via-sky-50\/40 {
   --tw-gradient-stops: var(--tw-gradient-from), rgba(40, 48, 44, 0.4) var(--tw-gradient-via-position), var(--tw-gradient-to);
 }
+
+/* ============================================================================
+   GRAPHITE LIGHT MODE — DESIGN SYSTEM v2
+   A designed sibling of the dark theme: continuous graphite backdrop with
+   teal/amber ambient glows, beveled elevated cards, gradient CTA buttons,
+   sunken input wells, gradient headline accents. Overrides everything above
+   via cascade order (equal-or-higher specificity, later in file).
+   ============================================================================ */
+
+/* --- 1. Tokens + ambient backdrop --------------------------------------- */
+.emergence-experience.emergence-theme-light,
+.emergence-theme-light .emergence-experience {
+  --em-amber: #e4bb56;
+  --em-amber-bright: #f2cd5e;
+  --em-teal: #13d9d1;
+  --em-ink: #171d1b;
+  --gl-line: rgba(255, 255, 255, 0.09);
+  --gl-line-2: rgba(255, 255, 255, 0.16);
+  --gl-text: #f2f6f4;
+  --gl-text-2: #c9d4cf;
+  --gl-text-3: #9daca5;
+  --gl-teal-ink: #04211e;
+  background:
+    radial-gradient(52rem 36rem at 84% -6%, rgba(19, 217, 209, 0.07), transparent 62%),
+    radial-gradient(46rem 34rem at 2% 76%, rgba(228, 187, 86, 0.05), transparent 60%),
+    radial-gradient(64rem 46rem at 50% 120%, rgba(19, 217, 209, 0.04), transparent 64%),
+    linear-gradient(180deg, #1a211e 0%, #171d1b 44%, #141a18 100%);
+  color: var(--gl-text);
+}
+
+.emergence-theme-light ::selection {
+  background: rgba(19, 217, 209, 0.3);
+  color: #f2f6f4;
+}
+
+.emergence-theme-light .emergence-experience :is(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid rgba(19, 217, 209, 0.7);
+  outline-offset: 2px;
+}
+
+.emergence-experience.emergence-theme-light .emergence-noise,
+.emergence-theme-light .emergence-noise {
+  opacity: 0.03;
+}
+
+/* --- 2. Header + navigation ---------------------------------------------- */
+.emergence-experience.emergence-theme-light .emergence-header,
+.emergence-theme-light .emergence-header {
+  background: rgba(23, 29, 27, 0.82);
+  backdrop-filter: blur(18px) saturate(1.25);
+  -webkit-backdrop-filter: blur(18px) saturate(1.25);
+  border-bottom-color: var(--gl-line);
+}
+
+.emergence-experience.emergence-theme-light .emergence-brand,
+.emergence-theme-light .emergence-brand {
+  color: var(--gl-text) !important;
+}
+
+.emergence-experience.emergence-theme-light .emergence-nav a,
+.emergence-theme-light .emergence-nav a {
+  color: var(--gl-text-2) !important;
+}
+
+.emergence-experience.emergence-theme-light .emergence-nav a:hover,
+.emergence-theme-light .emergence-nav a:hover {
+  color: #13d9d1 !important;
+}
+
+.emergence-experience.emergence-theme-light .emergence-nav__institute,
+.emergence-theme-light .emergence-nav__institute {
+  border-left-color: var(--gl-line-2);
+  color: #f2cd5e !important;
+}
+
+.emergence-experience.emergence-theme-light .emergence-header__menu,
+.emergence-theme-light .emergence-header__menu {
+  color: var(--gl-text) !important;
+  border-color: var(--gl-line-2);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.emergence-experience.emergence-theme-light .emergence-mobile-nav,
+.emergence-theme-light .emergence-mobile-nav {
+  background: rgba(20, 26, 24, 0.97);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom-color: var(--gl-line);
+}
+
+.emergence-experience.emergence-theme-light .emergence-mobile-nav a,
+.emergence-theme-light .emergence-mobile-nav a,
+.emergence-experience.emergence-theme-light .emergence-mobile-nav__member,
+.emergence-theme-light .emergence-mobile-nav__member {
+  color: var(--gl-text);
+  border-bottom-color: rgba(255, 255, 255, 0.07);
+}
+
+.emergence-experience.emergence-theme-light .emergence-theme-toggle,
+.emergence-theme-light .emergence-theme-toggle {
+  border-color: rgba(19, 217, 209, 0.4);
+  background: rgba(19, 217, 209, 0.08);
+  color: #2ce4dc;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.emergence-experience.emergence-theme-light .emergence-theme-toggle:hover,
+.emergence-theme-light .emergence-theme-toggle:hover {
+  background: #13d9d1;
+  border-color: #13d9d1;
+  color: #04211e;
+  box-shadow: 0 8px 24px -8px rgba(19, 217, 209, 0.5);
+}
+
+/* --- 3. Buttons ------------------------------------------------------------ */
+.emergence-experience.emergence-theme-light .emergence-button,
+.emergence-theme-light .emergence-button {
+  background: linear-gradient(135deg, #40e6de 0%, #10bdb5 100%);
+  border-color: rgba(19, 217, 209, 0.8);
+  color: #04211e;
+  box-shadow:
+    0 12px 30px -12px rgba(19, 217, 209, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.emergence-experience.emergence-theme-light .emergence-button:hover:not(:disabled),
+.emergence-theme-light .emergence-button:hover:not(:disabled) {
+  background: linear-gradient(135deg, #66f2ea 0%, #23d9d1 100%);
+  box-shadow:
+    0 18px 44px -12px rgba(19, 217, 209, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+
+.emergence-experience.emergence-theme-light .emergence-button--ghost,
+.emergence-theme-light .emergence-button--ghost {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.045);
+  color: var(--gl-text);
+  box-shadow: none;
+}
+
+.emergence-experience.emergence-theme-light .emergence-button--ghost:hover:not(:disabled),
+.emergence-theme-light .emergence-button--ghost:hover:not(:disabled) {
+  border-color: rgba(19, 217, 209, 0.55);
+  background: rgba(19, 217, 209, 0.08);
+  color: #5ceee7;
+}
+
+.emergence-experience.emergence-theme-light .emergence-button--whatsapp,
+.emergence-theme-light .emergence-button--whatsapp {
+  background: #25d366;
+  border-color: rgba(37, 211, 102, 0.85);
+  color: #052e12;
+  box-shadow:
+    0 12px 30px -12px rgba(37, 211, 102, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+
+.emergence-experience.emergence-theme-light .emergence-button--whatsapp:hover:not(:disabled),
+.emergence-theme-light .emergence-button--whatsapp:hover:not(:disabled) {
+  background: #3adf78;
+  box-shadow: 0 18px 44px -12px rgba(37, 211, 102, 0.55);
+}
+
+.emergence-experience.emergence-theme-light .emergence-button--light,
+.emergence-theme-light .emergence-button--light {
+  background: #eef3f0;
+  border-color: rgba(19, 217, 209, 0.45);
+  color: #07110f;
+}
+
+.emergence-experience.emergence-theme-light .emergence-text-link,
+.emergence-theme-light .emergence-text-link {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.emergence-experience.emergence-theme-light .emergence-text-link:hover,
+.emergence-theme-light .emergence-text-link:hover {
+  color: #f2cd5e;
+}
+
+/* --- 4. Typography --------------------------------------------------------- */
+.emergence-experience.emergence-theme-light .emergence-hero__copy h1,
+.emergence-theme-light .emergence-hero__copy h1 {
+  color: var(--gl-text);
+}
+
+.emergence-experience.emergence-theme-light .emergence-hero__copy h1 em,
+.emergence-theme-light .emergence-hero__copy h1 em {
+  background: linear-gradient(92deg, #2ce4dc 10%, #13d9d1 45%, #f2cd5e 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.emergence-experience.emergence-theme-light .emergence-section-title,
+.emergence-theme-light .emergence-section-title {
+  color: var(--gl-text);
+}
+
+.emergence-experience.emergence-theme-light .emergence-section-title em,
+.emergence-theme-light .emergence-section-title em {
+  color: #2ce4dc;
+}
+
+.emergence-experience.emergence-theme-light .emergence-hero__lede,
+.emergence-theme-light .emergence-hero__lede,
+.emergence-experience.emergence-theme-light .emergence-section-lede,
+.emergence-theme-light .emergence-section-lede {
+  color: var(--gl-text-2);
+}
+
+.emergence-experience.emergence-theme-light .emergence-eyebrow,
+.emergence-theme-light .emergence-eyebrow {
+  color: #2ce4dc;
+}
+
+.emergence-experience.emergence-theme-light .emergence-eyebrow > span,
+.emergence-theme-light .emergence-eyebrow > span {
+  background: linear-gradient(90deg, #13d9d1, #f2cd5e);
+}
+
+.emergence-experience.emergence-theme-light .emergence-hero__signal,
+.emergence-theme-light .emergence-hero__signal {
+  border-top-color: var(--gl-line);
+  color: var(--gl-text-3);
+}
+
+.emergence-experience.emergence-theme-light .emergence-hero__signal strong,
+.emergence-theme-light .emergence-hero__signal strong {
+  color: var(--gl-text);
+}
+
+.emergence-experience.emergence-theme-light .emergence-ghost,
+.emergence-theme-light .emergence-ghost {
+  -webkit-text-stroke: 1px rgba(19, 217, 209, 0.13);
+}
+
+.emergence-experience.emergence-theme-light .label-learn,
+.emergence-theme-light .label-learn {
+  color: #f2cd5e;
+}
+
+/* --- 5. Hero scene ---------------------------------------------------------- */
+.emergence-experience.emergence-theme-light .emergence-hero__void,
+.emergence-theme-light .emergence-hero__void {
+  background:
+    radial-gradient(circle at 72% 42%, rgba(19, 217, 209, 0.11) 0%, rgba(19, 217, 209, 0.035) 32%, transparent 62%);
+}
+
+.emergence-experience.emergence-theme-light .emergence-grid,
+.emergence-theme-light .emergence-grid {
+  opacity: 0.5;
+  background-image:
+    linear-gradient(rgba(19, 217, 209, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(19, 217, 209, 0.07) 1px, transparent 1px);
+  mask-image: linear-gradient(to bottom, black 30%, transparent 95%);
+  -webkit-mask-image: linear-gradient(to bottom, black 30%, transparent 95%);
+}
+
+.emergence-experience.emergence-theme-light .emergence-glow--teal,
+.emergence-theme-light .emergence-glow--teal {
+  background: rgba(19, 217, 209, 0.13);
+  filter: blur(10px);
+}
+
+.emergence-experience.emergence-theme-light .emergence-glow--amber,
+.emergence-theme-light .emergence-glow--amber {
+  background: rgba(228, 187, 86, 0.09);
+  filter: blur(10px);
+}
+
+.emergence-experience.emergence-theme-light .emergence-orbit,
+.emergence-theme-light .emergence-orbit,
+.emergence-experience.emergence-theme-light .emergence-hero__mark-wrap::before,
+.emergence-theme-light .emergence-hero__mark-wrap::before {
+  border-color: rgba(19, 217, 209, 0.2);
+}
+
+.emergence-experience.emergence-theme-light .emergence-orbit--b,
+.emergence-theme-light .emergence-orbit--b,
+.emergence-experience.emergence-theme-light .emergence-hero__mark-wrap::after,
+.emergence-theme-light .emergence-hero__mark-wrap::after {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.emergence-experience.emergence-theme-light .emergence-hero__mark-halo,
+.emergence-theme-light .emergence-hero__mark-halo {
+  background: radial-gradient(circle, rgba(19, 217, 209, 0.16) 0%, transparent 70%);
+}
+
+.emergence-experience.emergence-theme-light .emergence-mark-label,
+.emergence-theme-light .emergence-mark-label {
+  background: rgba(28, 35, 32, 0.92);
+  border-color: var(--gl-line-2);
+  box-shadow: 0 10px 28px -12px rgba(0, 0, 0, 0.6);
+  color: var(--gl-text-2);
+}
+
+.emergence-experience.emergence-theme-light .emergence-mark-label.is-active,
+.emergence-experience.emergence-theme-light .emergence-mark-label:hover,
+.emergence-theme-light .emergence-mark-label.is-active,
+.emergence-theme-light .emergence-mark-label:hover {
+  background: #232b28;
+  border-color: rgba(19, 217, 209, 0.55);
+  box-shadow: 0 14px 34px -12px rgba(19, 217, 209, 0.35);
+  color: #5ceee7;
+}
+
+/* --- 6. Ticker --------------------------------------------------------------- */
+.emergence-experience.emergence-theme-light .emergence-ticker,
+.emergence-theme-light .emergence-ticker {
+  background: rgba(18, 23, 21, 0.85);
+  border-block-color: var(--gl-line);
+}
+
+.emergence-experience.emergence-theme-light .emergence-ticker span,
+.emergence-theme-light .emergence-ticker span {
+  color: var(--gl-text-3);
+}
+
+/* --- 7. Card elevation system ------------------------------------------------ */
+.emergence-experience.emergence-theme-light .emergence-service-card,
+.emergence-theme-light .emergence-service-card,
+.emergence-experience.emergence-theme-light .process-card,
+.emergence-theme-light .process-card,
+.emergence-experience.emergence-theme-light .pazogen-highlight-card,
+.emergence-theme-light .pazogen-highlight-card,
+.emergence-experience.emergence-theme-light .pazogen-showcase__metrics > div,
+.emergence-theme-light .pazogen-showcase__metrics > div,
+.emergence-experience.emergence-theme-light .pazogen-journey-steps > div,
+.emergence-theme-light .pazogen-journey-steps > div {
+  background: linear-gradient(165deg, #262e2b 0%, #1f2724 100%);
+  border-color: var(--gl-line);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 22px 44px -26px rgba(0, 0, 0, 0.6);
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.emergence-experience.emergence-theme-light .emergence-service-card:hover,
+.emergence-theme-light .emergence-service-card:hover,
+.emergence-experience.emergence-theme-light .process-card:hover,
+.emergence-theme-light .process-card:hover,
+.emergence-experience.emergence-theme-light .pazogen-highlight-card:hover,
+.emergence-theme-light .pazogen-highlight-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(19, 217, 209, 0.4);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 30px 56px -26px rgba(0, 0, 0, 0.65),
+    0 0 0 1px rgba(19, 217, 209, 0.12),
+    0 12px 40px -18px rgba(19, 217, 209, 0.28);
+}
+
+.emergence-experience.emergence-theme-light .emergence-service-card,
+.emergence-theme-light .emergence-service-card,
+.emergence-experience.emergence-theme-light .process-card,
+.emergence-theme-light .process-card,
+.emergence-experience.emergence-theme-light .pazogen-highlight-card,
+.emergence-theme-light .pazogen-highlight-card {
+  color: var(--gl-text);
+}
+
+.emergence-experience.emergence-theme-light .emergence-service-card__watermark,
+.emergence-theme-light .emergence-service-card__watermark {
+  -webkit-text-stroke-color: rgba(255, 255, 255, 0.055);
+}
+
+.emergence-experience.emergence-theme-light .emergence-service-card__top span,
+.emergence-theme-light .emergence-service-card__top span {
+  color: rgba(255, 255, 255, 0.38);
+}
+
+.emergence-experience.emergence-theme-light .emergence-service-card > p,
+.emergence-theme-light .emergence-service-card > p,
+.emergence-experience.emergence-theme-light .process-card p,
+.emergence-theme-light .process-card p,
+.emergence-experience.emergence-theme-light .pazogen-highlight-card p,
+.emergence-theme-light .pazogen-highlight-card p {
+  color: var(--gl-text-2);
+}
+
+.emergence-experience.emergence-theme-light .emergence-service-card li,
+.emergence-theme-light .emergence-service-card li {
+  color: #dfe7e3;
+}
+
+.emergence-experience.emergence-theme-light .emergence-service-card button,
+.emergence-theme-light .emergence-service-card button {
+  border-top-color: var(--gl-line);
+  color: var(--gl-text);
+}
+
+.emergence-experience.emergence-theme-light .emergence-service-card__outcome,
+.emergence-theme-light .emergence-service-card__outcome {
+  background: rgba(19, 217, 209, 0.07);
+  border-color: rgba(19, 217, 209, 0.22);
+  color: #2ce4dc;
+}
+
+.emergence-experience.emergence-theme-light .service-consulting .emergence-service-card__outcome,
+.emergence-theme-light .service-consulting .emergence-service-card__outcome {
+  background: rgba(228, 187, 86, 0.07);
+  border-color: rgba(228, 187, 86, 0.22);
+  color: #f2cd5e;
+}
+
+/* --- 8. Scene rhythm ----------------------------------------------------------- */
+.emergence-experience.emergence-theme-light .emergence-services,
+.emergence-theme-light .emergence-services {
+  background: linear-gradient(180deg, rgba(16, 21, 19, 0.5), rgba(16, 21, 19, 0) 55%);
+}
+
+.emergence-experience.emergence-theme-light .emergence-services__grid,
+.emergence-theme-light .emergence-services__grid,
+.emergence-experience.emergence-theme-light .process-grid,
+.emergence-theme-light .process-grid {
+  background: transparent;
+}
+
+.emergence-experience.emergence-theme-light .emergence-process,
+.emergence-theme-light .emergence-process {
+  background: linear-gradient(180deg, rgba(16, 21, 19, 0), rgba(16, 21, 19, 0.5) 60%);
+}
+
+.emergence-experience.emergence-theme-light .emergence-scene:not(:first-child),
+.emergence-theme-light .emergence-scene:not(:first-child) {
+  border-top-color: var(--gl-line);
+}
+
+.emergence-experience.emergence-theme-light .emergence-configurator-scene,
+.emergence-theme-light .emergence-configurator-scene,
+.emergence-experience.emergence-theme-light .emergence-calculator-scene,
+.emergence-theme-light .emergence-calculator-scene,
+.emergence-experience.emergence-theme-light .emergence-roi-scene,
+.emergence-theme-light .emergence-roi-scene,
+.emergence-experience.emergence-theme-light .emergence-timeline-scene,
+.emergence-theme-light .emergence-timeline-scene,
+.emergence-experience.emergence-theme-light .emergence-faq-scene,
+.emergence-theme-light .emergence-faq-scene {
+  background: transparent;
+}
+
+.emergence-experience.emergence-theme-light .configurator-scene__void,
+.emergence-theme-light .configurator-scene__void,
+.emergence-experience.emergence-theme-light .calculator-scene__void,
+.emergence-theme-light .calculator-scene__void,
+.emergence-experience.emergence-theme-light .roi-scene__void,
+.emergence-theme-light .roi-scene__void,
+.emergence-experience.emergence-theme-light .timeline-scene__void,
+.emergence-theme-light .timeline-scene__void,
+.emergence-experience.emergence-theme-light .faq-scene__void,
+.emergence-theme-light .faq-scene__void {
+  background: radial-gradient(circle at 20% 25%, rgba(19, 217, 209, 0.06), transparent 55%);
+}
+
+/* --- 9. Pazogen ------------------------------------------------------------------ */
+.emergence-experience.emergence-theme-light .pazogen-scene,
+.emergence-theme-light .pazogen-scene {
+  background: transparent;
+  color: var(--gl-text);
+}
+
+.emergence-experience.emergence-theme-light .pazogen-backdrop,
+.emergence-theme-light .pazogen-backdrop {
+  background: radial-gradient(circle at 80% 25%, rgba(19, 217, 209, 0.07), transparent 46%);
+}
+
+.emergence-experience.emergence-theme-light .pazogen-proof,
+.emergence-theme-light .pazogen-proof,
+.emergence-experience.emergence-theme-light .pazogen-proof > div,
+.emergence-theme-light .pazogen-proof > div {
+  border-color: var(--gl-line);
+}
+
+.emergence-experience.emergence-theme-light .pazogen-proof small,
+.emergence-theme-light .pazogen-proof small,
+.emergence-experience.emergence-theme-light .pazogen-copy__note,
+.emergence-theme-light .pazogen-copy__note,
+.emergence-experience.emergence-theme-light .pazogen-showcase__hero p,
+.emergence-theme-light .pazogen-showcase__hero p,
+.emergence-experience.emergence-theme-light .pazogen-journey-steps p,
+.emergence-theme-light .pazogen-journey-steps p,
+.emergence-experience.emergence-theme-light .pazogen-showcase__metrics span,
+.emergence-theme-light .pazogen-showcase__metrics span,
+.emergence-experience.emergence-theme-light .pazogen-showcase__foot,
+.emergence-theme-light .pazogen-showcase__foot {
+  color: var(--gl-text-3);
+}
+
+.emergence-experience.emergence-theme-light .pazogen-proof strong,
+.emergence-theme-light .pazogen-proof strong,
+.emergence-experience.emergence-theme-light .pazogen-showcase__hero h3,
+.emergence-theme-light .pazogen-showcase__hero h3,
+.emergence-experience.emergence-theme-light .pazogen-journey-steps strong,
+.emergence-theme-light .pazogen-journey-steps strong {
+  color: var(--gl-text);
+}
+
+.emergence-experience.emergence-theme-light .pazogen-browser,
+.emergence-theme-light .pazogen-browser {
+  background: linear-gradient(165deg, #262e2b 0%, #1f2724 100%);
+  border-color: var(--gl-line-2);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 34px 70px -30px rgba(0, 0, 0, 0.65);
+}
+
+.emergence-experience.emergence-theme-light .pazogen-browser__chrome,
+.emergence-theme-light .pazogen-browser__chrome {
+  background: #1a211f;
+  border-bottom-color: var(--gl-line);
+  color: var(--gl-text-2);
+}
+
+.emergence-experience.emergence-theme-light .pazogen-browser__chrome a,
+.emergence-theme-light .pazogen-browser__chrome a {
+  color: var(--gl-text-2);
+}
+
+.emergence-experience.emergence-theme-light .pazogen-browser__stage,
+.emergence-theme-light .pazogen-browser__stage {
+  background: linear-gradient(160deg, #232b28, #1c2320 70%, #181e1c);
+}
+
+.emergence-experience.emergence-theme-light .pazogen-preview-tabs button,
+.emergence-theme-light .pazogen-preview-tabs button {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: var(--gl-line-2);
+  color: var(--gl-text-3);
+}
+
+.emergence-experience.emergence-theme-light .pazogen-preview-tabs button.is-active,
+.emergence-theme-light .pazogen-preview-tabs button.is-active {
+  background: #13d9d1;
+  border-color: #13d9d1;
+  color: #04211e;
+}
+
+.emergence-experience.emergence-theme-light .pazogen-showcase__badge,
+.emergence-theme-light .pazogen-showcase__badge {
+  background: rgba(19, 217, 209, 0.07);
+  border-color: rgba(19, 217, 209, 0.25);
+  color: #2ce4dc;
+}
+
+.emergence-experience.emergence-theme-light .pazogen-showcase__metrics strong,
+.emergence-theme-light .pazogen-showcase__metrics strong,
+.emergence-experience.emergence-theme-light .pazogen-showcase__foot a,
+.emergence-theme-light .pazogen-showcase__foot a,
+.emergence-experience.emergence-theme-light .pazogen-highlight-card span,
+.emergence-theme-light .pazogen-highlight-card span {
+  color: #2ce4dc;
+}
+
+.emergence-experience.emergence-theme-light .pazogen-showcase__metrics > div:nth-child(even) strong,
+.emergence-theme-light .pazogen-showcase__metrics > div:nth-child(even) strong,
+.emergence-experience.emergence-theme-light .pazogen-highlight-card strong,
+.emergence-theme-light .pazogen-highlight-card strong {
+  color: #f2cd5e;
+}
+
+/* --- 10. Quote flow ------------------------------------------------------------------ */
+.emergence-experience.emergence-theme-light .emergence-quote-scene,
+.emergence-theme-light .emergence-quote-scene {
+  background: linear-gradient(180deg, rgba(16, 21, 19, 0.35), rgba(13, 18, 16, 0.85));
+}
+
+.emergence-experience.emergence-theme-light .quote-scene__void,
+.emergence-theme-light .quote-scene__void {
+  background: radial-gradient(circle at 78% 35%, rgba(19, 217, 209, 0.08) 0%, transparent 55%);
+}
+
+.emergence-experience.emergence-theme-light .emergence-quote-intro h2,
+.emergence-theme-light .emergence-quote-intro h2 {
+  color: var(--gl-text);
+}
+
+.emergence-experience.emergence-theme-light .emergence-quote-intro h2 em,
+.emergence-theme-light .emergence-quote-intro h2 em {
+  color: #2ce4dc;
+}
+
+.emergence-experience.emergence-theme-light .emergence-quote-intro > p:not(.emergence-eyebrow),
+.emergence-theme-light .emergence-quote-intro > p:not(.emergence-eyebrow) {
+  color: var(--gl-text-2);
+}
+
+.emergence-experience.emergence-theme-light .emergence-quote-intro > div,
+.emergence-theme-light .emergence-quote-intro > div {
+  border-top-color: var(--gl-line);
+}
+
+.emergence-experience.emergence-theme-light .emergence-quote-intro > div strong,
+.emergence-theme-light .emergence-quote-intro > div strong {
+  color: var(--gl-text);
+}
+
+.emergence-experience.emergence-theme-light .emergence-quote-intro > div small,
+.emergence-theme-light .emergence-quote-intro > div small,
+.emergence-experience.emergence-theme-light .quote-progress__meta,
+.emergence-theme-light .quote-progress__meta,
+.emergence-experience.emergence-theme-light .quote-step__heading p,
+.emergence-theme-light .quote-step__heading p,
+.emergence-experience.emergence-theme-light .quote-choice p,
+.emergence-theme-light .quote-choice p,
+.emergence-experience.emergence-theme-light .quote-privacy,
+.emergence-theme-light .quote-privacy {
+  color: var(--gl-text-3);
+}
+
+.emergence-experience.emergence-theme-light .emergence-quote,
+.emergence-theme-light .emergence-quote {
+  background: linear-gradient(165deg, #262e2b 0%, #1f2724 100%);
+  border-color: rgba(19, 217, 209, 0.3);
+  color: var(--gl-text);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 34px 80px -32px rgba(0, 0, 0, 0.7),
+    0 0 60px -30px rgba(19, 217, 209, 0.3);
+}
+
+.emergence-experience.emergence-theme-light .quote-progress__track,
+.emergence-theme-light .quote-progress__track {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.emergence-experience.emergence-theme-light .quote-step__heading h3,
+.emergence-theme-light .quote-step__heading h3 {
+  color: var(--gl-text);
+}
+
+.emergence-experience.emergence-theme-light .quote-choice,
+.emergence-theme-light .quote-choice {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: var(--gl-line-2);
+  color: var(--gl-text);
+  transition: border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.emergence-experience.emergence-theme-light .quote-choice:hover,
+.emergence-theme-light .quote-choice:hover {
+  border-color: rgba(19, 217, 209, 0.5);
+  background: rgba(19, 217, 209, 0.05);
+}
+
+.emergence-experience.emergence-theme-light .quote-choice.is-selected,
+.emergence-theme-light .quote-choice.is-selected {
+  border-color: #13d9d1;
+  background: rgba(19, 217, 209, 0.08);
+  box-shadow:
+    inset 0 0 0 1px rgba(19, 217, 209, 0.3),
+    0 10px 30px -14px rgba(19, 217, 209, 0.35);
+}
+
+.emergence-experience.emergence-theme-light .quote-selection-count,
+.emergence-theme-light .quote-selection-count {
+  background: rgba(228, 187, 86, 0.07);
+  border-color: rgba(228, 187, 86, 0.35);
+  color: var(--gl-text-2);
+}
+
+.emergence-experience.emergence-theme-light .quote-form-grid label > span,
+.emergence-theme-light .quote-form-grid label > span {
+  color: var(--gl-text);
+}
+
+.emergence-experience.emergence-theme-light .quote-form-grid label small,
+.emergence-theme-light .quote-form-grid label small {
+  color: var(--gl-text-3);
+}
+
+.emergence-experience.emergence-theme-light .quote-form-grid input,
+.emergence-theme-light .quote-form-grid input,
+.emergence-experience.emergence-theme-light .quote-form-grid select,
+.emergence-theme-light .quote-form-grid select,
+.emergence-experience.emergence-theme-light .quote-form-grid textarea,
+.emergence-theme-light .quote-form-grid textarea,
+.emergence-experience.emergence-theme-light .emergence-member-modal__form input,
+.emergence-theme-light .emergence-member-modal__form input {
+  background: #1a211f;
+  border-color: var(--gl-line-2);
+  color: var(--gl-text);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.35);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.emergence-experience.emergence-theme-light .quote-form-grid input:focus,
+.emergence-theme-light .quote-form-grid input:focus,
+.emergence-experience.emergence-theme-light .quote-form-grid select:focus,
+.emergence-theme-light .quote-form-grid select:focus,
+.emergence-experience.emergence-theme-light .quote-form-grid textarea:focus,
+.emergence-theme-light .quote-form-grid textarea:focus,
+.emergence-experience.emergence-theme-light .emergence-member-modal__form input:focus,
+.emergence-theme-light .emergence-member-modal__form input:focus {
+  border-color: rgba(19, 217, 209, 0.6);
+  box-shadow:
+    inset 0 2px 8px rgba(0, 0, 0, 0.35),
+    0 0 0 3px rgba(19, 217, 209, 0.14);
+  outline: none;
+}
+
+.emergence-experience.emergence-theme-light .quote-review,
+.emergence-theme-light .quote-review,
+.emergence-experience.emergence-theme-light .quote-review__row,
+.emergence-theme-light .quote-review__row {
+  border-color: var(--gl-line);
+}
+
+.emergence-experience.emergence-theme-light .quote-review__row strong,
+.emergence-theme-light .quote-review__row strong {
+  color: var(--gl-text);
+}
+
+.emergence-experience.emergence-theme-light .quote-review__row button,
+.emergence-theme-light .quote-review__row button {
+  color: var(--gl-text-3);
+}
+
+.emergence-experience.emergence-theme-light .quote-review__row button:hover,
+.emergence-theme-light .quote-review__row button:hover {
+  color: #2ce4dc;
+}
+
+.emergence-experience.emergence-theme-light .quote-error,
+.emergence-theme-light .quote-error,
+.emergence-experience.emergence-theme-light .emergence-member-modal__error,
+.emergence-theme-light .emergence-member-modal__error {
+  background: rgba(228, 187, 86, 0.08);
+  border-color: rgba(228, 187, 86, 0.45);
+  color: #f9df7d;
+}
+
+/* --- 11. AADD campaign + pricing + proposal readout ------------------------------------ */
+.emergence-theme-light .emergence-nav__aadd {
+  background: rgba(228, 187, 86, 0.08);
+  border-color: rgba(228, 187, 86, 0.32);
+  color: #f2cd5e !important;
+}
+
+.emergence-theme-light .emergence-aadd-banner {
+  background:
+    radial-gradient(circle at 88% 10%, rgba(228, 187, 86, 0.12), transparent 50%),
+    linear-gradient(120deg, rgba(37, 45, 42, 0.95), rgba(28, 35, 32, 0.95));
+  border-color: rgba(228, 187, 86, 0.3);
+}
+
+.emergence-theme-light .emergence-aadd-banner__pill {
+  background: rgba(228, 187, 86, 0.1);
+  border-color: rgba(228, 187, 86, 0.35);
+  color: #f9df7d;
+}
+
+.emergence-theme-light .emergence-aadd-banner__copy strong {
+  color: #f2f6f4;
+}
+
+.emergence-theme-light .emergence-aadd-banner__copy small {
+  color: #9daca5;
+}
+
+.emergence-theme-light .emergence-aadd-banner svg {
+  color: #f2cd5e;
+}
+
+.emergence-theme-light .emergence-service-card__pricing {
+  background: rgba(20, 26, 24, 0.75);
+  border-color: rgba(228, 187, 86, 0.24);
+}
+
+.emergence-theme-light .emergence-service-card__price-row {
+  color: #9daca5;
+}
+
+.emergence-theme-light .emergence-service-card__aadd-tag {
+  background: rgba(228, 187, 86, 0.1);
+  color: #f2cd5e;
+}
+
+.emergence-theme-light .emergence-service-card__pricing strong {
+  color: #f2f6f4;
+}
+
+.emergence-theme-light .emergence-service-card__pricing strong span {
+  color: #9daca5;
+}
+
+.emergence-theme-light .emergence-inline-campaign-link {
+  color: #2ce4dc;
+}
+
+.emergence-theme-light .emergence-proposal-readout {
+  background: linear-gradient(165deg, #262e2b 0%, #1f2724 100%);
+  border-color: rgba(19, 217, 209, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 22px 44px -26px rgba(0, 0, 0, 0.6);
+}
+
+.emergence-theme-light .emergence-proposal-readout strong {
+  color: #2ce4dc;
+}
+
+.emergence-theme-light .emergence-proposal-readout span {
+  color: #c9d4cf;
+}
+
+.emergence-theme-light .emergence-proposal-readout__cta {
+  border-color: rgba(19, 217, 209, 0.35);
+  background: rgba(19, 217, 209, 0.07);
+  color: #2ce4dc;
+  transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.emergence-theme-light .emergence-proposal-readout__cta:hover,
+.emergence-theme-light .emergence-proposal-readout__cta:focus-visible {
+  background: rgba(19, 217, 209, 0.14);
+  border-color: rgba(19, 217, 209, 0.6);
+  color: #5ceee7;
+}
+
+/* --- 12. Telemetry HUD ------------------------------------------------------------------- */
+.emergence-theme-light .emergence-telemetry-header {
+  background: rgba(23, 29, 27, 0.85);
+  border-color: rgba(19, 217, 209, 0.3);
+  color: #2ce4dc;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.emergence-theme-light .emergence-telemetry-header__status {
+  color: #f2cd5e;
+}
+
+.emergence-theme-light .emergence-telemetry-pulse {
+  background: #13d9d1;
+  box-shadow: 0 0 10px #13d9d1;
+}
+
+.emergence-theme-light .emergence-telemetry-hud {
+  background: rgba(19, 217, 209, 0.06);
+  border-color: rgba(19, 217, 209, 0.28);
+}
+
+.emergence-theme-light .emergence-telemetry-metric {
+  background: rgba(28, 35, 32, 0.9);
+  border-color: rgba(255, 255, 255, 0.09);
+}
+
+.emergence-theme-light .emergence-telemetry-metric__label {
+  color: #9daca5;
+}
+
+.emergence-theme-light .emergence-telemetry-metric__val {
+  color: #2ce4dc;
+}
+
+.emergence-theme-light .emergence-telemetry-metric:nth-child(2) .emergence-telemetry-metric__val {
+  color: #f2cd5e;
+}
+
+.emergence-theme-light .emergence-telemetry-coord--n {
+  color: #2ce4dc;
+  border-bottom-color: rgba(19, 217, 209, 0.4);
+}
+
+.emergence-theme-light .emergence-telemetry-coord--s {
+  color: #f2cd5e;
+  border-top-color: rgba(228, 187, 86, 0.4);
+}
+
+/* --- 13. Footer ---------------------------------------------------------------------------- */
+.emergence-experience.emergence-theme-light .emergence-footer,
+.emergence-theme-light .emergence-footer {
+  background: #121715;
+  border-top-color: rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 1px 0 rgba(19, 217, 209, 0.12);
+  color: #f2f6f4;
+}
+
+.emergence-experience.emergence-theme-light .emergence-footer__brand small,
+.emergence-theme-light .emergence-footer__brand small,
+.emergence-experience.emergence-theme-light .emergence-footer__inner > small,
+.emergence-theme-light .emergence-footer__inner > small {
+  color: #9daca5;
+  border-top-color: rgba(255, 255, 255, 0.09);
+}
+
+.emergence-experience.emergence-theme-light .emergence-footer nav a,
+.emergence-theme-light .emergence-footer nav a,
+.emergence-experience.emergence-theme-light .emergence-footer__member-trigger,
+.emergence-theme-light .emergence-footer__member-trigger {
+  color: #c9d4cf;
+}
+
+.emergence-experience.emergence-theme-light .emergence-footer nav a:hover,
+.emergence-theme-light .emergence-footer nav a:hover,
+.emergence-experience.emergence-theme-light .emergence-footer__member-trigger:hover,
+.emergence-theme-light .emergence-footer__member-trigger:hover {
+  color: #2ce4dc;
+}
+
+.emergence-experience.emergence-theme-light .emergence-footer__whatsapp,
+.emergence-theme-light .emergence-footer__whatsapp {
+  color: #4ade80 !important;
+}
+
+/* --- 14. Member modal ------------------------------------------------------------------------ */
+.emergence-experience.emergence-theme-light .emergence-member-modal,
+.emergence-theme-light .emergence-member-modal {
+  background: rgba(10, 14, 13, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.emergence-experience.emergence-theme-light .emergence-member-modal__panel,
+.emergence-theme-light .emergence-member-modal__panel {
+  border-color: rgba(19, 217, 209, 0.3);
+  background: linear-gradient(165deg, #262e2b 0%, #1f2724 100%);
+  color: #f2f6f4;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 40px 90px -30px rgba(0, 0, 0, 0.75),
+    0 0 70px -30px rgba(19, 217, 209, 0.25);
+}
+
+.emergence-experience.emergence-theme-light .emergence-member-modal__close,
+.emergence-theme-light .emergence-member-modal__close {
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #9daca5;
+}
+
+.emergence-experience.emergence-theme-light .emergence-member-modal__close:hover,
+.emergence-theme-light .emergence-member-modal__close:hover {
+  border-color: rgba(19, 217, 209, 0.55);
+  color: #f2f6f4;
+}
+
+.emergence-experience.emergence-theme-light .emergence-member-modal__icon,
+.emergence-theme-light .emergence-member-modal__icon {
+  border-color: rgba(19, 217, 209, 0.3);
+  background: rgba(19, 217, 209, 0.07);
+  color: #2ce4dc;
+}
+
+.emergence-experience.emergence-theme-light .emergence-member-modal__eyebrow,
+.emergence-theme-light .emergence-member-modal__eyebrow {
+  color: #f2cd5e;
+}
+
+.emergence-experience.emergence-theme-light .emergence-member-modal__desc,
+.emergence-theme-light .emergence-member-modal__desc {
+  color: #c9d4cf;
+}
+
+.emergence-experience.emergence-theme-light .emergence-member-modal__form label,
+.emergence-theme-light .emergence-member-modal__form label {
+  color: #dfe7e3;
+}
+
+/* --- 15. Tailwind utility remaps (light variants used in components) ------------------------ */
+.emergence-theme-light .bg-white { background: #232b28; }
+.emergence-theme-light .bg-slate-50 { background: #1f2724; }
+.emergence-theme-light .bg-slate-50\/70 { background: rgba(31, 39, 36, 0.72); }
+.emergence-theme-light .bg-slate-50\/80 { background: rgba(31, 39, 36, 0.82); }
+.emergence-theme-light .bg-slate-100 { background: #1c2320; }
+.emergence-theme-light .bg-slate-200 { background: #2a322e; }
+.emergence-theme-light .bg-slate-200\/60 { background: rgba(255, 255, 255, 0.07); }
+.emergence-theme-light .bg-sky-50 { background: #1f2724; }
+.emergence-theme-light .bg-sky-50\/70 { background: rgba(31, 39, 36, 0.72); }
+.emergence-theme-light .bg-sky-50\/50 { background: rgba(31, 39, 36, 0.5); }
+.emergence-theme-light .bg-sky-100 { background: #262e2b; }
+.emergence-theme-light .bg-amber-50 { background: rgba(242, 205, 94, 0.06); }
+.emergence-theme-light .bg-amber-50\/70 { background: rgba(242, 205, 94, 0.05); }
+.emergence-theme-light .bg-\[\#0284c7\] { background: #0fb8b1; }
+.emergence-theme-light .hover\:bg-sky-600:hover { background: #0fa9a2; }
+
+.emergence-theme-light .text-\[\#09111e\] { color: #f2f6f4; }
+.emergence-theme-light .text-\[\#334155\] { color: #c9d4cf; }
+.emergence-theme-light .text-\[\#b45309\] { color: #f2cd5e; }
+.emergence-theme-light .text-\[\#0284c7\] { color: #2ce4dc; }
+.emergence-theme-light .text-\[\#0369a1\] { color: #2ce4dc; }
+.emergence-theme-light .text-slate-800 { color: #e6edea; }
+.emergence-theme-light .text-slate-700 { color: #c9d4cf; }
+.emergence-theme-light .text-slate-600 { color: #9daca5; }
+.emergence-theme-light .text-slate-500 { color: #8b9a93; }
+.emergence-theme-light .text-slate-400 { color: #7d8c85; }
+.emergence-theme-light .text-sky-600 { color: #2ce4dc; }
+.emergence-theme-light .text-sky-700 { color: #2ce4dc; }
+.emergence-theme-light .text-emerald-600 { color: #34d399; }
+.emergence-theme-light .text-emerald-700 { color: #6ee7b7; }
+
+.emergence-theme-light .border-slate-200 { border-color: rgba(255, 255, 255, 0.1); }
+.emergence-theme-light .border-slate-200\/90 { border-color: rgba(255, 255, 255, 0.12); }
+.emergence-theme-light .border-slate-200\/50 { border-color: rgba(255, 255, 255, 0.07); }
+.emergence-theme-light .border-slate-300 { border-color: rgba(255, 255, 255, 0.2); }
+.emergence-theme-light .border-\[\#0284c7\] { border-color: rgba(19, 217, 209, 0.5); }
+.emergence-theme-light .border-sky-200 { border-color: rgba(19, 217, 209, 0.22); }
+.emergence-theme-light .border-sky-300 { border-color: rgba(19, 217, 209, 0.32); }
+.emergence-theme-light .border-sky-500\/50 { border-color: rgba(19, 217, 209, 0.45); }
+.emergence-theme-light .border-sky-600\/30 { border-color: rgba(19, 217, 209, 0.28); }
+.emergence-theme-light .border-sky-600\/40 { border-color: rgba(19, 217, 209, 0.38); }
+.emergence-theme-light .border-\[\#b45309\] { border-color: rgba(242, 205, 94, 0.45); }
+.emergence-theme-light .border-amber-600\/20 { border-color: rgba(242, 205, 94, 0.18); }
+.emergence-theme-light .border-amber-600\/25 { border-color: rgba(242, 205, 94, 0.22); }
+.emergence-theme-light .border-amber-600\/30 { border-color: rgba(242, 205, 94, 0.28); }
+.emergence-theme-light .border-amber-600\/40 { border-color: rgba(242, 205, 94, 0.38); }
+.emergence-theme-light .divide-slate-200 > :not([hidden]) ~ :not([hidden]) { border-color: rgba(255, 255, 255, 0.09); }
+
+.emergence-theme-light .ring-\[\#0284c7\] { --tw-ring-color: rgba(19, 217, 209, 0.45); }
+.emergence-theme-light .ring-\[\#b45309\] { --tw-ring-color: rgba(242, 205, 94, 0.45); }
+.emergence-theme-light .accent-\[\#0284c7\] { accent-color: #13d9d1; }
+.emergence-theme-light .placeholder-slate-400::placeholder { color: rgba(242, 246, 244, 0.32); }
+
+.emergence-theme-light .from-\[\#0284c7\],
+.emergence-theme-light .from-sky-600 {
+  --tw-gradient-from: #13d9d1 var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(19 217 209 / 0) var(--tw-gradient-to-position);
+}
+.emergence-theme-light .from-amber-600 { --tw-gradient-from: #8a6d1f var(--tw-gradient-from-position); }
+.emergence-theme-light .from-white {
+  --tw-gradient-from: #232b28 var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(35 43 40 / 0) var(--tw-gradient-to-position);
+}
+.emergence-theme-light .to-\[\#b45309\] { --tw-gradient-to: #e4bb56 var(--tw-gradient-to-position); }
+.emergence-theme-light .to-slate-50 { --tw-gradient-to: #1f2724 var(--tw-gradient-to-position); }
+.emergence-theme-light .via-sky-600 {
+  --tw-gradient-to: rgb(19 217 209 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), #13d9d1 var(--tw-gradient-via-position), var(--tw-gradient-to);
+}
+.emergence-theme-light .via-amber-600 {
+  --tw-gradient-stops: var(--tw-gradient-from), #e4bb56 var(--tw-gradient-via-position), var(--tw-gradient-to);
+}
+.emergence-theme-light .via-sky-50\/40 {
+  --tw-gradient-stops: var(--tw-gradient-from), rgba(35, 43, 40, 0.4) var(--tw-gradient-via-position), var(--tw-gradient-to);
+}
