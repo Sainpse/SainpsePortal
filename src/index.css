@@ -793,22 +793,22 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 
 .emergence-theme-light .emergence-proposal-readout {
   background: rgba(255, 255, 255, 0.88);
-  border-color: rgba(8, 122, 117, 0.2);
-  box-shadow: 0 4px 16px rgba(9, 17, 30, 0.06);
+  border-color: rgba(19, 217, 209, 0.2);
+  box-shadow: 0 4px 16px rgba(255, 255, 255, 0.06);
 }
 
 .emergence-theme-light .emergence-proposal-readout strong {
-  color: #087a75;
+  color: #12b5ae;
 }
 
 .emergence-theme-light .emergence-proposal-readout span {
-  color: #334155;
+  color: #c6d1cc;
 }
 
 .emergence-theme-light .emergence-proposal-readout__cta {
-  border-color: rgba(8, 122, 117, 0.3);
-  background: rgba(8, 122, 117, 0.08);
-  color: #087a75;
+  border-color: rgba(19, 217, 209, 0.3);
+  background: rgba(19, 217, 209, 0.08);
+  color: #12b5ae;
 }
 
 .emergence-theme-light .emergence-proposal-readout__cta:hover,
@@ -946,54 +946,54 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 }
 
 .emergence-theme-light .emergence-nav__aadd {
-  background: rgba(180, 83, 9, 0.09);
-  border-color: rgba(180, 83, 9, 0.32);
-  color: #b45309 !important;
+  background: rgba(228, 187, 86, 0.09);
+  border-color: rgba(228, 187, 86, 0.32);
+  color: #f2cd5e !important;
 }
 
 .emergence-theme-light .emergence-aadd-banner {
-  background: linear-gradient(120deg, rgba(254, 243, 199, 0.9), rgba(224, 242, 254, 0.85));
-  border-color: rgba(180, 83, 9, 0.32);
+  background: linear-gradient(120deg, rgba(242, 205, 94, 0.9), rgba(42, 51, 48, 0.85));
+  border-color: rgba(228, 187, 86, 0.32);
 }
 
 .emergence-theme-light .emergence-aadd-banner__pill {
-  background: rgba(180, 83, 9, 0.12);
-  border-color: rgba(180, 83, 9, 0.35);
-  color: #92400e;
+  background: rgba(228, 187, 86, 0.12);
+  border-color: rgba(228, 187, 86, 0.35);
+  color: #f9df7d;
 }
 
 .emergence-theme-light .emergence-aadd-banner__copy strong {
-  color: #09111e;
+  color: #e9efec;
 }
 
 .emergence-theme-light .emergence-aadd-banner__copy small {
-  color: #475569;
+  color: #a8b5af;
 }
 
 .emergence-theme-light .emergence-aadd-banner svg {
-  color: #b45309;
+  color: #f2cd5e;
 }
 
 .emergence-theme-light .emergence-service-card__pricing {
-  background: rgba(248, 250, 252, 0.9);
-  border-color: rgba(180, 83, 9, 0.24);
+  background: rgba(35, 43, 40, 0.9);
+  border-color: rgba(228, 187, 86, 0.24);
 }
 
 .emergence-theme-light .emergence-service-card__price-row {
-  color: #64748b;
+  color: #93a19b;
 }
 
 .emergence-theme-light .emergence-service-card__aadd-tag {
-  background: rgba(180, 83, 9, 0.12);
-  color: #b45309;
+  background: rgba(228, 187, 86, 0.12);
+  color: #f2cd5e;
 }
 
 .emergence-theme-light .emergence-service-card__pricing strong {
-  color: #09111e;
+  color: #e9efec;
 }
 
 .emergence-theme-light .emergence-service-card__pricing strong span {
-  color: #475569;
+  color: #a8b5af;
 }
 
 .emergence-theme-light .emergence-inline-campaign-link {
@@ -1057,23 +1057,23 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 
 /* Light mode overrides for telemetry HUD */
 .emergence-theme-light .emergence-telemetry-header {
-  background: rgba(244, 246, 248, 0.88);
-  border-color: rgba(8, 122, 117, 0.35);
-  color: #087a75;
+  background: rgba(27, 33, 31, 0.88);
+  border-color: rgba(19, 217, 209, 0.35);
+  color: #12b5ae;
 }
 
 .emergence-theme-light .emergence-telemetry-header__status {
-  color: #b45309;
+  color: #f2cd5e;
 }
 
 .emergence-theme-light .emergence-telemetry-pulse {
-  background: #087a75;
-  box-shadow: 0 0 8px #087a75;
+  background: #12b5ae;
+  box-shadow: 0 0 8px #12b5ae;
 }
 
 .emergence-theme-light .emergence-telemetry-hud {
-  background: rgba(8, 122, 117, 0.25);
-  border-color: rgba(8, 122, 117, 0.4);
+  background: rgba(19, 217, 209, 0.25);
+  border-color: rgba(19, 217, 209, 0.4);
 }
 
 .emergence-theme-light .emergence-telemetry-metric {
@@ -1081,20 +1081,20 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 }
 
 .emergence-theme-light .emergence-telemetry-metric__label {
-  color: rgba(15, 23, 22, 0.55);
+  color: rgba(8, 12, 11, 0.55);
 }
 
 .emergence-theme-light .emergence-telemetry-metric__val {
-  color: #087a75;
+  color: #12b5ae;
 }
 
 .emergence-theme-light .emergence-telemetry-metric:nth-child(2) .emergence-telemetry-metric__val {
-  color: #b45309;
+  color: #f2cd5e;
 }
 
 .emergence-theme-light .emergence-telemetry-coord--n {
-  color: #087a75;
-  border-bottom-color: rgba(8, 122, 117, 0.4);
+  color: #12b5ae;
+  border-bottom-color: rgba(19, 217, 209, 0.4);
 }
 
 .emergence-theme-light .emergence-telemetry-coord--s {
@@ -1709,12 +1709,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
    ============================================================================ */
 .emergence-experience.emergence-theme-light,
 .emergence-theme-light .emergence-experience {
-  --em-amber: #d97706;
-  --em-amber-bright: #b45309;
-  --em-teal: #0284c7;
-  --em-ink: #f4f6f8;
-  background: #f4f6f8;
-  color: #09111e;
+  --em-amber: #e4bb56;
+  --em-amber-bright: #f2cd5e;
+  --em-teal: #13d9d1;
+  --em-ink: #1b211f;
+  background: #1b211f;
+  color: #e9efec;
 }
 
 .emergence-experience.emergence-theme-light .emergence-noise,
@@ -1724,13 +1724,13 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 
 .emergence-experience.emergence-theme-light .emergence-header,
 .emergence-theme-light .emergence-header {
-  background: rgba(248, 250, 252, 0.96);
-  border-bottom-color: rgba(9, 17, 30, 0.15);
+  background: rgba(35, 43, 40, 0.96);
+  border-bottom-color: rgba(255, 255, 255, 0.15);
 }
 
 .emergence-experience.emergence-theme-light .emergence-brand,
 .emergence-theme-light .emergence-brand {
-  color: #09111e !important;
+  color: #e9efec !important;
 }
 
 .emergence-experience.emergence-theme-light .emergence-brand img,
@@ -1739,103 +1739,103 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .emergence-theme-light .emergence-hero__mark,
 .emergence-experience.emergence-theme-light .emergence-footer__brand img,
 .emergence-theme-light .emergence-footer__brand img {
-  filter: invert(1) contrast(1.2) drop-shadow(0 18px 36px rgba(9, 17, 30, 0.14));
+  filter: invert(1) contrast(1.2) drop-shadow(0 18px 36px rgba(0, 0, 0, 0.45));
 }
 
 .emergence-experience.emergence-theme-light .emergence-brand small,
 .emergence-theme-light .emergence-brand small {
-  color: #b45309;
+  color: #f2cd5e;
 }
 
 .emergence-experience.emergence-theme-light .emergence-nav a,
 .emergence-theme-light .emergence-nav a {
-  color: #0f172a !important;
+  color: #dfe7e3 !important;
 }
 
 .emergence-experience.emergence-theme-light .emergence-nav a:hover,
 .emergence-theme-light .emergence-nav a:hover {
-  color: #0284c7 !important;
+  color: #13d9d1 !important;
 }
 
 .emergence-experience.emergence-theme-light .emergence-nav__institute,
 .emergence-theme-light .emergence-nav__institute {
-  border-left-color: rgba(9, 17, 30, 0.15);
-  color: #b45309 !important;
+  border-left-color: rgba(255, 255, 255, 0.15);
+  color: #f2cd5e !important;
 }
 
 .emergence-experience.emergence-theme-light .emergence-nav__member-trigger:hover,
 .emergence-theme-light .emergence-nav__member-trigger:hover {
-  color: #0284c7 !important;
+  color: #13d9d1 !important;
 }
 
 .emergence-experience.emergence-theme-light .emergence-header__menu,
 .emergence-theme-light .emergence-header__menu {
-  color: #09111e !important;
-  border-color: rgba(9, 17, 30, 0.22);
+  color: #e9efec !important;
+  border-color: rgba(255, 255, 255, 0.22);
 }
 
 .emergence-experience.emergence-theme-light .emergence-mobile-nav,
 .emergence-theme-light .emergence-mobile-nav {
-  background: rgba(244, 246, 248, 0.98);
-  border-bottom-color: rgba(9, 17, 30, 0.14);
+  background: rgba(27, 33, 31, 0.98);
+  border-bottom-color: rgba(255, 255, 255, 0.14);
 }
 
 .emergence-experience.emergence-theme-light .emergence-mobile-nav a,
 .emergence-theme-light .emergence-mobile-nav a,
 .emergence-experience.emergence-theme-light .emergence-mobile-nav__member,
 .emergence-theme-light .emergence-mobile-nav__member {
-  color: #09111e;
-  border-bottom-color: rgba(9, 17, 30, 0.1);
+  color: #e9efec;
+  border-bottom-color: rgba(255, 255, 255, 0.1);
 }
 
 .emergence-experience.emergence-theme-light .emergence-mobile-nav__member,
 .emergence-theme-light .emergence-mobile-nav__member {
-  color: #b45309;
+  color: #f2cd5e;
 }
 
 .emergence-experience.emergence-theme-light .emergence-mobile-nav span,
 .emergence-theme-light .emergence-mobile-nav span {
-  color: #0284c7;
+  color: #13d9d1;
 }
 
 .emergence-experience.emergence-theme-light .emergence-theme-toggle,
 .emergence-theme-light .emergence-theme-toggle {
-  border-color: rgba(2, 132, 199, 0.45);
-  background: rgba(2, 132, 199, 0.1);
-  color: #0284c7;
+  border-color: rgba(19, 217, 209, 0.45);
+  background: rgba(19, 217, 209, 0.1);
+  color: #13d9d1;
 }
 
 .emergence-experience.emergence-theme-light .emergence-theme-toggle:hover,
 .emergence-theme-light .emergence-theme-toggle:hover {
-  background: #0284c7;
-  color: #ffffff;
+  background: #13d9d1;
+  color: #28302c;
 }
 
 .emergence-experience.emergence-theme-light .emergence-button,
 .emergence-theme-light .emergence-button {
-  background: #0284c7;
-  border-color: #0284c7;
-  color: #ffffff;
+  background: #13d9d1;
+  border-color: #13d9d1;
+  color: #28302c;
 }
 
 .emergence-experience.emergence-theme-light .emergence-button:hover:not(:disabled),
 .emergence-theme-light .emergence-button:hover:not(:disabled) {
-  background: #0369a1;
-  box-shadow: 0 16px 36px rgba(2, 132, 199, 0.22);
+  background: #0e6e69;
+  box-shadow: 0 16px 36px rgba(19, 217, 209, 0.22);
 }
 
 .emergence-experience.emergence-theme-light .emergence-button--ghost,
 .emergence-theme-light .emergence-button--ghost {
-  border-color: rgba(9, 17, 30, 0.22);
+  border-color: rgba(255, 255, 255, 0.22);
   background: rgba(255, 255, 255, 0.85);
-  color: #09111e;
+  color: #e9efec;
 }
 
 .emergence-experience.emergence-theme-light .emergence-button--whatsapp,
 .emergence-theme-light .emergence-button--whatsapp {
   background: #16a34a;
   border-color: #15803d;
-  color: #ffffff;
+  color: #28302c;
 }
 
 .emergence-experience.emergence-theme-light .emergence-button--whatsapp:hover:not(:disabled),
@@ -1845,77 +1845,77 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 
 .emergence-experience.emergence-theme-light .emergence-button--light,
 .emergence-theme-light .emergence-button--light {
-  background: #09111e;
-  border-color: #09111e;
-  color: #ffffff;
+  background: #e9efec;
+  border-color: #e9efec;
+  color: #28302c;
 }
 
 .emergence-experience.emergence-theme-light .emergence-text-link,
 .emergence-theme-light .emergence-text-link {
-  color: rgba(9, 17, 30, 0.8);
+  color: rgba(255, 255, 255, 0.8);
 }
 
 .emergence-experience.emergence-theme-light .emergence-text-link:hover,
 .emergence-theme-light .emergence-text-link:hover {
-  color: #0284c7;
+  color: #13d9d1;
 }
 
 .emergence-experience.emergence-theme-light .emergence-hero__void,
 .emergence-theme-light .emergence-hero__void {
-  background: radial-gradient(circle at 70% 42%, #e0f2fe 0%, #eef4f8 34%, #f4f6f8 68%);
+  background: radial-gradient(circle at 70% 42%, #1f2f2d 0%, #eef4f8 34%, #1b211f 68%);
 }
 
 .emergence-experience.emergence-theme-light .emergence-grid,
 .emergence-theme-light .emergence-grid {
   opacity: 0.85;
   background-image:
-    linear-gradient(rgba(2, 132, 199, 0.09) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(2, 132, 199, 0.09) 1px, transparent 1px);
+    linear-gradient(rgba(19, 217, 209, 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(19, 217, 209, 0.09) 1px, transparent 1px);
 }
 
 .emergence-experience.emergence-theme-light .emergence-glow--teal,
 .emergence-theme-light .emergence-glow--teal {
-  background: rgba(2, 132, 199, 0.14);
+  background: rgba(19, 217, 209, 0.14);
 }
 
 .emergence-experience.emergence-theme-light .emergence-glow--amber,
 .emergence-theme-light .emergence-glow--amber {
-  background: rgba(217, 119, 6, 0.09);
+  background: rgba(228, 187, 86, 0.09);
 }
 
 .emergence-experience.emergence-theme-light .emergence-orbit,
 .emergence-theme-light .emergence-orbit,
 .emergence-experience.emergence-theme-light .emergence-hero__mark-wrap::before,
 .emergence-theme-light .emergence-hero__mark-wrap::before {
-  border-color: rgba(2, 132, 199, 0.16);
+  border-color: rgba(19, 217, 209, 0.16);
 }
 
 .emergence-experience.emergence-theme-light .emergence-orbit--b,
 .emergence-theme-light .emergence-orbit--b,
 .emergence-experience.emergence-theme-light .emergence-hero__mark-wrap::after,
 .emergence-theme-light .emergence-hero__mark-wrap::after {
-  border-color: rgba(15, 23, 42, 0.08);
+  border-color: rgba(4, 8, 8, 0.08);
 }
 
 .emergence-experience.emergence-theme-light .emergence-hero__mark-halo,
 .emergence-theme-light .emergence-hero__mark-halo {
-  background: radial-gradient(circle, rgba(2, 132, 199, 0.14) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(19, 217, 209, 0.14) 0%, transparent 70%);
 }
 
 .emergence-experience.emergence-theme-light .emergence-mark-label,
 .emergence-theme-light .emergence-mark-label {
   background: rgba(255, 255, 255, 0.88);
-  border-color: rgba(15, 23, 42, 0.12);
-  box-shadow: 0 4px 16px rgba(9, 17, 30, 0.08);
+  border-color: rgba(4, 8, 8, 0.12);
+  box-shadow: 0 4px 16px rgba(255, 255, 255, 0.08);
 }
 
 .emergence-experience.emergence-theme-light .emergence-mark-label.is-active,
 .emergence-experience.emergence-theme-light .emergence-mark-label:hover,
 .emergence-theme-light .emergence-mark-label.is-active,
 .emergence-theme-light .emergence-mark-label:hover {
-  background: #ffffff;
-  border-color: rgba(15, 23, 42, 0.22);
-  box-shadow: 0 8px 24px rgba(9, 17, 30, 0.14);
+  background: #28302c;
+  border-color: rgba(4, 8, 8, 0.22);
+  box-shadow: 0 8px 24px rgba(255, 255, 255, 0.14);
 }
 
 .emergence-experience.emergence-theme-light .label-learn,
@@ -1925,61 +1925,61 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 
 .emergence-experience.emergence-theme-light .emergence-hero__copy h1,
 .emergence-theme-light .emergence-hero__copy h1 {
-  color: #09111e;
+  color: #e9efec;
 }
 
 .emergence-experience.emergence-theme-light .emergence-hero__copy h1 em,
 .emergence-theme-light .emergence-hero__copy h1 em {
-  color: #0284c7;
+  color: #13d9d1;
 }
 
 .emergence-experience.emergence-theme-light .emergence-hero__lede,
 .emergence-theme-light .emergence-hero__lede,
 .emergence-experience.emergence-theme-light .emergence-section-lede,
 .emergence-theme-light .emergence-section-lede {
-  color: #334155;
+  color: #c6d1cc;
 }
 
 .emergence-experience.emergence-theme-light .emergence-hero__signal,
 .emergence-theme-light .emergence-hero__signal {
-  border-top-color: rgba(9, 17, 30, 0.14);
-  color: #475569;
+  border-top-color: rgba(255, 255, 255, 0.14);
+  color: #a8b5af;
 }
 
 .emergence-experience.emergence-theme-light .emergence-hero__signal strong,
 .emergence-theme-light .emergence-hero__signal strong {
-  color: #09111e;
+  color: #e9efec;
 }
 
 .emergence-experience.emergence-theme-light .emergence-eyebrow,
 .emergence-theme-light .emergence-eyebrow {
-  color: #0284c7;
+  color: #13d9d1;
 }
 
 .emergence-experience.emergence-theme-light .emergence-eyebrow > span,
 .emergence-theme-light .emergence-eyebrow > span {
-  background: linear-gradient(90deg, #0284c7, #b45309);
+  background: linear-gradient(90deg, #13d9d1, #f2cd5e);
 }
 
 .emergence-experience.emergence-theme-light .emergence-section-title,
 .emergence-theme-light .emergence-section-title {
-  color: #09111e;
+  color: #e9efec;
 }
 
 .emergence-experience.emergence-theme-light .emergence-section-title em,
 .emergence-theme-light .emergence-section-title em {
-  color: #0284c7;
+  color: #13d9d1;
 }
 
 .emergence-experience.emergence-theme-light .emergence-ghost,
 .emergence-theme-light .emergence-ghost {
-  -webkit-text-stroke: 1px rgba(2, 132, 199, 0.12);
+  -webkit-text-stroke: 1px rgba(19, 217, 209, 0.12);
 }
 
 .emergence-experience.emergence-theme-light .emergence-ticker,
 .emergence-theme-light .emergence-ticker {
-  background: #ffffff;
-  border-block-color: rgba(9, 17, 30, 0.12);
+  background: #28302c;
+  border-block-color: rgba(255, 255, 255, 0.12);
 }
 
 .emergence-experience.emergence-theme-light .emergence-ticker span,
@@ -1989,7 +1989,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 
 .emergence-experience.emergence-theme-light .emergence-services,
 .emergence-theme-light .emergence-services {
-  background: linear-gradient(145deg, #f8fafc, #edf2f7 60%, #e9eff5);
+  background: linear-gradient(145deg, #232b28, #181e1c 60%, #141a18);
 }
 
 .emergence-experience.emergence-theme-light .emergence-services__grid,
@@ -1999,59 +1999,59 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 
 .emergence-experience.emergence-theme-light .emergence-service-card,
 .emergence-theme-light .emergence-service-card {
-  background: #ffffff;
-  border-color: rgba(9, 17, 30, 0.12);
-  color: #09111e;
+  background: #28302c;
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #e9efec;
 }
 
 .emergence-experience.emergence-theme-light .emergence-service-card:hover,
 .emergence-theme-light .emergence-service-card:hover {
-  background: #f0f9ff;
+  background: #2b3430;
 }
 
 .emergence-experience.emergence-theme-light .emergence-service-card__watermark,
 .emergence-theme-light .emergence-service-card__watermark {
-  -webkit-text-stroke-color: rgba(9, 17, 30, 0.06);
+  -webkit-text-stroke-color: rgba(255, 255, 255, 0.06);
 }
 
 .emergence-experience.emergence-theme-light .emergence-service-card__top span,
 .emergence-theme-light .emergence-service-card__top span {
-  color: rgba(9, 17, 30, 0.4);
+  color: rgba(255, 255, 255, 0.4);
 }
 
 .emergence-experience.emergence-theme-light .emergence-service-card > p,
 .emergence-theme-light .emergence-service-card > p {
-  color: #334155;
+  color: #c6d1cc;
 }
 
 .emergence-experience.emergence-theme-light .emergence-service-card__outcome,
 .emergence-theme-light .emergence-service-card__outcome {
-  background: rgba(2, 132, 199, 0.08);
-  border-color: rgba(2, 132, 199, 0.25);
-  color: #0284c7;
+  background: rgba(19, 217, 209, 0.08);
+  border-color: rgba(19, 217, 209, 0.25);
+  color: #13d9d1;
 }
 
 .emergence-experience.emergence-theme-light .service-consulting .emergence-service-card__outcome,
 .emergence-theme-light .service-consulting .emergence-service-card__outcome {
-  background: rgba(180, 83, 9, 0.08);
-  border-color: rgba(180, 83, 9, 0.25);
-  color: #b45309;
+  background: rgba(228, 187, 86, 0.08);
+  border-color: rgba(228, 187, 86, 0.25);
+  color: #f2cd5e;
 }
 
 .emergence-experience.emergence-theme-light .emergence-service-card li,
 .emergence-theme-light .emergence-service-card li {
-  color: #0f172a;
+  color: #dfe7e3;
 }
 
 .emergence-experience.emergence-theme-light .emergence-service-card button,
 .emergence-theme-light .emergence-service-card button {
-  border-top-color: rgba(9, 17, 30, 0.12);
-  color: #09111e;
+  border-top-color: rgba(255, 255, 255, 0.12);
+  color: #e9efec;
 }
 
 .emergence-experience.emergence-theme-light .emergence-scene:not(:first-child),
 .emergence-theme-light .emergence-scene:not(:first-child) {
-  border-top-color: rgba(9, 17, 30, 0.09);
+  border-top-color: rgba(255, 255, 255, 0.09);
 }
 
 .emergence-experience.emergence-theme-light .emergence-configurator-scene,
@@ -2064,7 +2064,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .emergence-theme-light .emergence-timeline-scene,
 .emergence-experience.emergence-theme-light .emergence-faq-scene,
 .emergence-theme-light .emergence-faq-scene {
-  background: #f4f6f8;
+  background: #1b211f;
 }
 
 .emergence-experience.emergence-theme-light .configurator-scene__void,
@@ -2077,102 +2077,102 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .emergence-theme-light .timeline-scene__void,
 .emergence-experience.emergence-theme-light .faq-scene__void,
 .emergence-theme-light .faq-scene__void {
-  background: radial-gradient(circle at 20% 25%, rgba(2, 132, 199, 0.08), transparent 55%), linear-gradient(180deg, #f4f6f8, #eaf0f6);
+  background: radial-gradient(circle at 20% 25%, rgba(19, 217, 209, 0.08), transparent 55%), linear-gradient(180deg, #1b211f, #161c1a);
 }
 
 .emergence-experience.emergence-theme-light .pazogen-scene,
 .emergence-theme-light .pazogen-scene {
-  background: linear-gradient(120deg, #f8fafc, #eef2f6);
-  color: #09111e;
+  background: linear-gradient(120deg, #232b28, #181e1c);
+  color: #e9efec;
 }
 
 .emergence-experience.emergence-theme-light .pazogen-backdrop,
 .emergence-theme-light .pazogen-backdrop {
-  background: radial-gradient(circle at 80% 25%, rgba(2, 132, 199, 0.08), transparent 46%), linear-gradient(120deg, #f8fafc, #eef2f6);
+  background: radial-gradient(circle at 80% 25%, rgba(19, 217, 209, 0.08), transparent 46%), linear-gradient(120deg, #232b28, #181e1c);
 }
 
 .emergence-experience.emergence-theme-light .pazogen-ghost,
 .emergence-theme-light .pazogen-ghost {
-  -webkit-text-stroke-color: rgba(2, 132, 199, 0.1);
+  -webkit-text-stroke-color: rgba(19, 217, 209, 0.1);
 }
 
 .emergence-experience.emergence-theme-light .pazogen-copy .emergence-eyebrow,
 .emergence-theme-light .pazogen-copy .emergence-eyebrow {
-  color: #0284c7;
+  color: #13d9d1;
 }
 
 .emergence-experience.emergence-theme-light .pazogen-proof,
 .emergence-theme-light .pazogen-proof,
 .emergence-experience.emergence-theme-light .pazogen-proof > div,
 .emergence-theme-light .pazogen-proof > div {
-  border-color: rgba(9, 17, 30, 0.14);
+  border-color: rgba(255, 255, 255, 0.14);
 }
 
 .emergence-experience.emergence-theme-light .pazogen-proof small,
 .emergence-theme-light .pazogen-proof small {
-  color: #475569;
+  color: #a8b5af;
 }
 
 .emergence-experience.emergence-theme-light .pazogen-proof strong,
 .emergence-theme-light .pazogen-proof strong {
-  color: #09111e;
+  color: #e9efec;
 }
 
 .emergence-experience.emergence-theme-light .pazogen-copy__note,
 .emergence-theme-light .pazogen-copy__note {
-  color: #475569;
+  color: #a8b5af;
 }
 
 .emergence-experience.emergence-theme-light .pazogen-browser,
 .emergence-theme-light .pazogen-browser {
-  background: #ffffff;
-  border-color: rgba(9, 17, 30, 0.14);
-  box-shadow: 0 28px 65px rgba(9, 17, 30, 0.1);
+  background: #28302c;
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 28px 65px rgba(255, 255, 255, 0.1);
 }
 
 .emergence-experience.emergence-theme-light .pazogen-browser__chrome,
 .emergence-theme-light .pazogen-browser__chrome {
-  background: #f1f5f9;
-  border-bottom-color: rgba(9, 17, 30, 0.1);
-  color: #334155;
+  background: #1e2523;
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+  color: #c6d1cc;
 }
 
 .emergence-experience.emergence-theme-light .pazogen-browser__chrome a,
 .emergence-theme-light .pazogen-browser__chrome a {
-  color: #334155;
+  color: #c6d1cc;
 }
 
 .emergence-experience.emergence-theme-light .pazogen-preview-tabs button,
 .emergence-theme-light .pazogen-preview-tabs button {
-  background: #ffffff;
-  border-color: rgba(9, 17, 30, 0.14);
-  color: #475569;
+  background: #28302c;
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #a8b5af;
 }
 
 .emergence-experience.emergence-theme-light .pazogen-preview-tabs button.is-active,
 .emergence-theme-light .pazogen-preview-tabs button.is-active {
-  background: #0284c7;
-  border-color: #0284c7;
-  color: #ffffff;
+  background: #13d9d1;
+  border-color: #13d9d1;
+  color: #28302c;
 }
 
 .emergence-experience.emergence-theme-light .pazogen-browser__stage,
 .emergence-theme-light .pazogen-browser__stage {
-  background: linear-gradient(160deg, #ffffff, #f8fafc 70%, #eff6ff);
+  background: linear-gradient(160deg, #28302c, #232b28 70%, #182120);
 }
 
 .emergence-experience.emergence-theme-light .pazogen-showcase__badge,
 .emergence-theme-light .pazogen-showcase__badge {
-  background: rgba(2, 132, 199, 0.08);
-  border-color: rgba(2, 132, 199, 0.25);
-  color: #0284c7;
+  background: rgba(19, 217, 209, 0.08);
+  border-color: rgba(19, 217, 209, 0.25);
+  color: #13d9d1;
 }
 
 .emergence-experience.emergence-theme-light .pazogen-showcase__hero h3,
 .emergence-theme-light .pazogen-showcase__hero h3,
 .emergence-experience.emergence-theme-light .pazogen-journey-steps strong,
 .emergence-theme-light .pazogen-journey-steps strong {
-  color: #09111e;
+  color: #e9efec;
 }
 
 .emergence-experience.emergence-theme-light .pazogen-showcase__hero p,
@@ -2183,7 +2183,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .emergence-theme-light .pazogen-showcase__metrics span,
 .emergence-experience.emergence-theme-light .pazogen-showcase__foot,
 .emergence-theme-light .pazogen-showcase__foot {
-  color: #475569;
+  color: #a8b5af;
 }
 
 .emergence-experience.emergence-theme-light .pazogen-showcase__metrics > div,
@@ -2192,8 +2192,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .emergence-theme-light .pazogen-journey-steps > div,
 .emergence-experience.emergence-theme-light .pazogen-highlight-card,
 .emergence-theme-light .pazogen-highlight-card {
-  background: #ffffff;
-  border-color: rgba(9, 17, 30, 0.12);
+  background: #28302c;
+  border-color: rgba(255, 255, 255, 0.12);
 }
 
 .emergence-experience.emergence-theme-light .pazogen-showcase__metrics strong,
@@ -2202,34 +2202,34 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .emergence-theme-light .pazogen-showcase__foot a,
 .emergence-experience.emergence-theme-light .pazogen-highlight-card span,
 .emergence-theme-light .pazogen-highlight-card span {
-  color: #0284c7;
+  color: #13d9d1;
 }
 
 .emergence-experience.emergence-theme-light .pazogen-showcase__metrics > div:nth-child(even) strong,
 .emergence-theme-light .pazogen-showcase__metrics > div:nth-child(even) strong,
 .emergence-experience.emergence-theme-light .pazogen-highlight-card strong,
 .emergence-theme-light .pazogen-highlight-card strong {
-  color: #b45309;
+  color: #f2cd5e;
 }
 
 .emergence-experience.emergence-theme-light .pazogen-highlight-card p,
 .emergence-theme-light .pazogen-highlight-card p {
-  color: #334155;
+  color: #c6d1cc;
 }
 
 .emergence-experience.emergence-theme-light .emergence-process,
 .emergence-theme-light .emergence-process {
-  background: linear-gradient(140deg, #f4f6f8, #e2e8f0);
+  background: linear-gradient(140deg, #1b211f, #141a18);
 }
 
 .emergence-experience.emergence-theme-light .process-orbit,
 .emergence-theme-light .process-orbit {
-  border-color: rgba(2, 132, 199, 0.2);
+  border-color: rgba(19, 217, 209, 0.2);
 }
 
 .emergence-experience.emergence-theme-light .process-radar,
 .emergence-theme-light .process-radar {
-  color: rgba(2, 132, 199, 0.35);
+  color: rgba(19, 217, 209, 0.35);
 }
 
 .emergence-experience.emergence-theme-light .process-grid,
@@ -2239,62 +2239,62 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 
 .emergence-experience.emergence-theme-light .process-card,
 .emergence-theme-light .process-card {
-  background: #ffffff;
-  border-color: rgba(9, 17, 30, 0.12);
-  color: #09111e;
+  background: #28302c;
+  border-color: rgba(255, 255, 255, 0.12);
+  color: #e9efec;
 }
 
 .emergence-experience.emergence-theme-light .process-card p,
 .emergence-theme-light .process-card p {
-  color: #334155;
+  color: #c6d1cc;
 }
 
 .emergence-experience.emergence-theme-light .emergence-quote-scene,
 .emergence-theme-light .emergence-quote-scene {
-  background: #edf2f7;
+  background: #181e1c;
 }
 
 .emergence-experience.emergence-theme-light .quote-scene__void,
 .emergence-theme-light .quote-scene__void {
-  background: radial-gradient(circle at 78% 35%, #e0f2fe 0%, #f4f6f8 52%);
+  background: radial-gradient(circle at 78% 35%, #1f2f2d 0%, #1b211f 52%);
 }
 
 .emergence-experience.emergence-theme-light .emergence-quote-intro h2,
 .emergence-theme-light .emergence-quote-intro h2 {
-  color: #09111e;
+  color: #e9efec;
 }
 
 .emergence-experience.emergence-theme-light .emergence-quote-intro h2 em,
 .emergence-theme-light .emergence-quote-intro h2 em {
-  color: #0284c7;
+  color: #13d9d1;
 }
 
 .emergence-experience.emergence-theme-light .emergence-quote-intro > p:not(.emergence-eyebrow),
 .emergence-theme-light .emergence-quote-intro > p:not(.emergence-eyebrow) {
-  color: #334155;
+  color: #c6d1cc;
 }
 
 .emergence-experience.emergence-theme-light .emergence-quote-intro > div,
 .emergence-theme-light .emergence-quote-intro > div {
-  border-top-color: rgba(9, 17, 30, 0.14);
+  border-top-color: rgba(255, 255, 255, 0.14);
 }
 
 .emergence-experience.emergence-theme-light .emergence-quote-intro > div strong,
 .emergence-theme-light .emergence-quote-intro > div strong {
-  color: #09111e;
+  color: #e9efec;
 }
 
 .emergence-experience.emergence-theme-light .emergence-quote-intro > div small,
 .emergence-theme-light .emergence-quote-intro > div small {
-  color: #475569;
+  color: #a8b5af;
 }
 
 .emergence-experience.emergence-theme-light .emergence-quote,
 .emergence-theme-light .emergence-quote {
-  background: #ffffff;
-  border-color: rgba(2, 132, 199, 0.34);
-  color: #09111e;
-  box-shadow: 0 24px 70px rgba(9, 17, 30, 0.1);
+  background: #28302c;
+  border-color: rgba(19, 217, 209, 0.34);
+  color: #e9efec;
+  box-shadow: 0 24px 70px rgba(255, 255, 255, 0.1);
 }
 
 .emergence-experience.emergence-theme-light .quote-progress__meta,
@@ -2305,61 +2305,61 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .emergence-theme-light .quote-choice p,
 .emergence-experience.emergence-theme-light .quote-privacy,
 .emergence-theme-light .quote-privacy {
-  color: #475569;
+  color: #a8b5af;
 }
 
 .emergence-experience.emergence-theme-light .quote-progress__track,
 .emergence-theme-light .quote-progress__track {
-  background: rgba(9, 17, 30, 0.1);
+  background: rgba(255, 255, 255, 0.1);
 }
 
 .emergence-experience.emergence-theme-light .quote-step__heading h3,
 .emergence-theme-light .quote-step__heading h3 {
-  color: #09111e;
+  color: #e9efec;
 }
 
 .emergence-experience.emergence-theme-light .quote-error,
 .emergence-theme-light .quote-error {
-  background: #fef3c7;
-  border-color: #d97706;
-  color: #92400e;
+  background: #2b2817;
+  border-color: #e4bb56;
+  color: #f9df7d;
 }
 
 .emergence-experience.emergence-theme-light .quote-choice,
 .emergence-theme-light .quote-choice {
-  background: #f8fafc;
-  border-color: rgba(9, 17, 30, 0.15);
-  color: #09111e;
+  background: #232b28;
+  border-color: rgba(255, 255, 255, 0.15);
+  color: #e9efec;
 }
 
 .emergence-experience.emergence-theme-light .quote-choice:hover,
 .emergence-theme-light .quote-choice:hover {
-  border-color: #0284c7;
-  background: #f0f9ff;
+  border-color: #13d9d1;
+  background: #2b3430;
 }
 
 .emergence-experience.emergence-theme-light .quote-choice.is-selected,
 .emergence-theme-light .quote-choice.is-selected {
-  border-color: #0284c7;
-  background: rgba(2, 132, 199, 0.09);
-  box-shadow: inset 0 0 0 1px rgba(2, 132, 199, 0.25);
+  border-color: #13d9d1;
+  background: rgba(19, 217, 209, 0.09);
+  box-shadow: inset 0 0 0 1px rgba(19, 217, 209, 0.25);
 }
 
 .emergence-experience.emergence-theme-light .quote-selection-count,
 .emergence-theme-light .quote-selection-count {
-  background: #fffbeb;
-  border-color: rgba(217, 119, 6, 0.35);
-  color: #334155;
+  background: #292616;
+  border-color: rgba(228, 187, 86, 0.35);
+  color: #c6d1cc;
 }
 
 .emergence-experience.emergence-theme-light .quote-form-grid label > span,
 .emergence-theme-light .quote-form-grid label > span {
-  color: #09111e;
+  color: #e9efec;
 }
 
 .emergence-experience.emergence-theme-light .quote-form-grid label small,
 .emergence-theme-light .quote-form-grid label small {
-  color: #64748b;
+  color: #93a19b;
 }
 
 .emergence-experience.emergence-theme-light .quote-form-grid input,
@@ -2368,60 +2368,60 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .emergence-theme-light .quote-form-grid select,
 .emergence-experience.emergence-theme-light .quote-form-grid textarea,
 .emergence-theme-light .quote-form-grid textarea {
-  background: #f8fafc;
-  border-color: rgba(9, 17, 30, 0.22);
-  color: #09111e;
+  background: #232b28;
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #e9efec;
 }
 
 .emergence-experience.emergence-theme-light .quote-review,
 .emergence-theme-light .quote-review,
 .emergence-experience.emergence-theme-light .quote-review__row,
 .emergence-theme-light .quote-review__row {
-  border-color: rgba(9, 17, 30, 0.14);
+  border-color: rgba(255, 255, 255, 0.14);
 }
 
 .emergence-experience.emergence-theme-light .quote-review__row strong,
 .emergence-theme-light .quote-review__row strong {
-  color: #09111e;
+  color: #e9efec;
 }
 
 .emergence-experience.emergence-theme-light .quote-review__row button,
 .emergence-theme-light .quote-review__row button {
-  color: #475569;
+  color: #a8b5af;
 }
 
 .emergence-experience.emergence-theme-light .quote-review__row button:hover,
 .emergence-theme-light .quote-review__row button:hover {
-  color: #0284c7;
+  color: #13d9d1;
 }
 
 .emergence-experience.emergence-theme-light .emergence-footer,
 .emergence-theme-light .emergence-footer {
-  background: #e2e8f0;
-  border-top-color: rgba(9, 17, 30, 0.14);
-  color: #09111e;
+  background: #141a18;
+  border-top-color: rgba(255, 255, 255, 0.14);
+  color: #e9efec;
 }
 
 .emergence-experience.emergence-theme-light .emergence-footer__brand small,
 .emergence-theme-light .emergence-footer__brand small,
 .emergence-experience.emergence-theme-light .emergence-footer__inner > small,
 .emergence-theme-light .emergence-footer__inner > small {
-  color: #475569;
-  border-top-color: rgba(9, 17, 30, 0.12);
+  color: #a8b5af;
+  border-top-color: rgba(255, 255, 255, 0.12);
 }
 
 .emergence-experience.emergence-theme-light .emergence-footer nav a,
 .emergence-theme-light .emergence-footer nav a,
 .emergence-experience.emergence-theme-light .emergence-footer__member-trigger,
 .emergence-theme-light .emergence-footer__member-trigger {
-  color: #334155;
+  color: #c6d1cc;
 }
 
 .emergence-experience.emergence-theme-light .emergence-footer nav a:hover,
 .emergence-theme-light .emergence-footer nav a:hover,
 .emergence-experience.emergence-theme-light .emergence-footer__member-trigger:hover,
 .emergence-theme-light .emergence-footer__member-trigger:hover {
-  color: #0284c7;
+  color: #13d9d1;
 }
 
 .emergence-experience.emergence-theme-light .emergence-footer__whatsapp,
@@ -2431,56 +2431,56 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 
 .emergence-experience.emergence-theme-light .emergence-member-modal,
 .emergence-theme-light .emergence-member-modal {
-  background: rgba(15, 23, 42, 0.45);
+  background: rgba(4, 8, 8, 0.45);
 }
 
 .emergence-experience.emergence-theme-light .emergence-member-modal__panel,
 .emergence-theme-light .emergence-member-modal__panel {
-  border-color: rgba(2, 132, 199, 0.35);
-  background: #ffffff;
-  color: #09111e;
-  box-shadow: 0 28px 80px rgba(9, 17, 30, 0.18);
+  border-color: rgba(19, 217, 209, 0.35);
+  background: #28302c;
+  color: #e9efec;
+  box-shadow: 0 28px 80px rgba(255, 255, 255, 0.18);
 }
 
 .emergence-experience.emergence-theme-light .emergence-member-modal__close,
 .emergence-theme-light .emergence-member-modal__close {
-  border-color: rgba(9, 17, 30, 0.15);
-  color: #475569;
+  border-color: rgba(255, 255, 255, 0.15);
+  color: #a8b5af;
 }
 
 .emergence-experience.emergence-theme-light .emergence-member-modal__close:hover,
 .emergence-theme-light .emergence-member-modal__close:hover {
-  border-color: #0284c7;
-  color: #09111e;
+  border-color: #13d9d1;
+  color: #e9efec;
 }
 
 .emergence-experience.emergence-theme-light .emergence-member-modal__icon,
 .emergence-theme-light .emergence-member-modal__icon {
-  border-color: rgba(2, 132, 199, 0.3);
-  background: rgba(2, 132, 199, 0.08);
-  color: #0284c7;
+  border-color: rgba(19, 217, 209, 0.3);
+  background: rgba(19, 217, 209, 0.08);
+  color: #13d9d1;
 }
 
 .emergence-experience.emergence-theme-light .emergence-member-modal__eyebrow,
 .emergence-theme-light .emergence-member-modal__eyebrow {
-  color: #b45309;
+  color: #f2cd5e;
 }
 
 .emergence-experience.emergence-theme-light .emergence-member-modal__desc,
 .emergence-theme-light .emergence-member-modal__desc {
-  color: #334155;
+  color: #c6d1cc;
 }
 
 .emergence-experience.emergence-theme-light .emergence-member-modal__form label,
 .emergence-theme-light .emergence-member-modal__form label {
-  color: #0f172a;
+  color: #dfe7e3;
 }
 
 .emergence-experience.emergence-theme-light .emergence-member-modal__form input,
 .emergence-theme-light .emergence-member-modal__form input {
-  border-color: rgba(9, 17, 30, 0.22);
-  background: #f8fafc;
-  color: #09111e;
+  border-color: rgba(255, 255, 255, 0.22);
+  background: #232b28;
+  color: #e9efec;
 }
 
 .emergence-experience.emergence-theme-light .emergence-member-modal__error,
@@ -3109,3 +3109,86 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
   }
 }
 
+
+/* ============================================================================
+   GRAPHITE LIGHT MODE — UTILITY LAYER
+   The light theme ("graphite charcoal") must match the dark brand: charcoal
+   surfaces, soft light text, and the same teal/amber accents. These overrides
+   remap the Tailwind light-variant utilities used across the Emergence
+   components. Appended after @tailwind utilities so the cascade wins.
+   ============================================================================ */
+.emergence-theme-light .bg-white { background: #28302c; }
+.emergence-theme-light .bg-slate-50 { background: #232b28; }
+.emergence-theme-light .bg-slate-50\/70 { background: rgba(35, 43, 40, 0.72); }
+.emergence-theme-light .bg-slate-50\/80 { background: rgba(35, 43, 40, 0.82); }
+.emergence-theme-light .bg-slate-100 { background: #1f2624; }
+.emergence-theme-light .bg-slate-200 { background: #2e3733; }
+.emergence-theme-light .bg-slate-200\/60 { background: rgba(255, 255, 255, 0.08); }
+.emergence-theme-light .bg-sky-50 { background: #232b28; }
+.emergence-theme-light .bg-sky-50\/70 { background: rgba(35, 43, 40, 0.72); }
+.emergence-theme-light .bg-sky-50\/50 { background: rgba(35, 43, 40, 0.5); }
+.emergence-theme-light .bg-sky-100 { background: #2b3430; }
+.emergence-theme-light .bg-amber-50 { background: rgba(242, 205, 94, 0.08); }
+.emergence-theme-light .bg-amber-50\/70 { background: rgba(242, 205, 94, 0.06); }
+.emergence-theme-light .bg-\[\#0284c7\] { background: #0e7f7a; }
+.emergence-theme-light .hover\:bg-sky-600:hover { background: #0e6e69; }
+
+.emergence-theme-light .text-\[\#09111e\] { color: #e9efec; }
+.emergence-theme-light .text-\[\#334155\] { color: #c6d1cc; }
+.emergence-theme-light .text-\[\#b45309\] { color: #f2cd5e; }
+.emergence-theme-light .text-\[\#0284c7\] { color: #2ad8d0; }
+.emergence-theme-light .text-\[\#0369a1\] { color: #2ad8d0; }
+.emergence-theme-light .text-slate-800 { color: #e2e9e5; }
+.emergence-theme-light .text-slate-700 { color: #c6d1cc; }
+.emergence-theme-light .text-slate-600 { color: #a8b5af; }
+.emergence-theme-light .text-slate-500 { color: #98a5a0; }
+.emergence-theme-light .text-slate-400 { color: #87948e; }
+.emergence-theme-light .text-sky-600 { color: #2ad8d0; }
+.emergence-theme-light .text-sky-700 { color: #2ad8d0; }
+.emergence-theme-light .text-emerald-600 { color: #34d399; }
+.emergence-theme-light .text-emerald-700 { color: #6ee7b7; }
+
+.emergence-theme-light .border-slate-200 { border-color: rgba(255, 255, 255, 0.14); }
+.emergence-theme-light .border-slate-200\/90 { border-color: rgba(255, 255, 255, 0.16); }
+.emergence-theme-light .border-slate-200\/50 { border-color: rgba(255, 255, 255, 0.09); }
+.emergence-theme-light .border-slate-300 { border-color: rgba(255, 255, 255, 0.24); }
+.emergence-theme-light .border-\[\#0284c7\] { border-color: rgba(19, 217, 209, 0.55); }
+.emergence-theme-light .border-sky-200 { border-color: rgba(19, 217, 209, 0.25); }
+.emergence-theme-light .border-sky-300 { border-color: rgba(19, 217, 209, 0.35); }
+.emergence-theme-light .border-sky-500\/50 { border-color: rgba(19, 217, 209, 0.5); }
+.emergence-theme-light .border-sky-600\/30 { border-color: rgba(19, 217, 209, 0.3); }
+.emergence-theme-light .border-sky-600\/40 { border-color: rgba(19, 217, 209, 0.4); }
+.emergence-theme-light .border-\[\#b45309\] { border-color: rgba(242, 205, 94, 0.5); }
+.emergence-theme-light .border-amber-600\/20 { border-color: rgba(242, 205, 94, 0.2); }
+.emergence-theme-light .border-amber-600\/25 { border-color: rgba(242, 205, 94, 0.25); }
+.emergence-theme-light .border-amber-600\/30 { border-color: rgba(242, 205, 94, 0.3); }
+.emergence-theme-light .border-amber-600\/40 { border-color: rgba(242, 205, 94, 0.4); }
+.emergence-theme-light .divide-slate-200 > :not([hidden]) ~ :not([hidden]) { border-color: rgba(255, 255, 255, 0.12); }
+
+.emergence-theme-light .ring-\[\#0284c7\] { --tw-ring-color: rgba(19, 217, 209, 0.5); }
+.emergence-theme-light .ring-\[\#b45309\] { --tw-ring-color: rgba(242, 205, 94, 0.5); }
+.emergence-theme-light .accent-\[\#0284c7\] { accent-color: #13d9d1; }
+.emergence-theme-light .placeholder-slate-400::placeholder { color: rgba(233, 239, 236, 0.35); }
+
+.emergence-theme-light .from-\[\#0284c7\],
+.emergence-theme-light .from-sky-600 {
+  --tw-gradient-from: #13d9d1 var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(19 217 209 / 0) var(--tw-gradient-to-position);
+}
+.emergence-theme-light .from-amber-600 { --tw-gradient-from: #8a6d1f var(--tw-gradient-from-position); }
+.emergence-theme-light .from-white {
+  --tw-gradient-from: #232b28 var(--tw-gradient-from-position);
+  --tw-gradient-to: rgb(35 43 40 / 0) var(--tw-gradient-to-position);
+}
+.emergence-theme-light .to-\[\#b45309\] { --tw-gradient-to: #e4bb56 var(--tw-gradient-to-position); }
+.emergence-theme-light .to-slate-50 { --tw-gradient-to: #232b28 var(--tw-gradient-to-position); }
+.emergence-theme-light .via-sky-600 {
+  --tw-gradient-to: rgb(19 217 209 / 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), #13d9d1 var(--tw-gradient-via-position), var(--tw-gradient-to);
+}
+.emergence-theme-light .via-amber-600 {
+  --tw-gradient-stops: var(--tw-gradient-from), #e4bb56 var(--tw-gradient-via-position), var(--tw-gradient-to);
+}
+.emergence-theme-light .via-sky-50\/40 {
+  --tw-gradient-stops: var(--tw-gradient-from), rgba(40, 48, 44, 0.4) var(--tw-gradient-via-position), var(--tw-gradient-to);
+}
